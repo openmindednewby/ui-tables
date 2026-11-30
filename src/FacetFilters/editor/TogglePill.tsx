@@ -32,6 +32,7 @@ export function TogglePill({ label, selected, onPress, hint, role, testID, tone 
       accessibilityLabel={label}
       accessibilityRole={role}
       accessibilityState={{ checked: selected }}
+      aria-checked={selected}
       onPress={onPress}
       style={[e.pill, look]}
       testID={testID}
