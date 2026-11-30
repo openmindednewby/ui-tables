@@ -42,4 +42,7 @@ export const facetStyles = StyleSheet.create({
   footer: { flexDirection: 'row', flexWrap: 'wrap', alignItems: 'center', gap: WIDE_GAP },
   footerNav: { flexDirection: 'row', alignItems: 'center', marginLeft: 'auto', gap: GAP },
   footerRange: { fontVariant: ['tabular-nums'] },
+  footerCompact: { flexWrap: 'nowrap', gap: GAP },
+  footerCount: { flexShrink: 1, minWidth: 0 },
+  footerChevron: { fontSize: FONT * 2, lineHeight: FONT * 2 },
 });
