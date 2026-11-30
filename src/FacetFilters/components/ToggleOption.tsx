@@ -36,6 +36,7 @@ export function ToggleOption({ label, selected, onPress, hint, role, disabled = 
       accessibilityLabel={label}
       accessibilityRole={role}
       accessibilityState={{ checked: selected, disabled }}
+      aria-checked={selected}
       disabled={disabled}
       onPress={onPress}
       style={[s.option, disabled && { opacity: DISABLED_OPACITY }]}

@@ -30,6 +30,7 @@ export function SegmentedChoice({ label, options, selected, onPick, hint, testID
             accessibilityLabel={o.label}
             accessibilityRole="radio"
             accessibilityState={{ checked: on }}
+            aria-checked={on}
             key={o.value}
             onPress={() => onPick(o.value)}
             style={[e.segItem, on && picked]}

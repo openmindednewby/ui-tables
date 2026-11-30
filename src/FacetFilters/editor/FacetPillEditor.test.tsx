@@ -80,4 +80,19 @@ describe('FacetPillEditor', () => {
 
     expect([spies.onClear.mock.calls.length, spies.onDone.mock.calls.length]).toEqual([1, 1]);
   });
+  it('with a multi facet, each pill exposes its checked state', () => {
+    renderEditor(CC, ['GR']);
+
+    const states = [facetOptionTestID('cc', 'CY'), facetOptionTestID('cc', 'GR')].map((id) => screen.getByTestId(id).getAttribute('aria-checked'));
+
+    expect(states).toEqual(['false', 'true']);
+  });
+
+  it('with a single facet, each segment is a radio exposing its checked state', () => {
+    renderEditor(MON, ['off']);
+
+    const nodes = [screen.getByTestId('facet-chip-editor-any'), screen.getByTestId(facetOptionTestID('mon', 'off'))];
+
+    expect(nodes.map((n) => [n.getAttribute('role'), n.getAttribute('aria-checked')])).toEqual([['radio', 'false'], ['radio', 'true']]);
+  });
 });
