@@ -31,7 +31,7 @@
  * layout branches. A row's own behaviour lives in `DataTableRow`.
  */
 import React, { useCallback, useContext, useMemo, useState } from 'react';
-import { Text, View, useWindowDimensions } from 'react-native';
+import { Text, View } from 'react-native';
 
 import { useUi } from '@dloizides/ui-feedback';
 import { FadeIn, useReducedMotion } from '@dloizides/ui-motion';
@@ -54,6 +54,7 @@ import { densitySlotStyles, rowPaddingToCells, TableDensityContext, withDensityC
 import { TableDefaultsContext } from './TableDefaults';
 import { TableHeader } from './TableHeader';
 import { useRovingFocus } from './useRovingFocus';
+import { useStackedLayout } from './useStackedLayout';
 import { useTableSelection } from './useTableSelection';
 import type { DataTableProps } from './types';
 
@@ -68,7 +69,7 @@ export function DataTable<T>(props: DataTableProps<T>): React.ReactElement {
     renderRowDetail, getRowDetailAccessibilityLabel, expandedRowKeys, styleOverrides: callerOverrides,
     selectedRowKeys, onSelectionChange, matchingCount, allMatchingSelected, onSelectAllMatchingChange,
     keyboardNavigation = false, animateRows = true, density: densityProp,
-    stackBreakpoint = CARD_STACK_BREAKPOINT, cardLineLayout = CardLineLayout.Stacked, testID = TABLE_TEST_IDS.root,
+    stackBreakpoint = CARD_STACK_BREAKPOINT, cardLineLayout = CardLineLayout.Stacked, containerStackEnabled = false, testID = TABLE_TEST_IDS.root,
   } = props;
 
   const { theme, t } = useUi();
@@ -80,8 +81,7 @@ export function DataTable<T>(props: DataTableProps<T>): React.ReactElement {
   const reducedMotion = useReducedMotion();
   const animateRowEntrance = animateRows && !reducedMotion;
   const { colors } = theme;
-  const { width } = useWindowDimensions();
-  const stacked = width < stackBreakpoint;
+  const { stacked, onLayout } = useStackedLayout(stackBreakpoint, containerStackEnabled);
   const frame = { backgroundColor: colors.surface, borderColor: colors.border };
   const joined = useContext(JoinedFrameContext);
   const dense = densitySlotStyles(density);
@@ -237,7 +237,7 @@ export function DataTable<T>(props: DataTableProps<T>): React.ReactElement {
   // --- mobile: label:value card-stack (GRID.md). Disabled by `stackBreakpoint={0}`. ---
   if (stacked) {
     return (
-      <View style={[s.wrap, frame, joined?.wrap, o?.wrap]} testID={testID} aria-busy={loading}>
+      <View style={[s.wrap, frame, joined?.wrap, o?.wrap]} testID={testID} aria-busy={loading} onLayout={onLayout}>
         {banner}
         {/* The card-stack has no visible header, but E2E selectors that target the head must
             still resolve at phone width — a hidden, a11y-inert carrier keeps `ui-data-table-head`
@@ -266,7 +266,7 @@ export function DataTable<T>(props: DataTableProps<T>): React.ReactElement {
   return (
     <View
       style={[s.wrap, frame, joined?.wrap, o?.wrap]}
-      testID={testID}
+      testID={testID} onLayout={onLayout}
       // Rows now survive a re-fetch (see the `rows.length === 0` guard above), so the in-flight
       // state has to be announced rather than implied by the content vanishing.
       aria-busy={loading}

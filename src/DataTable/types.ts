@@ -198,6 +198,8 @@ export interface DataTableBaseProps<T> {
    * grid renders at every width. Use it when your surface never had a card-stack.
    */
   stackBreakpoint?: number;
+  /** Choose the card-stack by the table's own measured width instead of the window's, so a grid in a narrow column stacks. Default false. */
+  containerStackEnabled?: boolean;
   /** Set `false` when the caller pages the rows itself, so the `TableDefaults` auto pager never adds a second one. */
   autoPage?: boolean;
   /** Card-stack line layout; `CardLineLayout.Inline` puts the label left and the value right. Default stacked. */
