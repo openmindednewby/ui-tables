@@ -40,5 +40,6 @@ export const facetStyles = StyleSheet.create({
   primary: { fontSize: FONT, fontWeight: WEIGHT },
   secondary: { fontSize: SMALL_FONT },
   footer: { flexDirection: 'row', flexWrap: 'wrap', alignItems: 'center', gap: WIDE_GAP },
-  footerNav: { flexDirection: 'row', marginLeft: 'auto', gap: GAP },
+  footerNav: { flexDirection: 'row', alignItems: 'center', marginLeft: 'auto', gap: GAP },
+  footerRange: { fontVariant: ['tabular-nums'] },
 });

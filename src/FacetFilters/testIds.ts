@@ -23,6 +23,7 @@ export interface FacetTestIds {
   footer: string;
   found: string;
   pageSize: string;
+  range: string;
   prev: string;
   next: string;
   chip: (key: string) => string;
@@ -41,6 +42,7 @@ const UNPREFIXED: FacetTestIds = {
   footer: 'cursor-footer',
   found: 'cursor-footer-found',
   pageSize: 'cursor-footer-page-size',
+  range: 'cursor-footer-range',
   prev: 'cursor-footer-prev',
   next: 'cursor-footer-next',
   chip: facetChipTestID,
@@ -70,6 +72,7 @@ export function facetTestIds(prefix?: string): FacetTestIds {
     footer: p('footer'),
     found: p('found'),
     pageSize: p('page-size'),
+    range: p('range'),
     prev: p('prev'),
     next: p('next'),
     chip: (key) => p(`chip-${key}`),

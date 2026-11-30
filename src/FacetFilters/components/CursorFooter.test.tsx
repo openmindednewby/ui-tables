@@ -12,6 +12,7 @@ const LABELS: CursorFooterLabels = {
   prevHint: 'Shows the previous page',
   next: 'Next',
   nextHint: 'Shows the next page',
+  range: (first, last) => `${String(first)}-${String(last)}`,
 };
 
 function renderFooter(extra: Partial<CursorFooterProps> = {}): { onNext: jest.Mock; onPrev: jest.Mock } {
@@ -52,5 +53,21 @@ describe('CursorFooter', () => {
     const found = screen.queryByTestId(ids.found);
 
     expect(found).toBeNull();
+  });
+
+  it('with a page index and rows shown, shows the row range between Previous and Next', () => {
+    renderFooter({ pageIndex: 2, shown: 7 });
+
+    const range = screen.getByTestId(ids.range).textContent;
+
+    expect(range).toBe('51-57');
+  });
+
+  it('with no rows shown, leaves the row range out', () => {
+    renderFooter({ pageIndex: 0, shown: 0 });
+
+    const range = screen.queryByTestId(ids.range);
+
+    expect(range).toBeNull();
   });
 });

@@ -81,4 +81,5 @@ export interface CursorFooterLabels {
   prevHint: string;
   next: string;
   nextHint: string;
+  range?: (first: number, last: number) => string;
 }
