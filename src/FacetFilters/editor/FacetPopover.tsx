@@ -5,6 +5,7 @@ import { useUi } from '@dloizides/ui-feedback';
 
 import { CARD_STACK_BREAKPOINT } from '../../DataTable/constants';
 import { editorStyles as e } from './editorStyles';
+import { OverlayPopover } from './OverlayPopover';
 
 export interface EditorAnchor {
   left: number;
@@ -20,17 +21,13 @@ export interface FacetPopoverProps {
   children: React.ReactNode;
 }
 
-/** The chip editor shell: a popover under the chip on wide screens, a bottom sheet over a scrim on phones. */
+/** The chip editor shell: an overlay-layer popover under the chip on wide screens, a bottom sheet over a scrim on phones. */
 export function FacetPopover({ anchor, onClose, closeLabel, closeHint, testID, children }: FacetPopoverProps): React.ReactElement {
   const { theme } = useUi();
   const { width } = useWindowDimensions();
   const surface = { backgroundColor: theme.colors.surface, borderColor: theme.colors.border, shadowColor: theme.colors.text };
   if (width >= CARD_STACK_BREAKPOINT) {
-    return (
-      <View style={[e.popover, surface, { left: anchor.left, top: anchor.top }]} testID={testID}>
-        {children}
-      </View>
-    );
+    return <OverlayPopover anchor={anchor} closeHint={closeHint} closeLabel={closeLabel} onClose={onClose} testID={testID}>{children}</OverlayPopover>;
   }
   return (
     <Modal transparent animationType="slide" onRequestClose={onClose} visible>
