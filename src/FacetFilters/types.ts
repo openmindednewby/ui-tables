@@ -95,4 +95,5 @@ export interface CursorFooterLabels {
   next: string;
   nextHint: string;
   range?: (first: number, last: number) => string;
+  foundValue?: (total: number) => string;
 }

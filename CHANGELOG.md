@@ -1,5 +1,10 @@
 # Changelog
 
+## Unreleased
+
+- `CursorFooter` count: optional `labels.foundValue(total)` bolds only that part of `labels.found(total)` (e.g. "**1,284** applicants match"); without it the whole label stays bold.
+- `CursorFooter` compact: optional `compactBelow` (px); below it the footer keeps one row, hides the page size and draws 44 px chevron buttons named by `labels.prev` / `labels.next`.
+
 ## 3.28.0
 
 - `DataTable` loading state: skeleton rows at the table's real columns and row heights (`TableSkeletonRows`), one shared table loading state for every list.
