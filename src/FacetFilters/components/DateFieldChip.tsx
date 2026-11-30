@@ -3,7 +3,10 @@ import { Text, View } from 'react-native';
 
 import { useUi } from '@dloizides/ui-feedback';
 
+import { FacetEditorLook } from '../FacetEditorLook';
+import { DatePillsBody } from '../editor/DatePillsBody';
 import { facetTestIds } from '../testIds';
+import { useChipLook } from './ChipLook';
 import type { DateFieldChipLabels, DateFilterValue, FacetOption } from '../types';
 import { TextButton } from './TextButton';
 import { ToggleOption } from './ToggleOption';
@@ -34,6 +37,14 @@ export function DateFieldChip({ fields, ranges, value, onChange, labels, testID,
   const ids = facetTestIds(testIDPrefix);
   const current = pick(value, fields, ranges);
   const muted = { color: theme.colors.textSecondary };
+  if (useChipLook().editor !== FacetEditorLook.Rows) {
+    return (
+      <View accessibilityLabel={labels.title} style={panelStyle(theme.colors)} testID={testID ?? ids.dateChip}>
+        <DatePillsBody current={current} fieldID={ids.dateField} fields={fields} labels={labels} onChange={onChange} rangeID={ids.dateRange} ranges={ranges} value={value} />
+        {value !== null && <TextButton hint={labels.clearHint} label={labels.clear} onPress={() => onChange(null)} testID={ids.dateClear} />}
+      </View>
+    );
+  }
   return (
     <View accessibilityLabel={labels.title} style={panelStyle(theme.colors)} testID={testID ?? ids.dateChip}>
       <Text style={[s.panelTitle, muted]}>{labels.fieldGroup}</Text>

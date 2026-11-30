@@ -6,10 +6,11 @@ import { ChipBarLayout } from '../ChipBarLayout';
 import { useChipBarState } from '../hooks/useChipBarState';
 import { facetTestIds } from '../testIds';
 import type { FacetDefinition, FacetValues, FilterChipBarLabels } from '../types';
-import { facetSummary, isSameFacets, removeFacet, toggleFacetValue } from '../utils/facetState';
+import { facetSummary, isSameFacets, removeFacet } from '../utils/facetState';
+import { OpenFacetEditor } from '../editor/OpenFacetEditor';
+import { useChipAnchors } from '../hooks/useChipAnchors';
 import { AddFilterMenu } from './AddFilterMenu';
 import { useChipLook } from './ChipLook';
-import { FacetChipEditor } from './FacetChipEditor';
 import { FilterChip } from './FilterChip';
 import { TextButton } from './TextButton';
 import { facetStyles as s } from './styles';
@@ -38,6 +39,7 @@ export function FilterChipBar({ facets, values, onChange, defaultValues = NO_VAL
   const bar = useChipBarState(facets, values, pinnedKeys);
   const addFilterVariant = useChipLook().addFilter;
   const open = bar.openFacet;
+  const anchors = useChipAnchors();
   const closeAndChange = (next: FacetValues): void => {
     bar.closeEditor();
     onChange(next);
@@ -48,12 +50,12 @@ export function FilterChipBar({ facets, values, onChange, defaultValues = NO_VAL
     <>
       {leading}
       {bar.shown.map((f) => (
+        <View key={f.key} onLayout={anchors.onChipLayout(f.key)}>
         <FilterChip
           active={bar.active.includes(f.key)}
           chevron={chevron}
           editHint={labels.editHint}
           facetKey={f.key}
-          key={f.key}
           label={f.label}
           onPress={() => bar.toggleOpen(f.key)}
           onRemove={bar.active.includes(f.key) || !pinnedKeys.includes(f.key) ? () => closeAndChange(removeFacet(values, f.key)) : undefined}
@@ -63,6 +65,7 @@ export function FilterChipBar({ facets, values, onChange, defaultValues = NO_VAL
           summary={facetSummary(f, values[f.key] ?? [], labels)}
           testIDPrefix={testIDPrefix}
         />
+        </View>
       ))}
       {bar.addable.length > 0 && <TextButton expanded={bar.adding} hint={labels.addFilterHint} label={labels.addFilter} onPress={bar.toggleAdding} testID={ids.addFilter} variant={addFilterVariant} />}
       {showReset && <TextButton hint={labels.resetHint} label={labels.reset} onPress={() => closeAndChange(defaultValues)} testID={ids.reset} />}
@@ -73,15 +76,15 @@ export function FilterChipBar({ facets, values, onChange, defaultValues = NO_VAL
   return (
     <View style={s.stack} testID={testID ?? ids.bar}>
       {layout === ChipBarLayout.Scroll ? (
-        <ScrollView horizontal contentContainerStyle={[s.bar, s.barScroll]} showsHorizontalScrollIndicator={false} testID={`${testID ?? ids.bar}-scroll`}>
+        <ScrollView horizontal onLayout={anchors.onRowLayout} contentContainerStyle={[s.bar, s.barScroll]} showsHorizontalScrollIndicator={false} testID={`${testID ?? ids.bar}-scroll`}>
           {chips}
         </ScrollView>
       ) : (
-        <View style={s.bar}>{chips}</View>
+        <View onLayout={anchors.onRowLayout} style={s.bar}>{chips}</View>
       )}
       {bar.adding && <AddFilterMenu facets={bar.addable} hint={labels.addFilterHint} ids={ids} onPick={bar.startFacet} />}
       {open !== undefined && (
-        <FacetChipEditor facet={open} onToggle={(v) => onChange(toggleFacetValue(values, open.key, v))} optionHint={labels.optionHint} selected={values[open.key] ?? []} testIDPrefix={testIDPrefix} />
+        <OpenFacetEditor anchor={anchors.anchorFor(open.key)} facet={open} labels={labels} onChange={onChange} onClose={bar.closeEditor} testIDPrefix={testIDPrefix} values={values} />
       )}
     </View>
   );

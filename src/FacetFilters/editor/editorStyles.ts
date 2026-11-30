@@ -1,0 +1,52 @@
+import { StyleSheet } from 'react-native';
+
+import { MIN_TARGET_PX } from '../../minTarget';
+
+const PILL_RADIUS = 999;
+const SEG_RADIUS = 9;
+const SEG_INNER_RADIUS = 6;
+const BORDER = 1;
+const ON_BORDER = 1.5;
+const GAP = 8;
+const SMALL_GAP = 6;
+const TIGHT_GAP = 4;
+const SEG_PAD = 3;
+const PAD_H = 14;
+const DOT = 8;
+const FONT = 14;
+const GROUP_FONT = 12;
+const TITLE_FONT = 15;
+const POP_RADIUS = 12;
+const POP_PAD = 14;
+const SHEET_PAD = 16;
+const SHEET_RADIUS = 16;
+const SHADOW_RADIUS = 30;
+const SHADOW_OPACITY = 0.3;
+const SHADOW_Y = 12;
+const SCRIM_OPACITY = 0.42;
+const LAYER = 10;
+const BOLD = '600' as const;
+
+export const POPOVER_WIDTH = 360;
+
+export const editorStyles = StyleSheet.create({
+  pills: { flexDirection: 'row', flexWrap: 'wrap', gap: GAP },
+  pill: { flexDirection: 'row', alignItems: 'center', gap: SMALL_GAP, minHeight: MIN_TARGET_PX, paddingHorizontal: PAD_H, borderWidth: BORDER, borderRadius: PILL_RADIUS },
+  pillText: { fontSize: FONT },
+  pillTextOn: { fontWeight: BOLD },
+  dot: { width: DOT, height: DOT, borderRadius: DOT / 2 },
+  seg: { flexDirection: 'row', flexWrap: 'wrap', borderWidth: BORDER, borderRadius: SEG_RADIUS, padding: SEG_PAD, gap: SEG_PAD },
+  segItem: { flexGrow: 1, minHeight: MIN_TARGET_PX, alignItems: 'center', justifyContent: 'center', paddingHorizontal: PAD_H, borderRadius: SEG_INNER_RADIUS, borderWidth: ON_BORDER, borderColor: 'transparent' },
+  header: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', gap: GAP, minHeight: MIN_TARGET_PX },
+  title: { fontSize: TITLE_FONT, fontWeight: BOLD, flexShrink: 1 },
+  actions: { flexDirection: 'row', alignItems: 'center', gap: TIGHT_GAP },
+  done: { minHeight: MIN_TARGET_PX, justifyContent: 'center', paddingHorizontal: SHEET_PAD, borderRadius: SEG_RADIUS },
+  doneText: { fontSize: FONT, fontWeight: BOLD },
+  body: { gap: GAP },
+  group: { fontSize: GROUP_FONT, fontWeight: BOLD },
+  search: { minHeight: MIN_TARGET_PX, borderWidth: BORDER, borderRadius: SEG_RADIUS, paddingHorizontal: PAD_H, fontSize: FONT },
+  popover: { position: 'absolute', zIndex: LAYER, width: POPOVER_WIDTH, maxWidth: '100%', borderWidth: BORDER, borderRadius: POP_RADIUS, padding: POP_PAD, shadowOpacity: SHADOW_OPACITY, shadowRadius: SHADOW_RADIUS, shadowOffset: { width: 0, height: SHADOW_Y } },
+  modalRoot: { flex: 1, justifyContent: 'flex-end' },
+  scrim: { position: 'absolute', top: 0, left: 0, right: 0, bottom: 0, opacity: SCRIM_OPACITY },
+  sheet: { borderTopLeftRadius: SHEET_RADIUS, borderTopRightRadius: SHEET_RADIUS, paddingHorizontal: SHEET_PAD, paddingTop: GAP, paddingBottom: SHEET_PAD },
+});

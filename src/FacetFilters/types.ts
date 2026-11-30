@@ -1,6 +1,10 @@
+import type { FacetKind } from './FacetKind';
+
 export interface FacetOption {
   value: string;
   label: string;
+  /** Status dot colour drawn before the label, passed in from the product theme. */
+  tone?: string;
 }
 
 /** One filterable dimension (status, risk, country) with its already-translated choices. */
@@ -8,6 +12,8 @@ export interface FacetDefinition {
   key: string;
   label: string;
   options: readonly FacetOption[];
+  /** How the open chip edits: many values (default), one value with Any, or many with a search box. */
+  kind?: FacetKind | `${FacetKind}`;
 }
 
 export type FacetValues = Readonly<Record<string, readonly string[] | undefined>>;
@@ -43,6 +49,13 @@ export interface FilterChipBarLabels {
   /** Value text of a pinned chip with nothing picked; defaults to `allSelected`. */
   noneSelected?: string;
   countSelected: (count: number) => string;
+  clear?: string;
+  clearHint?: string;
+  done?: string;
+  doneHint?: string;
+  any?: string;
+  searchPlaceholder?: string;
+  searchHint?: string;
 }
 
 /** Already-translated copy for the which-date chip. */

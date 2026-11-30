@@ -42,3 +42,14 @@ export type { FacetOption, FacetDefinition, FacetValues, DateFilterValue, ListFi
 export { ListSearchField } from './components/ListSearchField';
 export type { ListSearchFieldProps } from './components/ListSearchField';
 export { SearchFieldLook } from './SearchFieldLook';
+export { FacetKind } from './FacetKind';
+export { FacetEditorLook } from './FacetEditorLook';
+export { FacetPillEditor } from './editor/FacetPillEditor';
+export type { FacetPillEditorProps } from './editor/FacetPillEditor';
+export { FacetPopover } from './editor/FacetPopover';
+export type { FacetPopoverProps, EditorAnchor } from './editor/FacetPopover';
+export { TogglePill } from './editor/TogglePill';
+export type { TogglePillProps } from './editor/TogglePill';
+export { SegmentedChoice } from './editor/SegmentedChoice';
+export type { SegmentedChoiceProps } from './editor/SegmentedChoice';
+export { setSingleFacetValue, matchingOptions, countryOptionLabel } from './utils/facetKinds';
