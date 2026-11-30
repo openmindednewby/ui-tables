@@ -46,6 +46,8 @@ export const editorStyles = StyleSheet.create({
   group: { fontSize: GROUP_FONT, fontWeight: BOLD },
   search: { minHeight: MIN_TARGET_PX, borderWidth: BORDER, borderRadius: SEG_RADIUS, paddingHorizontal: PAD_H, fontSize: FONT },
   popover: { position: 'absolute', zIndex: LAYER, width: POPOVER_WIDTH, maxWidth: '100%', borderWidth: BORDER, borderRadius: POP_RADIUS, padding: POP_PAD, shadowOpacity: SHADOW_OPACITY, shadowRadius: SHADOW_RADIUS, shadowOffset: { width: 0, height: SHADOW_Y } },
+  marker: { position: 'absolute', width: 0, height: 0 },
+  backdrop: { position: 'absolute', top: 0, left: 0, right: 0, bottom: 0 },
   modalRoot: { flex: 1, justifyContent: 'flex-end' },
   scrim: { position: 'absolute', top: 0, left: 0, right: 0, bottom: 0, opacity: SCRIM_OPACITY },
   sheet: { borderTopLeftRadius: SHEET_RADIUS, borderTopRightRadius: SHEET_RADIUS, paddingHorizontal: SHEET_PAD, paddingTop: GAP, paddingBottom: SHEET_PAD },
