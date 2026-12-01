@@ -2,6 +2,11 @@
 
 ## Unreleased
 
+## 3.32.0
+
+- Match cells: `StackedCell`, `ExternalLinkCell`, `ScoreBarCell`; columns can set `hideWhenEmpty`.
+- Grouped Add filter with quick views; new `matrix` and free-text facet kinds.
+
 - `CursorFooter` count: optional `labels.foundValue(total)` bolds only that part of `labels.found(total)` (e.g. "**1,284** applicants match"); without it the whole label stays bold.
 - `CursorFooter` compact: optional `compactBelow` (px); below it the footer keeps one row, hides the page size and draws 44 px chevron buttons named by `labels.prev` / `labels.next`.
 
