@@ -82,7 +82,7 @@ export function FilterChipBar({ facets, values, onChange, defaultValues = NO_VAL
       ) : (
         <View onLayout={anchors.onRowLayout} style={s.bar}>{chips}</View>
       )}
-      {bar.adding && <AddFilterMenu facets={bar.addable} hint={labels.addFilterHint} ids={ids} onPick={bar.startFacet} />}
+      {bar.adding && <AddFilterMenu facets={bar.addable} hint={labels.addFilterHint} ids={ids} labels={labels} onClose={bar.toggleAdding} onPick={bar.startFacet} />}
       {open !== undefined && (
         <OpenFacetEditor anchor={anchors.anchorFor(open.key)} facet={open} labels={labels} onChange={onChange} onClose={bar.closeEditor} testIDPrefix={testIDPrefix} values={values} />
       )}
