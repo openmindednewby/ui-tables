@@ -116,6 +116,7 @@ export const tableStyles = StyleSheet.create({
   cardLine: { flexDirection: 'column', alignItems: 'stretch', paddingVertical: CARD_LINE_PAD_V, gap: CARD_LABEL_GAP },
   cardLabel: { fontSize: HEAD_FONT, fontWeight: '600', textTransform: 'uppercase', letterSpacing: LABEL_LETTER_SPACING },
   cardValue: { alignItems: 'flex-start' },
+  cardValueBound: { maxWidth: FULL_WIDTH, minWidth: 0, flexShrink: 1 },
   cardLineInline: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', paddingVertical: CARD_LINE_PAD_V, gap: COLUMN_GAP },
   cardLineWrap: { flexWrap: 'wrap' },
   cardValueWhole: { flexShrink: 0, maxWidth: FULL_WIDTH },

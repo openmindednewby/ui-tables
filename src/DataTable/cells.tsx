@@ -32,9 +32,23 @@ export function cellContent<T>(
   textColor: string,
   overrides?: CellStyleOverrides,
 ): React.ReactNode {
-  const content = column.render(row);
+  return renderedCellContent(column, column.render(row), textColor, overrides);
+}
+
+/** True when a column's render result is plain text the table styles itself. */
+export function isTextContent(content: React.ReactNode): content is string | number {
+  return typeof content === 'string' || typeof content === 'number';
+}
+
+/** Wraps an already-rendered column value the way `cellContent` does. */
+export function renderedCellContent<T>(
+  column: DataTableColumn<T>,
+  content: React.ReactNode,
+  textColor: string,
+  overrides?: CellStyleOverrides,
+): React.ReactNode {
   const lines = fitLines(column.truncate, column.maxLines);
-  if (typeof content === 'string' || typeof content === 'number') {
+  if (isTextContent(content)) {
     return (
       <Text
         ref={lines !== undefined ? titleRef(String(content)) : undefined}

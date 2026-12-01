@@ -87,7 +87,7 @@ describe('F2 — the label still speaks the CONTROL voice after FieldShell was d
   });
 });
 
-describe('FINREG-DATE-2 Sighting 2 — a date filter lines up with the other filters', () => {
+describe('Filters date field — a date filter lines up with the other filters', () => {
   const DATE_FIELDS: readonly FilterField[] = [...FIELDS, { key: 'on', kind: 'date', label: 'Booked on' }];
 
   it('with a date filter, renders its label in the control voice like a text filter', () => {

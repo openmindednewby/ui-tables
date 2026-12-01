@@ -3,7 +3,7 @@
  *
  * Every OTHER responsive test in this suite pins the layout by FORCING `stackBreakpoint`
  * to `0` (always desktop) or a huge number (always stacked). That proves the two branches
- * render, but it never exercises the real-world path that the FINREG mobile UX-QA bug hit:
+ * render, but it never exercises the real-world path that a mobile UX-QA bug hit:
  * a consumer that passes NO `stackBreakpoint` at all (so the default `CARD_STACK_BREAKPOINT`
  * of 768 applies) at an actual phone-width window. The reported symptom — a multi-column
  * grid compressed into a 390px viewport, cells overprinting each other — is exactly what a
@@ -61,7 +61,7 @@ interface Txn {
   provider: string;
   amount: string;
 }
-// Two multi-column rows, mirroring the FINREG transaction grid that collided on mobile
+// Two multi-column rows, mirroring a transaction grid that collided on mobile
 // (a value column + a right-aligned numeric amount + a status/provider column).
 const columns: ReadonlyArray<DataTableColumn<Txn>> = [
   { key: 'provider', header: 'Provider', render: (r) => r.provider },
@@ -93,7 +93,7 @@ describe('DataTable — DEFAULT breakpoint responsive behaviour (no stackBreakpo
   });
 
   it('STACKS to label:value cards at phone width when the consumer passes NO stackBreakpoint', () => {
-    // The regression the FINREG bug represents: at 390px with the default breakpoint the grid
+    // The regression the mobile bug represents: at 390px with the default breakpoint the grid
     // must collapse to cards, NOT compress its columns into the viewport.
     mockWidth = PHONE_WIDTH;
     renderTable(<DataTable rowAction={{ none: 'test table' }} columns={columns} rows={rows} keyExtractor={(r) => r.id} testID="grid" />);
