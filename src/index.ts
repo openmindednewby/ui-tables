@@ -136,3 +136,6 @@ export type { TableLookStyles } from './DataTable';
 export * from './RowActions';
 export { LookPreset, LookPresetProvider, useLookSet, resolveLookSet } from './LookPreset';
 export type { LookPresetProviderProps, LookSet, LookSetOverrides } from './LookPreset';
+export { StackedCell, ExternalLinkCell, ScoreBarCell, joinMeta, siteView, scoreFraction, scoreText } from './Cells';
+export type { StackedCellProps, ExternalLinkCellProps, ScoreBarCellProps, SiteView } from './Cells';
+export { visibleColumns } from './DataTable/visibleColumns';
