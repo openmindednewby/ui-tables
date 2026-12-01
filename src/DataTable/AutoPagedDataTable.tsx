@@ -10,6 +10,7 @@ import { PagedTableLayoutKind } from './PagedTableLayoutKind';
 import { Pager } from './Pager';
 import { TableDefaultsContext } from './TableDefaults';
 import type { DataTableProps } from './types';
+import { visibleColumns } from './visibleColumns';
 
 const FIRST_PAGE_INDEX = 0;
 const PAGE_NUMBER_OFFSET = 1;
@@ -21,9 +22,10 @@ export function AutoPagedDataTable<T>(props: DataTableProps<T>): React.ReactElem
   const firstSize = resolveAutoPageSize(props.autoPage, defaults.autoPageSize, inPagedLayout);
   const [pageSize, setPageSize] = useState(firstSize);
   const activeSize = pageSize > NO_AUTO_PAGE ? pageSize : firstSize;
+  const columns = visibleColumns(props.columns, props.rows);
   const paged = usePagedRows(props.rows, { pageSize: activeSize > NO_AUTO_PAGE ? activeSize : props.rows.length });
 
-  if (firstSize === NO_AUTO_PAGE || props.rows.length <= firstSize) return <DataTableGrid {...props} />;
+  if (firstSize === NO_AUTO_PAGE || props.rows.length <= firstSize) return <DataTableGrid {...props} columns={columns} />;
 
   const testID = props.testID ?? TABLE_TEST_IDS.root;
   const changeSize = (size: number): void => {
@@ -45,7 +47,7 @@ export function AutoPagedDataTable<T>(props: DataTableProps<T>): React.ReactElem
           onPageSizeChange={changeSize}
         />
       }
-      table={<DataTableGrid {...props} rows={paged.pageRows} />}
+      table={<DataTableGrid {...props} columns={columns} rows={paged.pageRows} />}
       testID={`${testID}-${TABLE_TEST_IDS.pagedLayout}`}
     />
   );
