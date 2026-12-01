@@ -14,6 +14,26 @@ export interface FacetDefinition {
   options: readonly FacetOption[];
   /** How the open chip edits: many values (default), one value with Any, or many with a search box. */
   kind?: FacetKind | `${FacetKind}`;
+  /** The Add filter menu group this facet is listed under. */
+  group?: FacetGroup;
+  /** Rows and columns of a matrix facet; a value is `row.column`. */
+  matrix?: FacetMatrix;
+  /** Error text of a text facet value, or undefined when it is valid. */
+  validate?: (value: string) => string | undefined;
+}
+
+/** A named group of the Add filter menu; `key` names its test id. */
+export interface FacetGroup {
+  key: string;
+  label: string;
+}
+
+/** The rows and columns of a matrix facet, with an optional mode (for example any or all) kept under `modeKey`. */
+export interface FacetMatrix {
+  rows: readonly FacetOption[];
+  columns: readonly FacetOption[];
+  modeKey?: string;
+  modes?: readonly FacetOption[];
 }
 
 export type FacetValues = Readonly<Record<string, readonly string[] | undefined>>;
@@ -56,6 +76,8 @@ export interface FilterChipBarLabels {
   any?: string;
   searchPlaceholder?: string;
   searchHint?: string;
+  apply?: string;
+  applyHint?: string;
 }
 
 /** Already-translated copy for the which-date chip. */

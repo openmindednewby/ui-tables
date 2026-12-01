@@ -9,6 +9,7 @@ import { removeFacet, toggleFacetValue } from '../utils/facetState';
 import { setSingleFacetValue } from '../utils/facetKinds';
 import { FacetPillEditor } from './FacetPillEditor';
 import { FacetPopover, type EditorAnchor } from './FacetPopover';
+import { SpecialFacetEditor, isSpecialFacet } from './SpecialFacetEditor';
 
 export interface OpenFacetEditorProps {
   facet: FacetDefinition;
@@ -25,6 +26,13 @@ export function OpenFacetEditor({ facet, values, onChange, onClose, labels, anch
   const look = useChipLook().editor;
   const selected = values[facet.key] ?? [];
   const toggle = (v: string): void => onChange(toggleFacetValue(values, facet.key, v));
+  if (isSpecialFacet(facet)) {
+    return (
+      <FacetPopover anchor={anchor} closeHint={labels.doneHint ?? labels.editHint} closeLabel={labels.done ?? labels.editHint} onClose={onClose} testID={`${facetTestIds(testIDPrefix).editor}-popover`}>
+        <SpecialFacetEditor facet={facet} labels={labels} onChange={onChange} onClose={onClose} testIDPrefix={testIDPrefix} values={values} />
+      </FacetPopover>
+    );
+  }
   if (look === FacetEditorLook.Rows) {
     return <FacetChipEditor facet={facet} onToggle={toggle} optionHint={labels.optionHint} selected={selected} testIDPrefix={testIDPrefix} />;
   }

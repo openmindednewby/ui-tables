@@ -33,6 +33,9 @@ export interface FacetTestIds {
   dateField: (field: string) => string;
   dateRange: (range: string) => string;
   columnToggle: (key: string) => string;
+  addSearch: string;
+  quickView: (key: string) => string;
+  addGroup: (key: string) => string;
 }
 
 const UNPREFIXED: FacetTestIds = {
@@ -52,6 +55,9 @@ const UNPREFIXED: FacetTestIds = {
   dateField: dateFieldTestID,
   dateRange: dateRangeTestID,
   columnToggle: columnToggleTestID,
+  addSearch: 'add-filter-search',
+  quickView: (key) => `quick-view-${key}`,
+  addGroup: (key) => `add-filter-group-${key}`,
 };
 
 /** The facet filter test ids: the 3.8.0 ids with no prefix, `<prefix>-chip-<key>` style ids with one. */
@@ -82,5 +88,8 @@ export function facetTestIds(prefix?: string): FacetTestIds {
     dateField: (field) => p(`date-mode-${field}`),
     dateRange: (range) => p(`date-range-${range}`),
     columnToggle: (key) => p(`column-toggle-${key}`),
+    addSearch: p('add-filter-search'),
+    quickView: (key) => p(`quick-view-${key}`),
+    addGroup: (key) => p(`add-filter-group-${key}`),
   };
 }
