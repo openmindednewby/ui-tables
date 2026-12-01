@@ -56,3 +56,13 @@ describe('RowCells', () => {
     expect(window.getComputedStyle(value.parentElement as Element).maxWidth).not.toBe('100%');
   });
 });
+
+describe('RowCells card value', () => {
+  it('with a custom cell in the card-stack, bounds it to the card width', () => {
+    renderTable(ALWAYS_STACK);
+
+    const bound = window.getComputedStyle(screen.getByTestId('custom-node').parentElement as Element);
+
+    expect({ maxWidth: bound.maxWidth, minWidth: bound.minWidth, flexShrink: bound.flexShrink }).toEqual({ maxWidth: '100%', minWidth: '0px', flexShrink: '1' });
+  });
+});

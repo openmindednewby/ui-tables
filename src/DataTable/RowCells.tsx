@@ -10,10 +10,16 @@ import { Text, View } from 'react-native';
 
 import { CardLineLayout, CardLineLayoutContext } from './CardLineLayout';
 import { CompactCardLines } from './CompactCardLines';
-import { DesktopCell, cellContent } from './cells';
+import { DesktopCell, isTextContent, renderedCellContent } from './cells';
 import { TableDefaultsContext } from './TableDefaults';
 import { tableStyles as s } from './styles';
 import type { DataTableColumn, DataTableStyleOverrides } from './types';
+
+function boundedCardContent<T>(col: DataTableColumn<T>, row: T, textColor: string, o?: DataTableStyleOverrides): React.ReactNode {
+  const content = col.render(row);
+  const node = renderedCellContent(col, content, textColor, o);
+  return isTextContent(content) ? node : <View style={s.cardValueBound}>{node}</View>;
+}
 
 interface RowCellsProps<T> {
   columns: ReadonlyArray<DataTableColumn<T>>;
@@ -55,7 +61,7 @@ export function RowCells<T>({
           // card-stack must not silently drop the hooks a wide-viewport test relies on.
           <View key={col.key} style={[inline ? s.cardLineInline : s.cardLine, wrapLongValue || col.noWrap === true ? s.cardLineWrap : null, o?.cardLine]} testID={`${rowTestID}-${col.key}`}>
             <Text style={[s.cardLabel, inline ? s.cardLabelInline : null, { color: labelColor }, o?.cardLabel]}>{col.header}</Text>
-            <View style={[inline ? s.cardValueInline : s.cardValue, col.noWrap === true ? s.cardValueWhole : null, o?.cardValue]}>{cellContent(col, row, textColor, o)}</View>
+            <View style={[inline ? s.cardValueInline : s.cardValue, col.noWrap === true ? s.cardValueWhole : null, o?.cardValue]}>{boundedCardContent(col, row, textColor, o)}</View>
           </View>
         ))}
       </>

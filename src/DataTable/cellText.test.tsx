@@ -17,7 +17,7 @@ const NO_STACK = 0;
 const ALWAYS_STACK = 100000;
 const TWO_LINES = 2;
 const FLOOR_PX = 180;
-const EMAIL = 'e2e-admin@proovid-demo.local';
+const EMAIL = 'e2e-admin@acme-demo.local';
 
 interface Row { id: string; email: string }
 const ROWS: readonly Row[] = [{ id: 'r1', email: EMAIL }];

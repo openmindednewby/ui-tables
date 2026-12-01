@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+- `DataTable` card stack: a custom (non-text) cell is bounded to the card width (`maxWidth: 100%`, `minWidth: 0`, `flexShrink: 1`), so a long link or node no longer grows past its card at narrow widths. Text cells are unchanged.
+- Tests, docs and changelog use generic sample names only.
+
 ## 3.32.0
 
 - Match cells: `StackedCell`, `ExternalLinkCell`, `ScoreBarCell`; columns can set `hideWhenEmpty`.
@@ -160,7 +163,7 @@
 
 ### Fixed
 
-- `Filters`: the date filter renders inside the bar `Field` (control label voice, no extra 16px rhythm), so it lines up with the other fields in the bar. FINREG-DATE-2 "Every FinReg date field uses the shared input".
+- `Filters`: the date filter renders inside the bar `Field` (control label voice, no extra 16px rhythm), so it lines up with the other fields in the bar.
 
 ## 3.0.0
 
@@ -184,7 +187,7 @@
 
 ### Changed
 
-- The `dateRange` filter renders `DateRangeControl` from `@dloizides/ui-forms` (same testIDs); the local `DateRangeField` is gone. Peer and dev `@dloizides/ui-forms` raised to 1.30.0. FINREG-DATE-2 "Every FinReg date field uses the shared input".
+- The `dateRange` filter renders `DateRangeControl` from `@dloizides/ui-forms` (same testIDs); the local `DateRangeField` is gone. Peer and dev `@dloizides/ui-forms` raised to 1.30.0.
 
 ## 1.29.1
 
@@ -206,13 +209,13 @@
 
 ### Fixed
 
-- `Filters` text and number fields: `accessibilityHint` now reaches the DOM input on react-native-web as `aria-describedby` pointing at a visually hidden node (`useA11y` from `@dloizides/a11y`, now a direct dependency). FINREG-CRM-ORG-1 "CRM organization column, filter and search".
+- `Filters` text and number fields: `accessibilityHint` now reaches the DOM input on react-native-web as `aria-describedby` pointing at a visually hidden node (`useA11y` from `@dloizides/a11y`, now a direct dependency).
 
 ## 1.28.0
 
 ### Fixed
 
-- `DataTable`: desktop cell content is bounded to its column, so a long value wraps inside the column instead of running over the next one. Applies to string, number and custom-node cells; the mobile card-stack is unchanged. A custom node that sets `numberOfLines` still truncates, which is the consumer's choice. FINREG-CRM-ORG-1 "CRM organization column, filter and search".
+- `DataTable`: desktop cell content is bounded to its column, so a long value wraps inside the column instead of running over the next one. Applies to string, number and custom-node cells; the mobile card-stack is unchanged. A custom node that sets `numberOfLines` still truncates, which is the consumer's choice.
 
 ## 1.27.0
 
