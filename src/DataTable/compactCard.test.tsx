@@ -71,4 +71,24 @@ describe('DataTable compact card', () => {
 
     expect(summary).toBeNull();
   });
+
+  it('with a cardAction column, renders its cell on the action line and keeps it out of the summary', () => {
+    const judge: DataTableColumn<Hit> = { key: 'judge', header: 'Judge', cardAction: true, render: () => <button type="button">Dismiss</button>, summaryText: () => 'Judge' };
+    renderCompact([...COLUMNS, judge]);
+
+    const actions = screen.getByTestId('hits-row-h1-actions');
+    const summary = screen.getByTestId('hits-row-h1-summary').textContent;
+
+    expect(actions.textContent).toBe('Dismiss');
+    expect(screen.getByTestId('hits-row-h1-judge').textContent).toBe('Dismiss');
+    expect(summary).toBe('Decision: Clear · Risk: 12');
+  });
+
+  it('with no cardAction column, renders no action line', () => {
+    renderCompact();
+
+    const actions = screen.queryByTestId('hits-row-h1-actions');
+
+    expect(actions).toBeNull();
+  });
 });
