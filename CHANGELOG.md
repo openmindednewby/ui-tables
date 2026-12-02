@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+- `FilterChipBar`: Add filter can sit first in the chip row: `ChipLookProvider look={{ addFilterPosition: AddFilterPosition.Start }}` (default `End`, unchanged). Showcase story `AddFilterPosition.showcase.tsx`; pick page `docs/picks/add-filter-position/`.
+- Chip editor popover (wide screens) stays inside the window: moved up when it would run past the bottom edge, capped at the window height with its content scrolling inside (`placePopover`). Before, a chip row low on a 1280 x 720 page put the popover at 610..1412 px and no option was reachable.
+- Compact chips: the pill layer that carries `<chip>-pill` / `<add-filter>-pill` test ids now spans the full 44 px tap box (the 30 px pill is drawn inside it), so tap-size checks over the chip-row test ids measure 44 px.
 - `DataTable` card stack: a custom (non-text) cell is bounded to the card width (`maxWidth: 100%`, `minWidth: 0`, `flexShrink: 1`), so a long link or node no longer grows past its card at narrow widths. Text cells are unchanged.
 - Tests, docs and changelog use generic sample names only.
 

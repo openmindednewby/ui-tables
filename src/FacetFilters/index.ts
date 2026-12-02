@@ -23,6 +23,7 @@ export { ToggleOption } from './components/ToggleOption';
 export { ToggleRole } from './ToggleRole';
 export { TextButton } from './components/TextButton';
 export type { TextButtonProps } from './components/TextButton';
+export { AddFilterPosition } from './AddFilterPosition';
 export { ChipSize } from './ChipSize';
 export { TextButtonVariant } from './TextButtonVariant';
 export { ChipLookProvider, useChipLook } from './components/ChipLook';

@@ -1,6 +1,7 @@
 import React from 'react';
 import { ScrollView, View } from 'react-native';
 
+import { AddFilterPosition } from '../AddFilterPosition';
 import { ChipBarLayout } from '../ChipBarLayout';
 
 import { useChipBarState } from '../hooks/useChipBarState';
@@ -33,22 +34,25 @@ export interface FilterChipBarProps {
 const NO_KEYS: readonly string[] = [];
 const NO_VALUES: FacetValues = {};
 
-/** A row of facet chips with Add filter and Reset; `trailing` replaces Reset, `layout` Scroll keeps one sideways-scrolling row. */
+/** A row of facet chips with Add filter (after the chips, or first via the chip look) and Reset; `trailing` replaces Reset, `layout` Scroll keeps one sideways-scrolling row. */
 export function FilterChipBar({ facets, values, onChange, defaultValues = NO_VALUES, labels, leading, trailing, testID, testIDPrefix, pinnedKeys = NO_KEYS, layout = ChipBarLayout.Wrap, chevron = false }: FilterChipBarProps): React.ReactElement {
   const ids = facetTestIds(testIDPrefix);
   const bar = useChipBarState(facets, values, pinnedKeys);
-  const addFilterVariant = useChipLook().addFilter;
+  const look = useChipLook();
   const open = bar.openFacet;
   const anchors = useChipAnchors();
   const closeAndChange = (next: FacetValues): void => {
     bar.closeEditor();
     onChange(next);
   };
+  const addAtStart = look.addFilterPosition === AddFilterPosition.Start;
+  const addButton = bar.addable.length > 0 ? <TextButton expanded={bar.adding} hint={labels.addFilterHint} label={labels.addFilter} onPress={bar.toggleAdding} testID={ids.addFilter} variant={look.addFilter} /> : null;
   const showReset = trailing === undefined && !isSameFacets(values, defaultValues);
 
   const chips = (
     <>
       {leading}
+      {addAtStart ? addButton : null}
       {bar.shown.map((f) => (
         <View key={f.key} onLayout={anchors.onChipLayout(f.key)}>
         <FilterChip
@@ -67,7 +71,7 @@ export function FilterChipBar({ facets, values, onChange, defaultValues = NO_VAL
         />
         </View>
       ))}
-      {bar.addable.length > 0 && <TextButton expanded={bar.adding} hint={labels.addFilterHint} label={labels.addFilter} onPress={bar.toggleAdding} testID={ids.addFilter} variant={addFilterVariant} />}
+      {addAtStart ? null : addButton}
       {showReset && <TextButton hint={labels.resetHint} label={labels.reset} onPress={() => closeAndChange(defaultValues)} testID={ids.reset} />}
       {trailing}
     </>

@@ -1,5 +1,6 @@
 import React, { createContext, useContext } from 'react';
 
+import { AddFilterPosition } from '../AddFilterPosition';
 import { ChipSize } from '../ChipSize';
 import { FacetEditorLook } from '../FacetEditorLook';
 import { TextButtonVariant } from '../TextButtonVariant';
@@ -8,9 +9,10 @@ export interface ChipLook {
   size: ChipSize;
   addFilter: TextButtonVariant;
   editor?: FacetEditorLook;
+  addFilterPosition?: AddFilterPosition;
 }
 
-const DEFAULT_LOOK: ChipLook = { size: ChipSize.Regular, addFilter: TextButtonVariant.Plain, editor: FacetEditorLook.Pills };
+const DEFAULT_LOOK: ChipLook = { size: ChipSize.Regular, addFilter: TextButtonVariant.Plain, editor: FacetEditorLook.Pills, addFilterPosition: AddFilterPosition.End };
 const ChipLookContext = createContext<ChipLook>(DEFAULT_LOOK);
 
 export interface ChipLookProviderProps {
@@ -18,7 +20,7 @@ export interface ChipLookProviderProps {
   children: React.ReactNode;
 }
 
-/** Sets the chip size, the Add filter look and the editor look (pills or rows) for every chip inside it; outside a provider chips keep the Regular look. */
+/** Sets the chip size, the Add filter look and position (end or start) and the editor look (pills or rows) for every chip inside it; outside a provider chips keep the Regular look. */
 export function ChipLookProvider({ look, children }: ChipLookProviderProps): React.ReactElement {
   return <ChipLookContext.Provider value={{ ...DEFAULT_LOOK, ...look }}>{children}</ChipLookContext.Provider>;
 }
