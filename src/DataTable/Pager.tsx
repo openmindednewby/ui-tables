@@ -120,6 +120,10 @@ export interface PagerProps {
    */
   styleOverrides?: PagerStyleOverrides;
   testID?: string;
+  /** testID of the Next button. Default `ui-pager-next`. */
+  nextTestID?: string;
+  /** testID of the Previous button. Default `ui-pager-prev`. */
+  prevTestID?: string;
 }
 
 export function Pager({
@@ -141,6 +145,8 @@ export function Pager({
   boldNumbers = false,
   styleOverrides: o,
   testID = TABLE_TEST_IDS.pager,
+  nextTestID = TABLE_TEST_IDS.pagerNext,
+  prevTestID = TABLE_TEST_IDS.pagerPrev,
 }: PagerProps): React.ReactElement {
   const { theme, t } = useUi();
   const { colors } = theme;
@@ -194,6 +200,8 @@ export function Pager({
         isDropdown={isDropdown}
         showFirstLast={showFirstLast}
         testID={testID}
+        nextTestID={nextTestID}
+        prevTestID={prevTestID}
         styleOverrides={o}
       />
     </View>

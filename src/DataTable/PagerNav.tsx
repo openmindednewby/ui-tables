@@ -81,6 +81,8 @@ export interface PagerNavProps {
   isDropdown: boolean;
   showFirstLast: boolean;
   testID: string;
+  nextTestID: string;
+  prevTestID: string;
   styleOverrides?: PagerStyleOverrides;
 }
 
@@ -168,6 +170,8 @@ export function PagerNav({
   isDropdown,
   showFirstLast,
   testID,
+  nextTestID,
+  prevTestID,
   styleOverrides: o,
 }: PagerNavProps): React.ReactElement {
   const { theme, t } = useUi();
@@ -212,7 +216,7 @@ export function PagerNav({
         color={colors.text}
         border={colors.border}
         styleOverrides={o}
-        testID={TABLE_TEST_IDS.pagerPrev}
+        testID={prevTestID}
       />
       <NavButton
         label={t(TABLE_I18N.pagerNext)}
@@ -223,7 +227,7 @@ export function PagerNav({
         color={colors.text}
         border={colors.border}
         styleOverrides={o}
-        testID={TABLE_TEST_IDS.pagerNext}
+        testID={nextTestID}
       />
       {showJumps && (
         <NavButton
