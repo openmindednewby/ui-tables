@@ -30,4 +30,20 @@ describe('ExternalLinkCell', () => {
 
     expect({ text: screen.getByTestId('l').textContent, links: screen.queryAllByRole('link').length }).toEqual({ text: 'REC-0042', links: 0 });
   });
+
+  it('with siteLines 2, lets the site name break after each dot', () => {
+    const value = 'https://records.sanctions.example.org/a';
+
+    render(wrap(<ExternalLinkCell accessibilityHint="hint" accessibilityLabel="label" siteLines={2} testID="l" value={value} />));
+
+    expect(screen.getByTestId('l').textContent).toBe('records.​sanctions.​example.​org');
+  });
+
+  it('without siteLines, keeps the site name unbroken', () => {
+    const value = 'https://records.sanctions.example.org/a';
+
+    render(wrap(<ExternalLinkCell accessibilityHint="hint" accessibilityLabel="label" testID="l" value={value} />));
+
+    expect(screen.getByTestId('l').textContent).toBe('records.sanctions.example.org');
+  });
 });
