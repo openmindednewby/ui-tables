@@ -46,3 +46,13 @@ describe('FilterChipBar addFilterPosition', () => {
     expect(orderOf()).toEqual([FACET_TEST_IDS.addFilter, facetChipTestID('risk')]);
   });
 });
+
+describe('FilterChipBar addFilterPosition with leading', () => {
+  it('with the Start position and a leading node, puts Add filter first in the row', () => {
+    const look = { addFilterPosition: AddFilterPosition.Start };
+
+    render(<ChipLookProvider look={look}><FilterChipBar facets={FACETS} labels={LABELS} leading={<span data-testid="lead" />} onChange={jest.fn()} values={VALUES} /></ChipLookProvider>);
+
+    expect(Array.from(document.querySelectorAll('[data-testid]')).map((el) => el.getAttribute('data-testid')).filter((id) => id === 'lead' || id === FACET_TEST_IDS.addFilter)).toEqual([FACET_TEST_IDS.addFilter, 'lead']);
+  });
+});
