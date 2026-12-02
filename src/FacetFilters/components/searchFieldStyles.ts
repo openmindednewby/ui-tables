@@ -20,7 +20,7 @@ const GLYPH = 16;
 export const searchFieldStyles = StyleSheet.create({
   plain: { borderRadius: RADIUS, borderWidth: BORDER, flexGrow: 1, flexShrink: 1, fontSize: FONT, minHeight: MIN_TARGET_PX, minWidth: 0, paddingHorizontal: PAD_H },
   frame: { alignItems: 'center', borderRadius: RADIUS, borderWidth: BORDER, flexDirection: 'row', flexGrow: 1, flexShrink: 1, gap: GAP, minHeight: MIN_TARGET_PX, minWidth: 0, paddingHorizontal: PAD_H },
-  input: { alignSelf: 'stretch', borderWidth: 0, flexGrow: 1, flexShrink: 1, fontSize: FONT, minWidth: 0 },
+  input: { alignSelf: 'stretch', borderWidth: 0, flexGrow: 1, flexShrink: 1, fontSize: FONT, marginVertical: -BORDER, minHeight: MIN_TARGET_PX, minWidth: 0 },
   glyph: { height: GLYPH, width: GLYPH },
   lens: { borderRadius: LENS, borderWidth: LENS_BORDER, height: LENS, left: 0, position: 'absolute', top: 0, width: LENS },
   handle: { height: LENS_BORDER, left: HANDLE_LEFT, position: 'absolute', top: HANDLE_TOP, transform: [{ rotate: '45deg' }], width: HANDLE_LENGTH },

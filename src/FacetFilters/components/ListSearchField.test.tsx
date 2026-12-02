@@ -25,6 +25,14 @@ describe('ListSearchField', () => {
     expect(frame.style.backgroundColor).not.toBe('');
   });
 
+  it('with the Framed look, makes the input itself the full 44 px tap target over the frame border', () => {
+    renderField({ look: SearchFieldLook.Framed });
+
+    const input = screen.getByTestId('list-search');
+
+    expect(input).toHaveStyle({ minHeight: '44px', marginTop: '-1px', marginBottom: '-1px' });
+  });
+
   it('with the Framed look and a shortcut key, shows the key badge while empty', () => {
     renderField({ look: SearchFieldLook.Framed, shortcutKey: '/' });
 
