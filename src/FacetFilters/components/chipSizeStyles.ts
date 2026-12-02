@@ -11,6 +11,7 @@ const FONT = 13;
 
 export const chipSizeStyles = StyleSheet.create({
   shell: { flexDirection: 'row', alignItems: 'center', minHeight: MIN_TARGET_PX, position: 'relative' },
+  hitBox: { position: 'absolute', left: 0, right: 0, top: 0, bottom: 0 },
   backdrop: { position: 'absolute', left: 0, right: 0, top: PILL_INSET, bottom: PILL_INSET, borderWidth: BORDER, borderRadius: RADIUS },
   dashed: { borderStyle: 'dashed' },
   body: { minHeight: MIN_TARGET_PX, justifyContent: 'center', paddingHorizontal: PAD_H, flexShrink: 1 },

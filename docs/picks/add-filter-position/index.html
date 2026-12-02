@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Add filter position: end or start</title>
+<style>
+  body { margin: 0; font: 15px/1.5 system-ui, sans-serif; color: #1b1f24; background: #f6f7f9; }
+  main { max-width: 1200px; margin: 0 auto; padding: 24px 16px 48px; }
+  h1 { font-size: 22px; margin: 0 0 4px; }
+  p.lead { max-width: 72ch; margin: 0 0 24px; color: #4a525c; }
+  section { background: #fff; border: 1px solid #d9dde3; border-radius: 10px; padding: 16px; margin-bottom: 20px; }
+  h2 { font-size: 17px; margin: 0 0 4px; }
+  .note { margin: 0 0 12px; color: #4a525c; max-width: 72ch; }
+  .pair { display: grid; grid-template-columns: 1fr; gap: 12px; }
+  figure { margin: 0; }
+  figcaption { font-size: 13px; color: #4a525c; margin-bottom: 4px; }
+  img { display: block; max-width: 100%; border: 1px solid #d9dde3; border-radius: 6px; background: #f4f6fb; }
+  code { font-size: 13px; }
+  @media (min-width: 1024px) { .pair { grid-template-columns: 360px 1fr; align-items: start; } }
+</style>
+</head>
+<body>
+<main>
+  <h1>Add filter position in the chip row</h1>
+  <p class="lead">
+    <code>@dloizides/ui-tables</code> FilterChipBar can now put Add filter after the chips (End, the default, unchanged)
+    or first in the row (Start), set through the chip look:
+    <code>&lt;ChipLookProvider look={{ addFilterPosition: AddFilterPosition.Start }}&gt;</code>.
+    Same story, same data, same viewport in every frame; only the position differs. Showcase story:
+    <code>src/showcase/AddFilterPosition.showcase.tsx</code>.
+  </p>
+
+  <section data-option="end" data-inventory="5/5" data-aligned="pass">
+    <h2>Option A: End (default)</h2>
+    <p class="note">Add filter follows the active chips, then Reset. This is today's layout, so before and after are the same.</p>
+    <div class="pair">
+      <figure data-visual="before"><figcaption>Before, 360 x 640</figcaption><img src="frames/position-end-360.png" alt="Chip row at 360 px wide with Add filter after the chips"></figure>
+      <figure data-visual="after"><figcaption>After, 1280 x 720</figcaption><img src="frames/position-end-1280.png" alt="Chip row at 1280 px wide with Add filter after the chips"></figure>
+    </div>
+  </section>
+
+  <section data-option="start" data-inventory="5/5" data-aligned="pass">
+    <h2>Option B: Start</h2>
+    <p class="note">Add filter is the first item in the row, so it stays in the same place however many chips are active.</p>
+    <div class="pair">
+      <figure data-visual="before"><figcaption>Before (End), 360 x 640</figcaption><img src="frames/position-end-360.png" alt="Chip row at 360 px wide with Add filter after the chips"></figure>
+      <figure data-visual="after"><figcaption>After (Start), 360 x 640</figcaption><img src="frames/position-start-360.png" alt="Chip row at 360 px wide with Add filter first"></figure>
+      <figure data-visual="before"><figcaption>Before (End), 1280 x 720</figcaption><img src="frames/position-end-1280.png" alt="Chip row at 1280 px wide with Add filter after the chips"></figure>
+      <figure data-visual="after"><figcaption>After (Start), 1280 x 720</figcaption><img src="frames/position-start-1280.png" alt="Chip row at 1280 px wide with Add filter first"></figure>
+    </div>
+  </section>
+
+  <section>
+    <h2>Same release: popover and tap fixes</h2>
+    <p class="note">The chip editor popover now stays inside the window at 1280 (moved up, scrolls inside when taller than the window), and the compact chip pill layers that carry a test id span the 44 px tap box at 360.</p>
+    <div class="pair">
+      <figure data-visual="before"><figcaption>Popover before, 1280 x 720</figcaption><img src="frames/popover-1280-before.png" alt="Chip editor popover running past the bottom of the window"></figure>
+      <figure data-visual="after"><figcaption>Popover after, 1280 x 720</figcaption><img src="frames/popover-1280-after.png" alt="Chip editor popover kept inside the window"></figure>
+      <figure data-visual="before"><figcaption>Add filter open before, 360 x 640</figcaption><img src="frames/taps-360-before.png" alt="Chip row with Add filter open at 360 px, before"></figure>
+      <figure data-visual="after"><figcaption>Add filter open after, 360 x 640</figcaption><img src="frames/taps-360-after.png" alt="Chip row with Add filter open at 360 px, after"></figure>
+    </div>
+  </section>
+</main>
+</body>
+</html>
