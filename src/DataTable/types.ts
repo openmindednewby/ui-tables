@@ -81,6 +81,8 @@ export interface DataTableColumn<T> {
   cellPaddingY?: number;
   /** Plain text of the cell for the `CardLineLayout.Compact` card; the first column is its bold title, the rest join its summary line. */
   summaryText?: (row: T) => string;
+  /** Opt-in: in the `CardLineLayout.Compact` card this column's cell (a control or button) renders on the card's action line instead of being left out. */
+  cardAction?: boolean;
   /** Opt-in: hide this column when this returns true for every row (a table with no rows keeps it). */
   hideWhenEmpty?: (row: T) => boolean;
   render: (row: T) => React.ReactNode;
