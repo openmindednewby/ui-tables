@@ -1,10 +1,11 @@
 import React, { useState } from 'react';
-import { StyleSheet, Text, View } from 'react-native';
+import { ScrollView, StyleSheet, Text, View } from 'react-native';
 
 import { useUi } from '@dloizides/ui-feedback';
 
 import { ToggleRole } from '../ToggleRole';
 import { useMenuKeys } from '../hooks/useMenuKeys';
+import { useWindowCap } from '../hooks/useWindowCap';
 import type { FacetTestIds } from '../testIds';
 import type { FacetDefinition, FilterChipBarLabels } from '../types';
 import { groupFacets, hasFacetGroups } from '../utils/groupFacets';
@@ -25,10 +26,11 @@ export interface AddFilterMenuProps {
   labels?: Pick<FilterChipBarLabels, 'searchPlaceholder' | 'searchHint'>;
 }
 
-/** The Add filter list: quick views when provided, then one row per facet not yet shown, in searchable groups when facets name one. */
+/** The Add filter list, capped to the window and scrolling inside: quick views, then one row per facet not yet shown, grouped and searchable when facets name a group. */
 export function AddFilterMenu({ facets, hint, ids, onPick, onClose, labels }: AddFilterMenuProps): React.ReactElement {
   const { theme } = useUi();
   const extras = useAddFilterExtras();
+  const cap = useWindowCap();
   const [query, setQuery] = useState('');
   const grouped = hasFacetGroups(facets);
   const sections = groupFacets(facets, grouped ? query : '');
@@ -39,7 +41,8 @@ export function AddFilterMenu({ facets, hint, ids, onPick, onClose, labels }: Ad
     if (first !== undefined) onPick(first.key);
   };
   return (
-    <View style={panelStyle(theme.colors)} testID={ids.addMenu}>
+    <View ref={cap.ref} style={[panelStyle(theme.colors), { maxHeight: cap.maxHeight }]} testID={ids.addMenu}>
+      <ScrollView testID={`${ids.addMenu}-scroll`}>
       {extras !== null && <QuickViewChips extras={extras} ids={ids} />}
       {grouped && <ListSearchField hint={labels?.searchHint ?? hint} label={placeholder} onChangeText={setQuery} onSubmit={pickFirst} placeholder={placeholder} testID={ids.addSearch} value={query} />}
       {sections.map((section) => (
@@ -50,6 +53,7 @@ export function AddFilterMenu({ facets, hint, ids, onPick, onClose, labels }: Ad
           ))}
         </View>
       ))}
+      </ScrollView>
     </View>
   );
 }

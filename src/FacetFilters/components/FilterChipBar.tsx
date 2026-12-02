@@ -51,8 +51,8 @@ export function FilterChipBar({ facets, values, onChange, defaultValues = NO_VAL
 
   const chips = (
     <>
-      {leading}
       {addAtStart ? addButton : null}
+      {leading}
       {bar.shown.map((f) => (
         <View key={f.key} onLayout={anchors.onChipLayout(f.key)}>
         <FilterChip
