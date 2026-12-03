@@ -49,8 +49,8 @@ export function RowCells<T>({
   const inline = layout === CardLineLayout.Inline;
   const { keepWords } = useContext(TableDefaultsContext);
   const wrapLongValue = inline && keepWords === true;
-  if (stacked && layout === CardLineLayout.Compact) {
-    return <CompactCardLines columns={columns} labelColor={labelColor} row={row} rowTestID={rowTestID} styleOverrides={o} textColor={textColor} />;
+  if (stacked && (layout === CardLineLayout.Compact || layout === CardLineLayout.CompactLabelled)) {
+    return <CompactCardLines columns={columns} labelColor={labelColor} labelled={layout === CardLineLayout.CompactLabelled} row={row} rowTestID={rowTestID} styleOverrides={o} textColor={textColor} />;
   }
   if (stacked) {
     return (
