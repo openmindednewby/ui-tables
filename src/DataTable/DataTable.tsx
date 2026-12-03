@@ -54,7 +54,7 @@ import { densitySlotStyles, rowPaddingToCells, TableDensityContext, withDensityC
 import { TableDefaultsContext } from './TableDefaults';
 import { TableHeader } from './TableHeader';
 import { useRovingFocus } from './useRovingFocus';
-import { useStackedLayout } from './useStackedLayout';
+import { useGridMinWidth, useStackedLayout } from './useStackedLayout';
 import { useTableSelection } from './useTableSelection';
 import type { DataTableProps } from './types';
 
@@ -81,7 +81,7 @@ export function DataTable<T>(props: DataTableProps<T>): React.ReactElement {
   const reducedMotion = useReducedMotion();
   const animateRowEntrance = animateRows && !reducedMotion;
   const { colors } = theme;
-  const { stacked, onLayout } = useStackedLayout(stackBreakpoint, containerStackEnabled);
+  const { stacked, onLayout } = useStackedLayout(stackBreakpoint, containerStackEnabled, useGridMinWidth(columns, density, callerOverrides?.headRow, onSelectionChange !== undefined));
   const frame = { backgroundColor: colors.surface, borderColor: colors.border };
   const joined = useContext(JoinedFrameContext);
   const dense = densitySlotStyles(density);
