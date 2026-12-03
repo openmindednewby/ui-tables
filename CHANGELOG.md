@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- `DataTable` card stack: opt-in `CardLineLayout.CompactLabelled` is the `Compact` card with the title and each `cardAction` cell keeping their column header as a `Header: ` prefix, so a 360 card drops no column label. `Compact` is unchanged. Showcase story `CompactLabelledCard.showcase.tsx`.
 - `Pager`: optional `nextTestID` / `prevTestID` set the testIDs of the Next / Previous buttons (defaults `ui-pager-next` / `ui-pager-prev`, unchanged); the busy spinner follows as `<testID>-spinner`. No Pager showcase story exists.
 - `FilterChipBar`: Add filter can sit first in the chip row: `ChipLookProvider look={{ addFilterPosition: AddFilterPosition.Start }}` (default `End`, unchanged). Showcase story `AddFilterPosition.showcase.tsx`; pick page `docs/picks/add-filter-position/`.
 - Chip editor popover (wide screens) stays inside the window: moved up when it would run past the bottom edge, capped at the window height with its content scrolling inside (`placePopover`). Before, a chip row low on a 1280 x 720 page put the popover at 610..1412 px and no option was reachable.
