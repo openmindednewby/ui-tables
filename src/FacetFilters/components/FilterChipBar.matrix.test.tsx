@@ -22,3 +22,14 @@ describe('FilterChipBar with an active matrix filter', () => {
     expect([chip.textContent, chip.getAttribute('aria-label')]).toEqual(['Check: Face failed', 'Check: Face failed']);
   });
 });
+
+describe('FilterChipBar with a filter of one option', () => {
+  it('with that option picked, shows and announces its label', () => {
+    const waiting: FacetDefinition = { key: 'waiting', label: 'Waiting', kind: 'single', options: [{ value: 'review', label: 'For review' }] };
+    render(<FilterChipBar facets={[waiting]} labels={LABELS} onChange={jest.fn()} testIDPrefix="t" values={{ waiting: ['review'] }} />);
+
+    const chip = screen.getByTestId(facetTestIds('t').chip('waiting'));
+
+    expect([chip.textContent, chip.getAttribute('aria-label'), chip.getAttribute('data-active')]).toEqual(['Waiting: For review', 'Waiting: For review', 'true']);
+  });
+});

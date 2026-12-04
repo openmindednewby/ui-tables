@@ -100,12 +100,36 @@ describe('facetSummary', () => {
     expect(result).toBe('3 selected');
   });
 
-  it('with every option picked, returns the all label', () => {
+  it('with every one of several options picked, returns the all label', () => {
+    const picked = STATUS.options.map((option) => option.value);
+
+    const result = facetSummary(STATUS, picked, LABELS);
+
+    expect(result).toBe('All');
+  });
+
+  it('with the only option picked, returns its label because it still filters', () => {
     const picked = ['high'];
 
     const result = facetSummary(RISK, picked, LABELS);
 
-    expect(result).toBe('All');
+    expect(result).toBe('High');
+  });
+
+  it('with every option picked of a filter whose options leave rows out, returns the count', () => {
+    const picked = STATUS.options.map((option) => option.value);
+
+    const result = facetSummary({ ...STATUS, allStillFilters: true }, picked, LABELS);
+
+    expect(result).toBe('4 selected');
+  });
+
+  it('with a saved value that is no longer an option, returns the value instead of nothing or all', () => {
+    const picked = ['old'];
+
+    const result = facetSummary(RISK, picked, LABELS);
+
+    expect(result).toBe('old');
   });
 
   it('with nothing picked and no none label, returns the all label', () => {
@@ -141,7 +165,7 @@ describe('facetSummary of a matrix filter', () => {
     ['one cell', ['face.bad'], 'Face failed'],
     ['two cells', ['paper.ok', 'face.bad'], 'Face failed, Paper passed'],
     ['three cells', ['face.ok', 'face.bad', 'paper.ok'], '3 selected'],
-    ['every cell', ['face.ok', 'face.bad', 'paper.ok', 'paper.bad'], 'All'],
+    ['every cell', ['face.ok', 'face.bad', 'paper.ok', 'paper.bad'], '4 selected'],
     ['a row that no longer exists', ['voice.bad'], 'voice failed'],
     ['a column that no longer exists', ['face.late'], 'Face late'],
     ['a value that is not a cell', ['old'], 'old'],
