@@ -2,7 +2,7 @@
 
 ## Unreleased
 
-- Chip editor sheet (below 768 px): never taller than the visible screen, also while the keyboard is open. The options scroll (`<editor>-options`); title, Clear, Done, search and a matrix filter's Apply stay in place. Before, a long list ran past the top of the screen. The wide popover is unchanged. Showcase story `LongFilterSheet.showcase.tsx`.
+- Chip editor sheet (below 768 px): never taller than the visible screen. On the web that also holds while the on-screen keyboard is open; native apps do not subtract the keyboard. The options scroll (`<editor>-options`); title, Clear, Done, search and a matrix filter's Apply stay in place. Before, a long list ran past the top of the screen. The wide popover is unchanged. Showcase story `LongFilterSheet.showcase.tsx`.
 - An active matrix filter's chip names its picked cells ("Check: Face failed", a count above two) on screen and for screen readers; before, it read only "Check:". A saved cell whose row or column is gone shows its stored key for that part.
 - `AddFilterExtras`: optional `onOpen`, called once each time the Add filter menu opens, so counts can be loaded then. Without it nothing changes. Same story.
 - `DataTable` with `containerStackEnabled`: the table also stacks when its measured frame is narrower than the grid's minimum (the sum of the columns' `minWidth`, gaps, padding, selection gutter and border). Before, a frame above the 768 px breakpoint but below that minimum drew a header and rows wider than the frame, so the last columns were cut at the card edge (a nine-column match table needed 946 px inside a 909 px card at 1280). Tables whose columns set no `minWidth` are unchanged. Showcase story `ContainerStack.showcase.tsx` adds the case.

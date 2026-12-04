@@ -151,4 +151,20 @@ describe('facetSummary of a matrix filter', () => {
 
     expect(result).toBe(expected);
   });
+
+  it('with a saved cell while the rows and columns are still empty, names the cell instead of all', () => {
+    const loading: FacetDefinition = { ...CHECK, matrix: { rows: [], columns: [] } };
+
+    const result = facetSummary(loading, ['face.bad'], LABELS);
+
+    expect(result).toBe('face bad');
+  });
+
+  it('with one real cell and only a gone cell picked, names the gone cell instead of all', () => {
+    const single: FacetDefinition = { ...CHECK, matrix: { rows: [{ value: 'face', label: 'Face' }], columns: [{ value: 'ok', label: 'passed' }] } };
+
+    const result = facetSummary(single, ['face.bad'], LABELS);
+
+    expect(result).toBe('Face bad');
+  });
 });

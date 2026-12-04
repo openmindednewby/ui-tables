@@ -31,7 +31,8 @@ export function isSameFacets(a: FacetValues, b: FacetValues): boolean {
 export function facetSummary(facet: FacetDefinition, picked: readonly string[], labels: FilterChipBarLabels): string {
   if (picked.length === 0) return labels.noneSelected ?? labels.allSelected;
   const options = facet.matrix === undefined ? facet.options : matrixCells(facet.matrix, picked);
-  if (picked.length === options.length) return labels.allSelected;
+  const existing = facet.matrix === undefined ? facet.options.length : facet.matrix.rows.length * facet.matrix.columns.length;
+  if (picked.length === existing && options.length === existing) return labels.allSelected;
   if (picked.length > MAX_SUMMARY_LABELS) return labels.countSelected(picked.length);
   return options.filter((o) => picked.includes(o.value)).map((o) => o.label).join(SUMMARY_JOINER);
 }
