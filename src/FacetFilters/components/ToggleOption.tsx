@@ -4,6 +4,7 @@ import { Pressable, Text } from 'react-native';
 import { useUi } from '@dloizides/ui-feedback';
 
 import { ToggleRole } from '../ToggleRole';
+import { spaceKeyProps } from '../utils/spaceKeyProps';
 import { facetStyles as s } from './styles';
 
 const CHECK_MARK = '✓';
@@ -32,6 +33,7 @@ export function ToggleOption({ label, selected, onPress, hint, role, disabled = 
   const brand = theme.palette.primary['500'];
   return (
     <Pressable
+      {...spaceKeyProps(onPress, disabled)}
       accessibilityHint={hint}
       accessibilityLabel={label}
       accessibilityRole={role}
