@@ -124,3 +124,31 @@ describe('facetSummary', () => {
     expect(result).toBe('Any');
   });
 });
+
+const CHECK: FacetDefinition = {
+  key: 'check',
+  label: 'Check',
+  kind: 'matrix',
+  options: [],
+  matrix: {
+    rows: [{ value: 'face', label: 'Face' }, { value: 'paper', label: 'Paper' }],
+    columns: [{ value: 'ok', label: 'passed' }, { value: 'bad', label: 'failed' }],
+  },
+};
+
+describe('facetSummary of a matrix filter', () => {
+  it.each([
+    ['one cell', ['face.bad'], 'Face failed'],
+    ['two cells', ['paper.ok', 'face.bad'], 'Face failed, Paper passed'],
+    ['three cells', ['face.ok', 'face.bad', 'paper.ok'], '3 selected'],
+    ['every cell', ['face.ok', 'face.bad', 'paper.ok', 'paper.bad'], 'All'],
+    ['a row that no longer exists', ['voice.bad'], 'voice failed'],
+    ['a column that no longer exists', ['face.late'], 'Face late'],
+    ['a value that is not a cell', ['old'], 'old'],
+    ['nothing', [], 'All'],
+  ])('with %s picked, returns its text', (_name, picked, expected) => {
+    const result = facetSummary(CHECK, picked, LABELS);
+
+    expect(result).toBe(expected);
+  });
+});
