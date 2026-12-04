@@ -1,15 +1,15 @@
 import React from 'react';
-import { Platform, Pressable, Text, View, type PressableProps } from 'react-native';
+import { Pressable, Text, View } from 'react-native';
 
 import { useUi } from '@dloizides/ui-feedback';
 
 import { ToggleRole } from '../ToggleRole';
 import { readableInk } from '../components/readableInk';
+import { spaceKeyProps } from '../utils/spaceKeyProps';
 import { editorStyles as e } from './editorStyles';
 import { strongBrand } from './strongBrand';
 
 const CHECK = '\u2713';
-const SPACE = ' ';
 
 export interface TogglePillProps {
   label: string;
@@ -19,16 +19,6 @@ export interface TogglePillProps {
   role: ToggleRole | `${ToggleRole}`;
   testID: string;
   tone?: string;
-}
-
-function spaceKeyProps(onPress: () => void): PressableProps {
-  if (Platform.OS !== 'web') return {};
-  const onKeyDown = (event: React.KeyboardEvent): void => {
-    if (event.key !== SPACE || event.target !== event.currentTarget) return;
-    event.preventDefault();
-    if (!event.repeat) onPress();
-  };
-  return { onKeyDown } as unknown as PressableProps;
 }
 
 /** One rounded on/off pill, the same width in both states; a picked one is brand-filled and has a check mark. */

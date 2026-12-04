@@ -4,6 +4,7 @@ import { Pressable, Text, View } from 'react-native';
 import { useUi } from '@dloizides/ui-feedback';
 
 import type { FacetOption } from '../types';
+import { spaceKeyProps } from '../utils/spaceKeyProps';
 import { editorStyles as e } from './editorStyles';
 import { strongBrand } from './strongBrand';
 
@@ -26,6 +27,7 @@ export function SegmentedChoice({ label, options, selected, onPick, hint, testID
         const on = o.value === selected;
         return (
           <Pressable
+            {...spaceKeyProps(() => onPick(o.value))}
             accessibilityHint={hint}
             accessibilityLabel={o.label}
             accessibilityRole="radio"
