@@ -2,6 +2,7 @@
 
 ## 3.39.0
 
+- A free-text filter's chip shows the typed text after the colon ("Reference: REF-1042"), on screen and for screen readers; before, nothing followed the colon. A typed or stored text that is no option is cut to 60 characters with an ellipsis.
 - Quick views are as narrow as before 3.38.1: a pill that is never ticked keeps no room for the tick (`TogglePill canTick={false}`).
 - A filter chip reads "all" only when the pick leaves no row out: a filter with one option shows that option's label, and a matrix filter with every cell picked shows the count. A filter whose options do not cover every row says so with the new optional `FacetDefinition.allStillFilters`. A saved value that is no longer an option shows its stored value. Filters with several options and no flag are unchanged.
 
@@ -10,7 +11,7 @@
 - `SegmentedChoice` and `ToggleOption` (single-choice filters, Add filter rows, column picker): Space picks the focused item on the web instead of scrolling, as on `TogglePill`. A disabled row ignores it.
 - `TogglePill` (filter options, matrix cells, date ranges, quick views): Space toggles the focused pill on the web instead of scrolling the list. A pill is as wide ticked as not: the room of the tick is always kept and the picked label is no longer bold, so picking never moves the other pills. A label longer than the row wraps instead of being cut.
 
-## Unreleased
+## 3.33.0 to 3.38.0
 
 - Chip editor sheet (below 768 px): never taller than the visible screen. On the web that also holds while the on-screen keyboard is open; native apps do not subtract the keyboard. The options scroll (`<editor>-options`); title, Clear, Done, search and a matrix filter's Apply stay in place. Before, a long list ran past the top of the screen. The wide popover is unchanged. Showcase story `LongFilterSheet.showcase.tsx`.
 - An active matrix filter's chip names its picked cells ("Check: Face failed", a count above two) on screen and for screen readers; before, it read only "Check:". A saved cell whose row or column is gone shows its stored key for that part.

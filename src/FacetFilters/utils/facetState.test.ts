@@ -169,6 +169,7 @@ describe('facetSummary of a matrix filter', () => {
     ['a row that no longer exists', ['voice.bad'], 'voice failed'],
     ['a column that no longer exists', ['face.late'], 'Face late'],
     ['a value that is not a cell', ['old'], 'old'],
+    ['a very long value that is not a cell', ['y'.repeat(80)], `${'y'.repeat(59)}…`],
     ['nothing', [], 'All'],
   ])('with %s picked, returns its text', (_name, picked, expected) => {
     const result = facetSummary(CHECK, picked, LABELS);

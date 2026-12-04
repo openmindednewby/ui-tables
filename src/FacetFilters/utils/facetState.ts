@@ -1,6 +1,7 @@
 import { MAX_SUMMARY_LABELS, SUMMARY_JOINER } from '../constants';
 import type { FacetDefinition, FacetOption, FacetValues, FilterChipBarLabels } from '../types';
 import { matrixCells } from './matrixState';
+import { storedText } from './storedText';
 
 export function removeFacet(values: FacetValues, key: string): FacetValues {
   return Object.fromEntries(Object.entries(values).filter(([k]) => k !== key));
@@ -32,7 +33,7 @@ const isEveryRow = (facet: FacetDefinition, picked: readonly string[]): boolean 
 
 function withGoneOptions(options: readonly FacetOption[], picked: readonly string[]): FacetOption[] {
   const known = new Set(options.map((o) => o.value));
-  return [...options, ...picked.filter((value) => !known.has(value)).map((value) => ({ value, label: value }))];
+  return [...options, ...picked.filter((value) => !known.has(value)).map((value) => ({ value, label: storedText(value) }))];
 }
 
 /** The chip's value text: the picked labels when few, else a count; "all" only when the pick leaves no row out. */
