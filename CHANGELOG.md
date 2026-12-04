@@ -1,7 +1,8 @@
 # Changelog
 
-## 3.38.2
+## 3.39.0
 
+- Quick views are as narrow as before 3.38.1: a pill that is never ticked keeps no room for the tick (`TogglePill canTick={false}`).
 - A filter chip reads "all" only when the pick leaves no row out: a filter with one option shows that option's label, and a matrix filter with every cell picked shows the count. A filter whose options do not cover every row says so with the new optional `FacetDefinition.allStillFilters`. A saved value that is no longer an option shows its stored value. Filters with several options and no flag are unchanged.
 
 ## 3.38.1
