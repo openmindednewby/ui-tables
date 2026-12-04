@@ -22,3 +22,28 @@ describe('FilterChipBar with an active matrix filter', () => {
     expect([chip.textContent, chip.getAttribute('aria-label')]).toEqual(['Check: Face failed', 'Check: Face failed']);
   });
 });
+
+describe('FilterChipBar with a filter of one option', () => {
+  it('with that option picked, shows and announces its label', () => {
+    const waiting: FacetDefinition = { key: 'waiting', label: 'Waiting', kind: 'single', options: [{ value: 'review', label: 'For review' }] };
+    render(<FilterChipBar facets={[waiting]} labels={LABELS} onChange={jest.fn()} testIDPrefix="t" values={{ waiting: ['review'] }} />);
+
+    const chip = screen.getByTestId(facetTestIds('t').chip('waiting'));
+
+    expect([chip.textContent, chip.getAttribute('aria-label'), chip.getAttribute('data-active')]).toEqual(['Waiting: For review', 'Waiting: For review', 'true']);
+  });
+});
+
+describe('FilterChipBar with a free-text filter', () => {
+  it.each([
+    ['a short text', 'REF-1042', 'REF-1042'],
+    ['a text over 60 characters', 'x'.repeat(80), `${'x'.repeat(59)}…`],
+  ])('with %s typed, shows and announces it after the colon', (_name, typed, shown) => {
+    const reference: FacetDefinition = { key: 'reference', label: 'Reference', kind: 'text', options: [] };
+    render(<FilterChipBar facets={[reference]} labels={LABELS} onChange={jest.fn()} testIDPrefix="t" values={{ reference: [typed] }} />);
+
+    const chip = screen.getByTestId(facetTestIds('t').chip('reference'));
+
+    expect([chip.textContent, chip.getAttribute('aria-label')]).toEqual([`Reference: ${shown}`, `Reference: ${shown}`]);
+  });
+});

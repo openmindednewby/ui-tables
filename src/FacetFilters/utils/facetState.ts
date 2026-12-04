@@ -1,6 +1,7 @@
 import { MAX_SUMMARY_LABELS, SUMMARY_JOINER } from '../constants';
-import type { FacetDefinition, FacetValues, FilterChipBarLabels } from '../types';
+import type { FacetDefinition, FacetOption, FacetValues, FilterChipBarLabels } from '../types';
 import { matrixCells } from './matrixState';
+import { storedText } from './storedText';
 
 export function removeFacet(values: FacetValues, key: string): FacetValues {
   return Object.fromEntries(Object.entries(values).filter(([k]) => k !== key));
@@ -27,12 +28,19 @@ export function isSameFacets(a: FacetValues, b: FacetValues): boolean {
   });
 }
 
-/** The chip's value text: the picked labels when few, else a count; every option or none picked reads as "all". */
+const isEveryRow = (facet: FacetDefinition, picked: readonly string[]): boolean =>
+  facet.matrix === undefined && facet.allStillFilters !== true && facet.options.length > 1 && picked.length === facet.options.length && facet.options.every((o) => picked.includes(o.value));
+
+function withGoneOptions(options: readonly FacetOption[], picked: readonly string[]): FacetOption[] {
+  const known = new Set(options.map((o) => o.value));
+  return [...options, ...picked.filter((value) => !known.has(value)).map((value) => ({ value, label: storedText(value) }))];
+}
+
+/** The chip's value text: the picked labels when few, else a count; "all" only when the pick leaves no row out. */
 export function facetSummary(facet: FacetDefinition, picked: readonly string[], labels: FilterChipBarLabels): string {
   if (picked.length === 0) return labels.noneSelected ?? labels.allSelected;
-  const options = facet.matrix === undefined ? facet.options : matrixCells(facet.matrix, picked);
-  const existing = facet.matrix === undefined ? facet.options.length : facet.matrix.rows.length * facet.matrix.columns.length;
-  if (picked.length === existing && options.length === existing) return labels.allSelected;
+  if (isEveryRow(facet, picked)) return labels.allSelected;
   if (picked.length > MAX_SUMMARY_LABELS) return labels.countSelected(picked.length);
+  const options = facet.matrix === undefined ? withGoneOptions(facet.options, picked) : matrixCells(facet.matrix, picked);
   return options.filter((o) => picked.includes(o.value)).map((o) => o.label).join(SUMMARY_JOINER);
 }

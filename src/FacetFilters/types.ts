@@ -12,6 +12,8 @@ export interface FacetDefinition {
   key: string;
   label: string;
   options: readonly FacetOption[];
+  /** True when the options leave some rows out, so picking all of them still filters and never reads as "all". */
+  allStillFilters?: boolean;
   /** How the open chip edits: many values (default), one value with Any, or many with a search box. */
   kind?: FacetKind | `${FacetKind}`;
   /** The Add filter menu group this facet is listed under. */

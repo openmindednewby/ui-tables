@@ -1,4 +1,5 @@
 import type { FacetMatrix, FacetOption, FacetValues } from '../types';
+import { storedText } from './storedText';
 
 const CELL_SEPARATOR = '.';
 
@@ -24,7 +25,7 @@ function goneCell(matrix: FacetMatrix, value: string): FacetOption {
   const [row = '', ...rest] = value.split(CELL_SEPARATOR);
   const column = rest.join(CELL_SEPARATOR);
   const labelIn = (options: readonly FacetOption[], part: string): string => options.find((o) => o.value === part)?.label ?? part;
-  return { value, label: `${labelIn(matrix.rows, row)} ${labelIn(matrix.columns, column)}`.trim() };
+  return { value, label: storedText(`${labelIn(matrix.rows, row)} ${labelIn(matrix.columns, column)}`.trim()) };
 }
 
 /** Every cell as "Row column", then each picked cell the matrix no longer has, named by what is left of it. */

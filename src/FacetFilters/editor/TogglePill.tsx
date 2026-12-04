@@ -19,10 +19,11 @@ export interface TogglePillProps {
   role: ToggleRole | `${ToggleRole}`;
   testID: string;
   tone?: string;
+  canTick?: boolean;
 }
 
-/** One rounded on/off pill, the same width in both states; a picked one is brand-filled and has a check mark. */
-export function TogglePill({ label, selected, onPress, hint, role, testID, tone }: TogglePillProps): React.ReactElement {
+/** One rounded on/off pill, as wide ticked as not; `canTick={false}` drops the tick's room for a pill never ticked. */
+export function TogglePill({ label, selected, onPress, hint, role, testID, tone, canTick = true }: TogglePillProps): React.ReactElement {
   const { theme } = useUi();
   const brand = theme.palette.primary['500'];
   const ink = selected ? readableInk(theme.colors.text, [brand], theme.colors.surface) : theme.colors.text;
@@ -36,7 +37,7 @@ export function TogglePill({ label, selected, onPress, hint, role, testID, tone 
       accessibilityState={{ checked: selected }}
       aria-checked={selected}
       onPress={onPress}
-      style={[e.pill, !selected && e.pillOff, look]}
+      style={[e.pill, canTick && !selected && e.pillOff, look]}
       testID={testID}
     >
       {tone !== undefined && <View aria-hidden style={[e.dot, { backgroundColor: tone }]} testID={`${testID}-dot`} />}

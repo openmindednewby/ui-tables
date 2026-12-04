@@ -67,4 +67,12 @@ describe('TogglePill', () => {
 
     expect([on.tick > 0, on.padding + on.tick, on.weight]).toEqual([true, off.padding + off.tick, off.weight]);
   });
+
+  it('that can be ticked, keeps room for the tick while it is off', () => {
+    renderPill(false);
+
+    const pill = getComputedStyle(screen.getByTestId(ID));
+
+    expect([pill.paddingLeft, pill.paddingRight]).toEqual(['23px', '23px']);
+  });
 });
