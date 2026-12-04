@@ -12,6 +12,8 @@ const SMALL_GAP = 6;
 const TIGHT_GAP = 4;
 const SEG_PAD = 3;
 const PAD_H = 14;
+const PILL_PAD_V = 4;
+const TICK = 12;
 const DOT = 8;
 const FONT = 14;
 const GROUP_FONT = 12;
@@ -33,9 +35,11 @@ export const POPOVER_WIDTH = 360;
 
 export const editorStyles = StyleSheet.create({
   pills: { flexDirection: 'row', flexWrap: 'wrap', gap: GAP },
-  pill: { flexDirection: 'row', alignItems: 'center', gap: SMALL_GAP, minHeight: MIN_TARGET_PX, paddingHorizontal: PAD_H, borderWidth: BORDER, borderRadius: PILL_RADIUS },
-  pillText: { fontSize: FONT },
+  pill: { flexDirection: 'row', alignItems: 'center', gap: SMALL_GAP, maxWidth: '100%', minHeight: MIN_TARGET_PX, paddingHorizontal: PAD_H, paddingVertical: PILL_PAD_V, borderWidth: BORDER, borderRadius: PILL_RADIUS },
+  pillOff: { paddingHorizontal: PAD_H + (TICK + SMALL_GAP) / 2 },
+  pillText: { flexShrink: 1, fontSize: FONT },
   pillTextOn: { fontWeight: BOLD },
+  tick: { flexShrink: 0, fontSize: FONT, textAlign: 'center', width: TICK },
   dot: { width: DOT, height: DOT, borderRadius: DOT / 2 },
   seg: { flexDirection: 'row', flexWrap: 'wrap', borderWidth: BORDER, borderRadius: SEG_RADIUS, padding: SEG_PAD, gap: SEG_PAD },
   segItem: { flexGrow: 1, minHeight: MIN_TARGET_PX, alignItems: 'center', justifyContent: 'center', paddingHorizontal: PAD_H, borderRadius: SEG_INNER_RADIUS, borderWidth: ON_BORDER, borderColor: 'transparent' },
