@@ -1,4 +1,4 @@
-import type { FacetValues } from '../types';
+import type { FacetMatrix, FacetOption, FacetValues } from '../types';
 
 const CELL_SEPARATOR = '.';
 
@@ -16,4 +16,20 @@ export function applyMatrix(values: FacetValues, key: string, modeKey: string | 
   const next: Record<string, readonly string[] | undefined> = { ...values, [key]: picked ? [...draft] : undefined };
   if (modeKey !== undefined) next[modeKey] = picked && mode !== '' ? [mode] : undefined;
   return Object.fromEntries(Object.entries(next).filter(([, value]) => value !== undefined && value.length > 0));
+}
+
+const cellOf = (row: FacetOption, column: FacetOption): FacetOption => ({ value: cellValue(row.value, column.value), label: `${row.label} ${column.label}` });
+
+function goneCell(matrix: FacetMatrix, value: string): FacetOption {
+  const [row = '', ...rest] = value.split(CELL_SEPARATOR);
+  const column = rest.join(CELL_SEPARATOR);
+  const labelIn = (options: readonly FacetOption[], part: string): string => options.find((o) => o.value === part)?.label ?? part;
+  return { value, label: `${labelIn(matrix.rows, row)} ${labelIn(matrix.columns, column)}`.trim() };
+}
+
+/** Every cell as "Row column", then each picked cell the matrix no longer has, named by what is left of it. */
+export function matrixCells(matrix: FacetMatrix, picked: readonly string[]): FacetOption[] {
+  const cells = matrix.rows.flatMap((row) => matrix.columns.map((column) => cellOf(row, column)));
+  const known = new Set(cells.map((cell) => cell.value));
+  return [...cells, ...picked.filter((value) => !known.has(value)).map((value) => goneCell(matrix, value))];
 }

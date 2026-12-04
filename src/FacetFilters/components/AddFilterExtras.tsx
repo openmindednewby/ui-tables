@@ -8,11 +8,12 @@ export interface QuickView {
   count?: number | null;
 }
 
-/** Quick views shown above the Add filter menu, with the handler that applies one. */
+/** Quick views above the Add filter menu; `onOpen` is called once each time the menu opens. */
 export interface AddFilterExtras {
   quickViews: readonly QuickView[];
   title: string;
   onQuickView: (key: string) => void;
+  onOpen?: () => void;
 }
 
 export interface AddFilterExtrasProviderProps {

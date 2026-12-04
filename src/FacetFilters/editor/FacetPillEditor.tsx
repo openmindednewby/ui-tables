@@ -9,6 +9,7 @@ import { EditorHeader, type EditorAction } from './EditorHeader';
 import { PillGroup } from './PillGroup';
 import { SearchPills } from './SearchPills';
 import { SegmentedChoice } from './SegmentedChoice';
+import { SheetOptions } from './SheetOptions';
 import { editorStyles as e } from './editorStyles';
 
 const ANY_VALUE = '';
@@ -34,23 +35,30 @@ export function FacetPillEditor({ facet, selected, onToggle, onPickOnly, onClear
   const optionID = (value: string): string => (value === ANY_VALUE ? `${ids.editor}-any` : ids.option(facet.key, value));
   const isSelected = (value: string): boolean => selected.includes(value);
   const kind = facet.kind ?? FacetKind.Multi;
+  const optionsTestID = `${ids.editor}-options`;
   return (
     <View accessibilityLabel={facet.label} style={e.body} testID={ids.editor}>
       <EditorHeader clear={action(labels.clear, labels.clearHint, onClear, `${ids.editor}-clear`)} done={action(labels.done, labels.doneHint, onDone, `${ids.editor}-done`)} title={facet.label} />
       {kind === FacetKind.Single && (
-        <SegmentedChoice
-          hint={labels.optionHint}
-          label={facet.label}
-          onPick={(v) => onPickOnly(v === ANY_VALUE ? null : v)}
-          options={[{ value: ANY_VALUE, label: labels.any ?? labels.allSelected }, ...facet.options]}
-          selected={selected[0] ?? ANY_VALUE}
-          testIDOf={optionID}
-        />
+        <SheetOptions testID={optionsTestID}>
+          <SegmentedChoice
+            hint={labels.optionHint}
+            label={facet.label}
+            onPick={(v) => onPickOnly(v === ANY_VALUE ? null : v)}
+            options={[{ value: ANY_VALUE, label: labels.any ?? labels.allSelected }, ...facet.options]}
+            selected={selected[0] ?? ANY_VALUE}
+            testIDOf={optionID}
+          />
+        </SheetOptions>
       )}
       {kind === FacetKind.Search && (
-        <SearchPills isSelected={isSelected} label={facet.label} onToggle={onToggle} optionHint={labels.optionHint} options={facet.options} placeholder={labels.searchPlaceholder ?? facet.label} searchHint={labels.searchHint ?? labels.optionHint} testID={`${ids.editor}-search`} testIDOf={optionID} />
+        <SearchPills isSelected={isSelected} label={facet.label} onToggle={onToggle} optionHint={labels.optionHint} options={facet.options} optionsTestID={optionsTestID} placeholder={labels.searchPlaceholder ?? facet.label} searchHint={labels.searchHint ?? labels.optionHint} testID={`${ids.editor}-search`} testIDOf={optionID} />
       )}
-      {kind === FacetKind.Multi && <PillGroup hint={labels.optionHint} isSelected={isSelected} label={facet.label} onPress={onToggle} options={facet.options} role={ToggleRole.Checkbox} testIDOf={optionID} />}
+      {kind === FacetKind.Multi && (
+        <SheetOptions testID={optionsTestID}>
+          <PillGroup hint={labels.optionHint} isSelected={isSelected} label={facet.label} onPress={onToggle} options={facet.options} role={ToggleRole.Checkbox} testIDOf={optionID} />
+        </SheetOptions>
+      )}
     </View>
   );
 }

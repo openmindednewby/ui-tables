@@ -25,6 +25,8 @@ const SHADOW_OPACITY = 0.3;
 const SHADOW_Y = 12;
 const SCRIM_OPACITY = 0.42;
 const LAYER = 10;
+const SHEET_TOP_GAP = 48;
+const FOCUS_RING = 3;
 const BOLD = '600' as const;
 
 export const POPOVER_WIDTH = 360;
@@ -42,13 +44,16 @@ export const editorStyles = StyleSheet.create({
   actions: { flexDirection: 'row', alignItems: 'center', gap: TIGHT_GAP },
   done: { minHeight: MIN_TARGET_PX, justifyContent: 'center', paddingHorizontal: SHEET_PAD, borderRadius: SEG_RADIUS },
   doneText: { fontSize: FONT, fontWeight: BOLD },
-  body: { gap: GAP },
+  body: { flexShrink: 1, gap: GAP },
+  options: { flexGrow: 0, flexShrink: 1, margin: -FOCUS_RING },
+  optionsContent: { gap: GAP, padding: FOCUS_RING },
   group: { fontSize: GROUP_FONT, fontWeight: BOLD },
   search: { minHeight: MIN_TARGET_PX, borderWidth: BORDER, borderRadius: SEG_RADIUS, paddingHorizontal: PAD_H, fontSize: FONT },
   popover: { position: 'absolute', zIndex: LAYER, width: POPOVER_WIDTH, maxWidth: '100%', borderWidth: BORDER, borderRadius: POP_RADIUS, padding: POP_PAD, shadowOpacity: SHADOW_OPACITY, shadowRadius: SHADOW_RADIUS, shadowOffset: { width: 0, height: SHADOW_Y } },
   marker: { position: 'absolute', width: 0, height: 0 },
   backdrop: { position: 'absolute', top: 0, left: 0, right: 0, bottom: 0 },
-  modalRoot: { flex: 1, justifyContent: 'flex-end' },
+  modalRoot: { flex: 1 },
+  sheetArea: { flex: 1, justifyContent: 'flex-end', paddingTop: SHEET_TOP_GAP },
   scrim: { position: 'absolute', top: 0, left: 0, right: 0, bottom: 0, opacity: SCRIM_OPACITY },
-  sheet: { borderTopLeftRadius: SHEET_RADIUS, borderTopRightRadius: SHEET_RADIUS, paddingHorizontal: SHEET_PAD, paddingTop: GAP, paddingBottom: SHEET_PAD },
+  sheet: { flexShrink: 1, borderTopLeftRadius: SHEET_RADIUS, borderTopRightRadius: SHEET_RADIUS, paddingHorizontal: SHEET_PAD, paddingTop: GAP, paddingBottom: SHEET_PAD },
 });

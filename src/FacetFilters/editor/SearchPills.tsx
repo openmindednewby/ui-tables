@@ -7,6 +7,7 @@ import { ToggleRole } from '../ToggleRole';
 import type { FacetOption } from '../types';
 import { matchingOptions } from '../utils/facetKinds';
 import { PillGroup } from './PillGroup';
+import { SheetOptions } from './SheetOptions';
 import { editorStyles as e } from './editorStyles';
 
 export interface SearchPillsProps {
@@ -18,11 +19,12 @@ export interface SearchPillsProps {
   onToggle: (value: string) => void;
   optionHint: string;
   testID: string;
+  optionsTestID: string;
   testIDOf: (value: string) => string;
 }
 
 /** A search box over a long option list; matching options show as toggle pills. */
-export function SearchPills({ label, placeholder, searchHint, options, isSelected, onToggle, optionHint, testID, testIDOf }: SearchPillsProps): React.ReactElement {
+export function SearchPills({ label, placeholder, searchHint, options, isSelected, onToggle, optionHint, testID, optionsTestID, testIDOf }: SearchPillsProps): React.ReactElement {
   const { theme } = useUi();
   const [query, setQuery] = useState('');
   return (
@@ -37,7 +39,9 @@ export function SearchPills({ label, placeholder, searchHint, options, isSelecte
         testID={testID}
         value={query}
       />
-      <PillGroup hint={optionHint} isSelected={isSelected} label={label} onPress={onToggle} options={matchingOptions(options, query)} role={ToggleRole.Checkbox} testIDOf={testIDOf} />
+      <SheetOptions testID={optionsTestID}>
+        <PillGroup hint={optionHint} isSelected={isSelected} label={label} onPress={onToggle} options={matchingOptions(options, query)} role={ToggleRole.Checkbox} testIDOf={testIDOf} />
+      </SheetOptions>
     </View>
   );
 }

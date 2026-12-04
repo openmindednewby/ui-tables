@@ -10,6 +10,7 @@ import type { FacetDefinition, FacetValues, FilterChipBarLabels } from '../types
 import { facetSummary, isSameFacets, removeFacet } from '../utils/facetState';
 import { OpenFacetEditor } from '../editor/OpenFacetEditor';
 import { useChipAnchors } from '../hooks/useChipAnchors';
+import { useAddFilterExtras } from './AddFilterExtras';
 import { AddFilterMenu } from './AddFilterMenu';
 import { useChipLook } from './ChipLook';
 import { FilterChip } from './FilterChip';
@@ -39,14 +40,19 @@ export function FilterChipBar({ facets, values, onChange, defaultValues = NO_VAL
   const ids = facetTestIds(testIDPrefix);
   const bar = useChipBarState(facets, values, pinnedKeys);
   const look = useChipLook();
+  const extras = useAddFilterExtras();
   const open = bar.openFacet;
   const anchors = useChipAnchors();
   const closeAndChange = (next: FacetValues): void => {
     bar.closeEditor();
     onChange(next);
   };
+  const pressAddFilter = (): void => {
+    if (!bar.adding) extras?.onOpen?.();
+    bar.toggleAdding();
+  };
   const addAtStart = look.addFilterPosition === AddFilterPosition.Start;
-  const addButton = bar.addable.length > 0 ? <TextButton expanded={bar.adding} hint={labels.addFilterHint} label={labels.addFilter} onPress={bar.toggleAdding} testID={ids.addFilter} variant={look.addFilter} /> : null;
+  const addButton = bar.addable.length > 0 ? <TextButton expanded={bar.adding} hint={labels.addFilterHint} label={labels.addFilter} onPress={pressAddFilter} testID={ids.addFilter} variant={look.addFilter} /> : null;
   const showReset = trailing === undefined && !isSameFacets(values, defaultValues);
 
   const chips = (
