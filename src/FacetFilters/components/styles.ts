@@ -2,7 +2,7 @@ import { StyleSheet, type TextStyle } from 'react-native';
 
 import { MIN_TARGET_PX } from '../../minTarget';
 
-const RADIUS = 999;
+const CHIP_RADIUS = MIN_TARGET_PX / 2;
 const BORDER = 1;
 const PAD_H = 12;
 const PAD_V = 8;
@@ -29,7 +29,7 @@ export const facetStyles = StyleSheet.create({
     alignItems: 'center',
     minHeight: MIN_TARGET_PX,
     borderWidth: BORDER,
-    borderRadius: RADIUS,
+    borderRadius: CHIP_RADIUS,
     overflow: 'hidden',
   },
   chipBody: { minHeight: MIN_TARGET_PX, justifyContent: 'center', paddingHorizontal: PAD_H, paddingVertical: PAD_V, flexShrink: 1, minWidth: 0 },

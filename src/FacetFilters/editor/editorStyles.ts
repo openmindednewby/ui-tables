@@ -2,7 +2,7 @@ import { StyleSheet, type TextStyle } from 'react-native';
 
 import { MIN_TARGET_PX } from '../../minTarget';
 
-const PILL_RADIUS = 999;
+const PILL_RADIUS = MIN_TARGET_PX / 2;
 const SEG_RADIUS = 9;
 const SEG_INNER_RADIUS = 6;
 const BORDER = 1;
