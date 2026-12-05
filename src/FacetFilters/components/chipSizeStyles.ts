@@ -10,10 +10,10 @@ const PAD_H = 10;
 const FONT = 13;
 
 export const chipSizeStyles = StyleSheet.create({
-  shell: { flexDirection: 'row', alignItems: 'center', minHeight: MIN_TARGET_PX, position: 'relative' },
+  shell: { flexDirection: 'row', alignItems: 'center', minHeight: MIN_TARGET_PX, position: 'relative', maxWidth: '100%', flexShrink: 1 },
   hitBox: { position: 'absolute', left: 0, right: 0, top: 0, bottom: 0 },
   backdrop: { position: 'absolute', left: 0, right: 0, top: PILL_INSET, bottom: PILL_INSET, borderWidth: BORDER, borderRadius: RADIUS },
   dashed: { borderStyle: 'dashed' },
-  body: { minHeight: MIN_TARGET_PX, justifyContent: 'center', paddingHorizontal: PAD_H, flexShrink: 1 },
+  body: { minHeight: MIN_TARGET_PX, justifyContent: 'center', paddingHorizontal: PAD_H, flexShrink: 1, minWidth: 0 },
   text: { fontSize: FONT },
 });

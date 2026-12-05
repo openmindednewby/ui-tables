@@ -3,6 +3,7 @@ import { Pressable, Text, View } from 'react-native';
 
 import { useUi } from '@dloizides/ui-feedback';
 
+import { useWebTitle } from '../hooks/useWebTitle';
 import { facetTestIds } from '../testIds';
 import { ChipSize } from '../ChipSize';
 import { activeDataSet } from './activeDataSet';
@@ -38,6 +39,7 @@ export function FilterChip({ facetKey, label, summary, open, onPress, onRemove, 
   const text = `${label}${LABEL_SEPARATOR}${summary}`;
   const compact = useChipLook().size === ChipSize.Compact;
   const tone = chipTone(theme, active);
+  const titleRef = useWebTitle(text);
   return (
     <View style={compact ? c.shell : [s.chip, tone]}>
       {compact && <ChipBackdrop testID={`${ids.chip(facetKey)}-pill`} tone={tone} />}
@@ -48,6 +50,7 @@ export function FilterChip({ facetKey, label, summary, open, onPress, onRemove, 
         accessibilityState={{ expanded: open }}
         {...activeDataSet(active)}
         onPress={onPress}
+        ref={titleRef}
         style={compact ? c.body : s.chipBody}
         testID={ids.chip(facetKey)}
       >

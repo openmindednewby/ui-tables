@@ -1,5 +1,9 @@
 # Changelog
 
+## 3.39.1
+
+- A filter chip never runs past its row or card: a long label shortens with an ellipsis inside the chip, and the remove cross keeps its full 44 px tap box. The full text stays the chip's screen reader name and, on the web, its title. Before, a long stored text at 360 px pushed the chip past the card edge and hid the cross.
+
 ## 3.39.0
 
 - A free-text filter's chip shows the typed text after the colon ("Reference: REF-1042"), on screen and for screen readers; before, nothing followed the colon. A typed or stored text that is no option is cut to 60 characters with an ellipsis.
