@@ -8,7 +8,8 @@
 import React, { useContext } from 'react';
 import { Text, View } from 'react-native';
 
-import { cellMinWidth, NO_WRAP_TEXT, titleRef } from './cellFit';
+import { titleRef } from '../shared/titleRef';
+import { cellMinWidth, NO_WRAP_TEXT } from './cellFit';
 import { CellFitContext, fitLines } from './cellFitContext';
 import { cellPaddingStyle, TableDensityContext } from './density';
 import { TableDefaultsContext } from './TableDefaults';

@@ -3,6 +3,7 @@
 ## 3.39.1
 
 - A filter chip never runs past its row or card: a long label shortens with an ellipsis inside the chip, and the remove cross keeps its full 44 px tap box. The full text stays the chip's screen reader name and, on the web, its title. Before, a long stored text at 360 px pushed the chip past the card edge and hid the cross.
+- A quick view never runs past its row: a long label, even one long word, ends in an ellipsis inside the pill (`TogglePill oneLine`), and the full label stays its screen reader name and, on the web, its title. Other pills still wrap.
 
 ## 3.39.0
 

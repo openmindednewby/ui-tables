@@ -38,6 +38,7 @@ export const editorStyles = StyleSheet.create({
   pill: { flexDirection: 'row', alignItems: 'center', gap: SMALL_GAP, maxWidth: '100%', minHeight: MIN_TARGET_PX, paddingHorizontal: PAD_H, paddingVertical: PILL_PAD_V, borderWidth: BORDER, borderRadius: PILL_RADIUS },
   pillOff: { paddingHorizontal: PAD_H + (TICK + SMALL_GAP) / 2 },
   pillText: { flexShrink: 1, fontSize: FONT },
+  pillTextOneLine: { minWidth: 0 },
   pillTextOn: { fontWeight: BOLD },
   tick: { flexShrink: 0, fontSize: FONT, textAlign: 'center', width: TICK },
   dot: { width: DOT, height: DOT, borderRadius: DOT / 2 },

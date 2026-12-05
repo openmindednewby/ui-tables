@@ -12,18 +12,3 @@ export function cellMinWidth(minWidth: number | undefined, truncate: boolean | u
   if ((keepWords !== true && noWrap !== true) || truncate === true || Platform.OS !== WEB) return undefined;
   return noWrap === true ? WHOLE_CONTENT_MIN : INTRINSIC_MIN;
 }
-
-interface TitledNode {
-  setAttribute: (name: string, value: string) => void;
-}
-
-function isTitledNode(node: unknown): node is TitledNode {
-  return typeof node === 'object' && node !== null && typeof (node as Partial<TitledNode>).setAttribute === 'function';
-}
-
-/** A ref that puts the full text of a truncated cell in its web `title`, so the cut text is still readable. */
-export function titleRef(text: string): (node: unknown) => void {
-  return (node: unknown): void => {
-    if (isTitledNode(node)) node.setAttribute('title', text);
-  };
-}

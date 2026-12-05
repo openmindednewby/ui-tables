@@ -1,4 +1,5 @@
-import { cellMinWidth, titleRef } from './cellFit';
+import { titleRef } from '../shared/titleRef';
+import { cellMinWidth } from './cellFit';
 
 describe('cellMinWidth', () => {
   it('with keepWords on web, returns auto so a word never breaks', () => {
