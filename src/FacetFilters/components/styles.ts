@@ -1,10 +1,11 @@
-import { StyleSheet } from 'react-native';
+import { StyleSheet, type TextStyle } from 'react-native';
 
 import { MIN_TARGET_PX } from '../../minTarget';
 
-const RADIUS = 999;
+const CHIP_RADIUS = MIN_TARGET_PX / 2;
 const BORDER = 1;
 const PAD_H = 12;
+const PAD_V = 8;
 const GAP = 8;
 const FONT = 14;
 const SMALL_FONT = 12;
@@ -19,6 +20,8 @@ export const facetStyles = StyleSheet.create({
   bar: { flexDirection: 'row', flexWrap: 'wrap', alignItems: 'center', gap: GAP },
   barScroll: { flexWrap: 'nowrap' },
   chevron: { fontSize: SMALL_FONT },
+  chipSlot: { maxWidth: '100%', minWidth: 0, flexShrink: 1 },
+  wrapAnywhere: { wordBreak: 'break-word' } as TextStyle,
   chip: {
     flexDirection: 'row',
     maxWidth: '100%',
@@ -26,10 +29,10 @@ export const facetStyles = StyleSheet.create({
     alignItems: 'center',
     minHeight: MIN_TARGET_PX,
     borderWidth: BORDER,
-    borderRadius: RADIUS,
+    borderRadius: CHIP_RADIUS,
     overflow: 'hidden',
   },
-  chipBody: { minHeight: MIN_TARGET_PX, justifyContent: 'center', paddingHorizontal: PAD_H, flexShrink: 1, minWidth: 0 },
+  chipBody: { minHeight: MIN_TARGET_PX, justifyContent: 'center', paddingHorizontal: PAD_H, paddingVertical: PAD_V, flexShrink: 1, minWidth: 0 },
   chipText: { fontSize: FONT },
   chipLabel: { fontWeight: WEIGHT },
   iconButton: { minHeight: MIN_TARGET_PX, minWidth: MIN_TARGET_PX, alignItems: 'center', justifyContent: 'center', flexShrink: 0 },

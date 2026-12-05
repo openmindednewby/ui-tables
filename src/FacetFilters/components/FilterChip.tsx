@@ -3,7 +3,6 @@ import { Pressable, Text, View } from 'react-native';
 
 import { useUi } from '@dloizides/ui-feedback';
 
-import { titleRef } from '../../shared/titleRef';
 import { facetTestIds } from '../testIds';
 import { ChipSize } from '../ChipSize';
 import { activeDataSet } from './activeDataSet';
@@ -49,11 +48,10 @@ export function FilterChip({ facetKey, label, summary, open, onPress, onRemove, 
         accessibilityState={{ expanded: open }}
         {...activeDataSet(active)}
         onPress={onPress}
-        ref={titleRef(text)}
         style={compact ? c.body : s.chipBody}
         testID={ids.chip(facetKey)}
       >
-        <Text numberOfLines={1} style={[s.chipText, compact && c.text, { color: theme.colors.text }]}>
+        <Text style={[s.chipText, s.wrapAnywhere, compact && c.text, { color: theme.colors.text }]}>
           <Text style={s.chipLabel}>{`${label}${LABEL_SEPARATOR}`}</Text>
           {summary}
           {chevron && <ChipChevron color={theme.colors.textSecondary} />}

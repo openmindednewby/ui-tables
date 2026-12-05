@@ -1,8 +1,8 @@
-import { StyleSheet } from 'react-native';
+import { StyleSheet, type TextStyle } from 'react-native';
 
 import { MIN_TARGET_PX } from '../../minTarget';
 
-const PILL_RADIUS = 999;
+const PILL_RADIUS = MIN_TARGET_PX / 2;
 const SEG_RADIUS = 9;
 const SEG_INNER_RADIUS = 6;
 const BORDER = 1;
@@ -12,7 +12,7 @@ const SMALL_GAP = 6;
 const TIGHT_GAP = 4;
 const SEG_PAD = 3;
 const PAD_H = 14;
-const PILL_PAD_V = 4;
+const PILL_PAD_V = 8;
 const TICK = 12;
 const DOT = 8;
 const FONT = 14;
@@ -38,7 +38,7 @@ export const editorStyles = StyleSheet.create({
   pill: { flexDirection: 'row', alignItems: 'center', gap: SMALL_GAP, maxWidth: '100%', minHeight: MIN_TARGET_PX, paddingHorizontal: PAD_H, paddingVertical: PILL_PAD_V, borderWidth: BORDER, borderRadius: PILL_RADIUS },
   pillOff: { paddingHorizontal: PAD_H + (TICK + SMALL_GAP) / 2 },
   pillText: { flexShrink: 1, fontSize: FONT },
-  pillTextOneLine: { minWidth: 0 },
+  pillTextWrap: { minWidth: 0, wordBreak: 'break-word' } as TextStyle,
   pillTextOn: { fontWeight: BOLD },
   tick: { flexShrink: 0, fontSize: FONT, textAlign: 'center', width: TICK },
   dot: { width: DOT, height: DOT, borderRadius: DOT / 2 },

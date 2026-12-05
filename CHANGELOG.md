@@ -1,5 +1,13 @@
 # Changelog
 
+## 3.40.1
+
+- The 3.40.0 cap held only from 3.40.1 on the web: the wrapper around each chip is now capped at its row and may shrink. Before, it grew with the chip's text, so at 360 px a long chip still ran past the card and hid its remove cross.
+- A long filter chip label wraps onto more lines inside the chip instead of ending in an ellipsis; the chip grows in height (8 px room above and below the text) and the remove cross stays visible, centred, with its 44 px tap box. Option pills get the same room; a one-line chip or pill keeps its 44 px height. A quick view label wraps the same way, even one long word.
+- The chip editor's filled Done button and a picked option pill choose the more readable of the theme's surface and text colours for their label, so the label reaches 4.5:1 on a light brand fill. Before, a light fill could fall back to the background colour (1.98:1 measured on one console theme).
+- A filter chip and an option pill round their corners by half the 44 px target (half the 30 px pill when compact) instead of fully: a one-line chip looks the same, a wrapped chip no longer cuts its first and last line at the corners. The chip drops its web title, since its text is no longer cut.
+- `TogglePill oneLine` (added in 3.40.0) is deprecated and has no effect: every label wraps, quick views included. It stays in the props so 3.40.0 callers still compile.
+
 ## 3.40.0
 
 - A filter chip never runs past its row or card: a long label shortens with an ellipsis inside the chip, and the remove cross keeps its full 44 px tap box. The full text stays the chip's screen reader name and, on the web, its title. Before, a long stored text at 360 px pushed the chip past the card edge and hid the cross.

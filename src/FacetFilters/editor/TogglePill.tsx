@@ -3,9 +3,8 @@ import { Pressable, Text, View } from 'react-native';
 
 import { useUi } from '@dloizides/ui-feedback';
 
-import { titleRef } from '../../shared/titleRef';
 import { ToggleRole } from '../ToggleRole';
-import { readableInk } from '../components/readableInk';
+import { filledInk } from '../components/filledInk';
 import { spaceKeyProps } from '../utils/spaceKeyProps';
 import { editorStyles as e } from './editorStyles';
 import { strongBrand } from './strongBrand';
@@ -21,14 +20,15 @@ export interface TogglePillProps {
   testID: string;
   tone?: string;
   canTick?: boolean;
+  /** Deprecated since 3.40.1 and ignored: every label wraps. Kept so 3.40.0 callers still compile. */
   oneLine?: boolean;
 }
 
-/** One rounded on/off pill, as wide ticked as not; `canTick={false}` drops the tick's room, `oneLine` cuts a long label with an ellipsis. */
-export function TogglePill({ label, selected, onPress, hint, role, testID, tone, canTick = true, oneLine = false }: TogglePillProps): React.ReactElement {
+/** One rounded on/off pill, as wide ticked as not; `canTick={false}` drops the tick's room for a pill never ticked. */
+export function TogglePill({ label, selected, onPress, hint, role, testID, tone, canTick = true }: TogglePillProps): React.ReactElement {
   const { theme } = useUi();
   const brand = theme.palette.primary['500'];
-  const ink = selected ? readableInk(theme.colors.text, [brand], theme.colors.surface) : theme.colors.text;
+  const ink = selected ? filledInk(brand, [theme.colors.text, theme.colors.surface]) : theme.colors.text;
   const look = selected ? { backgroundColor: brand, borderColor: strongBrand(theme) } : { backgroundColor: theme.colors.surface, borderColor: theme.colors.textSecondary };
   return (
     <Pressable
@@ -39,13 +39,12 @@ export function TogglePill({ label, selected, onPress, hint, role, testID, tone,
       accessibilityState={{ checked: selected }}
       aria-checked={selected}
       onPress={onPress}
-      ref={oneLine ? titleRef(label) : undefined}
       style={[e.pill, canTick && !selected && e.pillOff, look]}
       testID={testID}
     >
       {tone !== undefined && <View aria-hidden style={[e.dot, { backgroundColor: tone }]} testID={`${testID}-dot`} />}
       {selected && <Text aria-hidden style={[e.tick, { color: ink }]} testID={`${testID}-tick`}>{CHECK}</Text>}
-      <Text numberOfLines={oneLine ? 1 : undefined} style={[e.pillText, oneLine && e.pillTextOneLine, { color: ink }]}>{label}</Text>
+      <Text style={[e.pillText, e.pillTextWrap, { color: ink }]}>{label}</Text>
     </Pressable>
   );
 }

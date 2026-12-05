@@ -30,6 +30,14 @@ describe('FilterChip', () => {
     expect(shell).toHaveStyle({ maxWidth: '100%', minWidth: '0px', flexShrink: '1' });
   });
 
+  it('with a long summary, wraps the label instead of cutting it', () => {
+    renderChip();
+
+    const label = screen.getByText(LONG_SUMMARY, { exact: false });
+
+    expect(label).not.toHaveStyle({ textOverflow: 'ellipsis' });
+  });
+
   it('with a long summary, lets the label shrink inside the chip', () => {
     renderChip();
 
@@ -46,11 +54,11 @@ describe('FilterChip', () => {
     expect(remove).toHaveStyle({ flexShrink: '0', minWidth: '44px', minHeight: '44px' });
   });
 
-  it('with a long summary, keeps the full text as the title and the screen reader name', () => {
+  it('with a long summary, keeps the full text as the screen reader name', () => {
     renderChip();
 
     const body = screen.getByTestId(IDS.chip('reference'));
 
-    expect([body.getAttribute('title'), body.getAttribute('aria-label')]).toEqual([`Reference: ${LONG_SUMMARY}`, `Reference: ${LONG_SUMMARY}`]);
+    expect(body.getAttribute('aria-label')).toBe(`Reference: ${LONG_SUMMARY}`);
   });
 });
