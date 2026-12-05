@@ -2,6 +2,7 @@ import { render, screen } from '@testing-library/react';
 
 import { ChipBarLayout } from '../ChipBarLayout';
 import { FACET_TEST_IDS } from '../constants';
+import { facetTestIds } from '../testIds';
 import type { FacetDefinition, FilterChipBarLabels } from '../types';
 import { FilterChipBar } from './FilterChipBar';
 
@@ -35,6 +36,14 @@ describe('FilterChipBar layout', () => {
     render(<FilterChipBar facets={FACETS} labels={LABELS} onChange={jest.fn()} values={values} />);
 
     expect(screen.queryByTestId(SCROLL_ID)).toBeNull();
+  });
+
+  it('with a long chip, caps the wrapper around the chip at the row and lets it shrink', () => {
+    const values = { risk: ['high'] };
+
+    render(<FilterChipBar facets={FACETS} labels={LABELS} onChange={jest.fn()} values={values} />);
+
+    expect(screen.getByTestId(facetTestIds().chip('risk')).parentElement?.parentElement).toHaveStyle({ maxWidth: '100%', minWidth: '0px', flexShrink: '1' });
   });
 
   it('with chevron on, adds the down chevron to the chip text', () => {

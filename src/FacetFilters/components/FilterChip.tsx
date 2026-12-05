@@ -53,7 +53,7 @@ export function FilterChip({ facetKey, label, summary, open, onPress, onRemove, 
         style={compact ? c.body : s.chipBody}
         testID={ids.chip(facetKey)}
       >
-        <Text numberOfLines={1} style={[s.chipText, compact && c.text, { color: theme.colors.text }]}>
+        <Text style={[s.chipText, s.wrapAnywhere, compact && c.text, { color: theme.colors.text }]}>
           <Text style={s.chipLabel}>{`${label}${LABEL_SEPARATOR}`}</Text>
           {summary}
           {chevron && <ChipChevron color={theme.colors.textSecondary} />}

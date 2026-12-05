@@ -29,8 +29,6 @@ function SearchGlyph({ color }: { color: string }): React.ReactElement {
   );
 }
 
-const CUT_PLACEHOLDER = { textOverflow: 'ellipsis' } as TextStyle;
-
 /** The search input of a filtered list; Enter runs onSubmit. */
 export function ListSearchField({ value, onChangeText, onSubmit, label, hint, placeholder, testID, look, shortcutKey }: ListSearchFieldProps): React.ReactElement {
   const { theme } = useUi();
@@ -47,7 +45,7 @@ export function ListSearchField({ value, onChangeText, onSubmit, label, hint, pl
       accessibilityLabel={label}
       placeholder={placeholder}
       placeholderTextColor={colors.textSecondary}
-      style={framed ? [s.input, INNER_OUTLINE_OFF as unknown as TextStyle, CUT_PLACEHOLDER, { color: colors.text }] : [s.plain, CUT_PLACEHOLDER, { borderColor: colors.border, color: colors.text }]}
+      style={framed ? [s.input, INNER_OUTLINE_OFF as unknown as TextStyle, { color: colors.text }] : [s.plain, { borderColor: colors.border, color: colors.text }]}
       testID={testID}
       value={value}
       onBlur={() => setFocused(false)}

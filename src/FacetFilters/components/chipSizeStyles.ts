@@ -7,6 +7,7 @@ const PILL_INSET = (MIN_TARGET_PX - COMPACT_PILL_PX) / 2;
 const RADIUS = 999;
 const BORDER = 1;
 const PAD_H = 10;
+const PAD_V = 10;
 const FONT = 13;
 
 export const chipSizeStyles = StyleSheet.create({
@@ -14,6 +15,6 @@ export const chipSizeStyles = StyleSheet.create({
   hitBox: { position: 'absolute', left: 0, right: 0, top: 0, bottom: 0 },
   backdrop: { position: 'absolute', left: 0, right: 0, top: PILL_INSET, bottom: PILL_INSET, borderWidth: BORDER, borderRadius: RADIUS },
   dashed: { borderStyle: 'dashed' },
-  body: { minHeight: MIN_TARGET_PX, justifyContent: 'center', paddingHorizontal: PAD_H, flexShrink: 1, minWidth: 0 },
+  body: { minHeight: MIN_TARGET_PX, justifyContent: 'center', paddingHorizontal: PAD_H, paddingVertical: PAD_V, flexShrink: 1, minWidth: 0 },
   text: { fontSize: FONT },
 });

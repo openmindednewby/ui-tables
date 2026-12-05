@@ -2,12 +2,13 @@
 
 ## 3.40.1
 
-- A filter chip now really stays inside its row on the web: the wrapper around each chip is capped at the row and may shrink, so the chip's label ends in an ellipsis and its remove cross stays inside the card at 360 px. 3.40.0 capped only the chip inside that wrapper, which grew with its text, so its line below did not hold on the web.
-- The Add filter search field ends a placeholder too long for it in an ellipsis on the web; before, it was cut mid-letter.
+- The 3.40.0 cap held only from 3.40.1 on the web: the wrapper around each chip is now capped at its row and may shrink. Before, it grew with the chip's text, so at 360 px a long chip still ran past the card and hid its remove cross.
+- A long filter chip label wraps onto more lines inside the chip instead of ending in an ellipsis; the chip grows in height (8 px room above and below the text) and the remove cross stays visible, centred, with its 44 px tap box. Option pills get the same room; a one-line chip or pill keeps its 44 px height. A quick view label wraps the same way, even one long word.
+- `TogglePill oneLine` (added in 3.40.0) is removed: quick view labels wrap like every other pill.
 
 ## 3.40.0
 
-- (Held only from 3.40.1 on the web, see above.) A filter chip never runs past its row or card: a long label shortens with an ellipsis inside the chip, and the remove cross keeps its full 44 px tap box. The full text stays the chip's screen reader name and, on the web, its title. Before, a long stored text at 360 px pushed the chip past the card edge and hid the cross.
+- A filter chip never runs past its row or card: a long label shortens with an ellipsis inside the chip, and the remove cross keeps its full 44 px tap box. The full text stays the chip's screen reader name and, on the web, its title. Before, a long stored text at 360 px pushed the chip past the card edge and hid the cross.
 - A quick view never runs past its row: a long label, even one long word, ends in an ellipsis inside the pill (`TogglePill oneLine`), and the full label stays its screen reader name and, on the web, its title. Other pills still wrap.
 
 ## 3.39.0

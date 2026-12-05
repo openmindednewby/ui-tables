@@ -30,6 +30,14 @@ describe('FilterChip', () => {
     expect(shell).toHaveStyle({ maxWidth: '100%', minWidth: '0px', flexShrink: '1' });
   });
 
+  it('with a long summary, wraps the label instead of cutting it', () => {
+    renderChip();
+
+    const label = screen.getByText(LONG_SUMMARY, { exact: false });
+
+    expect(label).not.toHaveStyle({ textOverflow: 'ellipsis' });
+  });
+
   it('with a long summary, lets the label shrink inside the chip', () => {
     renderChip();
 

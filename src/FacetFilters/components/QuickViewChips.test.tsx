@@ -17,19 +17,19 @@ describe('QuickViewChips', () => {
     expect(view).toHaveStyle({ maxWidth: '100%', minWidth: '0px' });
   });
 
-  it('with a long one-word label, ends the label in an ellipsis', () => {
+  it('with a long one-word label, wraps the label instead of cutting it', () => {
     render(<QuickViewChips extras={EXTRAS} ids={IDS} />);
 
     const label = screen.getByText(LONG_WORD);
 
-    expect(label).toHaveStyle({ textOverflow: 'ellipsis' });
+    expect(label).not.toHaveStyle({ textOverflow: 'ellipsis' });
   });
 
-  it('with a long one-word label, keeps the full label as the title and the screen reader name', () => {
+  it('with a long one-word label, keeps the full label as the screen reader name', () => {
     render(<QuickViewChips extras={EXTRAS} ids={IDS} />);
 
     const pill = screen.getByTestId(`${IDS.quickView('queue')}-pill`);
 
-    expect([pill.getAttribute('title'), pill.getAttribute('aria-label')]).toEqual([LONG_WORD, LONG_WORD]);
+    expect(pill.getAttribute('aria-label')).toEqual(LONG_WORD);
   });
 });

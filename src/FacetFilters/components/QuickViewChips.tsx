@@ -31,7 +31,7 @@ export function QuickViewChips({ extras, ids }: QuickViewChipsProps): React.Reac
       <View style={s.row}>
         {extras.quickViews.map((view) => (
           <View key={view.key} style={s.view} testID={ids.quickView(view.key)} {...{ dataSet: { count: countText(view.count) } }}>
-            <TogglePill oneLine canTick={false} hint={view.hint} label={view.label} onPress={() => extras.onQuickView(view.key)} role={ToggleRole.Checkbox} selected={false} testID={`${ids.quickView(view.key)}-pill`} />
+            <TogglePill canTick={false} hint={view.hint} label={view.label} onPress={() => extras.onQuickView(view.key)} role={ToggleRole.Checkbox} selected={false} testID={`${ids.quickView(view.key)}-pill`} />
           </View>
         ))}
       </View>
