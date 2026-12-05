@@ -10,6 +10,7 @@ import type { FacetDefinition, FacetValues, FilterChipBarLabels } from '../types
 import { facetSummary, isSameFacets, removeFacet } from '../utils/facetState';
 import { OpenFacetEditor } from '../editor/OpenFacetEditor';
 import { useChipAnchors } from '../hooks/useChipAnchors';
+import { useScrollCap } from '../hooks/useScrollCap';
 import { useAddFilterExtras } from './AddFilterExtras';
 import { AddFilterMenu } from './AddFilterMenu';
 import { useChipLook } from './ChipLook';
@@ -43,6 +44,7 @@ export function FilterChipBar({ facets, values, onChange, defaultValues = NO_VAL
   const extras = useAddFilterExtras();
   const open = bar.openFacet;
   const anchors = useChipAnchors();
+  const scrollCap = useScrollCap(layout === ChipBarLayout.Scroll, anchors.onRowLayout);
   const closeAndChange = (next: FacetValues): void => {
     bar.closeEditor();
     onChange(next);
@@ -60,7 +62,7 @@ export function FilterChipBar({ facets, values, onChange, defaultValues = NO_VAL
       {addAtStart ? addButton : null}
       {leading}
       {bar.shown.map((f) => (
-        <View key={f.key} onLayout={anchors.onChipLayout(f.key)} style={s.chipSlot}>
+        <View key={f.key} onLayout={anchors.onChipLayout(f.key)} style={[s.chipSlot, scrollCap.slotCap]}>
         <FilterChip
           active={bar.active.includes(f.key)}
           chevron={chevron}
@@ -86,7 +88,7 @@ export function FilterChipBar({ facets, values, onChange, defaultValues = NO_VAL
   return (
     <View style={s.stack} testID={testID ?? ids.bar}>
       {layout === ChipBarLayout.Scroll ? (
-        <ScrollView horizontal onLayout={anchors.onRowLayout} contentContainerStyle={[s.bar, s.barScroll]} showsHorizontalScrollIndicator={false} testID={`${testID ?? ids.bar}-scroll`}>
+        <ScrollView horizontal onLayout={scrollCap.onScrollerLayout} contentContainerStyle={[s.bar, s.barScroll]} showsHorizontalScrollIndicator={false} testID={`${testID ?? ids.bar}-scroll`}>
           {chips}
         </ScrollView>
       ) : (
