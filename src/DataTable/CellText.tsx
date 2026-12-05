@@ -1,7 +1,8 @@
 import React, { useContext } from 'react';
 import { Text, type StyleProp, type TextStyle } from 'react-native';
 
-import { NO_WRAP_TEXT, titleRef } from './cellFit';
+import { titleRef } from '../shared/titleRef';
+import { NO_WRAP_TEXT } from './cellFit';
 import { CellFitContext } from './cellFitContext';
 
 export interface CellTextProps {

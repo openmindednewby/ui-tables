@@ -11,6 +11,7 @@ import type { AddFilterExtras } from './AddFilterExtras';
 const s = StyleSheet.create({
   row: { flexDirection: 'row', flexWrap: 'wrap', gap: 8 },
   stack: { gap: 6, paddingBottom: 8 },
+  view: { maxWidth: '100%', minWidth: 0 },
   title: { fontSize: 13, fontWeight: '600' },
 });
 
@@ -29,8 +30,8 @@ export function QuickViewChips({ extras, ids }: QuickViewChipsProps): React.Reac
       <Text style={[s.title, { color: theme.colors.textSecondary }]}>{extras.title}</Text>
       <View style={s.row}>
         {extras.quickViews.map((view) => (
-          <View key={view.key} testID={ids.quickView(view.key)} {...{ dataSet: { count: countText(view.count) } }}>
-            <TogglePill canTick={false} hint={view.hint} label={view.label} onPress={() => extras.onQuickView(view.key)} role={ToggleRole.Checkbox} selected={false} testID={`${ids.quickView(view.key)}-pill`} />
+          <View key={view.key} style={s.view} testID={ids.quickView(view.key)} {...{ dataSet: { count: countText(view.count) } }}>
+            <TogglePill oneLine canTick={false} hint={view.hint} label={view.label} onPress={() => extras.onQuickView(view.key)} role={ToggleRole.Checkbox} selected={false} testID={`${ids.quickView(view.key)}-pill`} />
           </View>
         ))}
       </View>
