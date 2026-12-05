@@ -4,7 +4,7 @@
 
 - The 3.40.0 cap held only from 3.40.1 on the web: the wrapper around each chip is now capped at its row and may shrink. Before, it grew with the chip's text, so at 360 px a long chip still ran past the card and hid its remove cross.
 - A long filter chip label wraps onto more lines inside the chip instead of ending in an ellipsis; the chip grows in height (8 px room above and below the text) and the remove cross stays visible, centred, with its 44 px tap box. Option pills get the same room; a one-line chip or pill keeps its 44 px height. A quick view label wraps the same way, even one long word.
-- `TogglePill oneLine` (added in 3.40.0) is removed: quick view labels wrap like every other pill.
+- `TogglePill oneLine` (added in 3.40.0) is deprecated and has no effect: every label wraps, quick views included. It stays in the props so 3.40.0 callers still compile.
 
 ## 3.40.0
 
