@@ -1,5 +1,9 @@
 # Changelog
 
+## 3.40.2
+
+- `FilterChipBar layout={ChipBarLayout.Scroll}`: each chip is capped at the visible width of the sideways scroller, so a long chip wraps inside one screen width while the row still scrolls. Before, a chip in a scrolling row never wrapped and could run past the screen edge. The wrapping row is unchanged.
+
 ## 3.40.1
 
 - The 3.40.0 cap held only from 3.40.1 on the web: the wrapper around each chip is now capped at its row and may shrink. Before, it grew with the chip's text, so at 360 px a long chip still ran past the card and hid its remove cross.
