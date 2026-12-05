@@ -4,7 +4,7 @@ import { Pressable, Text, View } from 'react-native';
 import { useUi } from '@dloizides/ui-feedback';
 
 import { TextButton } from '../components/TextButton';
-import { readableInk } from '../components/readableInk';
+import { filledInk } from '../components/filledInk';
 import { editorStyles as e } from './editorStyles';
 import { strongBrand } from './strongBrand';
 
@@ -25,7 +25,7 @@ export interface EditorHeaderProps {
 export function EditorHeader({ title, clear, done }: EditorHeaderProps): React.ReactElement {
   const { theme } = useUi();
   const fill = strongBrand(theme);
-  const ink = readableInk(theme.colors.surface, [fill], theme.colors.background);
+  const ink = filledInk(fill, [theme.colors.surface, theme.colors.text]);
   return (
     <View style={e.header}>
       <Text accessibilityRole="header" numberOfLines={1} style={[e.title, { color: theme.colors.text }]}>

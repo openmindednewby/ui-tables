@@ -4,7 +4,7 @@ import { Pressable, Text, View } from 'react-native';
 import { useUi } from '@dloizides/ui-feedback';
 
 import { ToggleRole } from '../ToggleRole';
-import { readableInk } from '../components/readableInk';
+import { filledInk } from '../components/filledInk';
 import { spaceKeyProps } from '../utils/spaceKeyProps';
 import { editorStyles as e } from './editorStyles';
 import { strongBrand } from './strongBrand';
@@ -28,7 +28,7 @@ export interface TogglePillProps {
 export function TogglePill({ label, selected, onPress, hint, role, testID, tone, canTick = true }: TogglePillProps): React.ReactElement {
   const { theme } = useUi();
   const brand = theme.palette.primary['500'];
-  const ink = selected ? readableInk(theme.colors.text, [brand], theme.colors.surface) : theme.colors.text;
+  const ink = selected ? filledInk(brand, [theme.colors.text, theme.colors.surface]) : theme.colors.text;
   const look = selected ? { backgroundColor: brand, borderColor: strongBrand(theme) } : { backgroundColor: theme.colors.surface, borderColor: theme.colors.textSecondary };
   return (
     <Pressable
