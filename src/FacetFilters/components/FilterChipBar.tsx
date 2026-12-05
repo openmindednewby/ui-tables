@@ -60,7 +60,7 @@ export function FilterChipBar({ facets, values, onChange, defaultValues = NO_VAL
       {addAtStart ? addButton : null}
       {leading}
       {bar.shown.map((f) => (
-        <View key={f.key} onLayout={anchors.onChipLayout(f.key)}>
+        <View key={f.key} onLayout={anchors.onChipLayout(f.key)} style={s.chipSlot}>
         <FilterChip
           active={bar.active.includes(f.key)}
           chevron={chevron}

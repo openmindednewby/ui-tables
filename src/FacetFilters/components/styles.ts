@@ -19,6 +19,7 @@ export const facetStyles = StyleSheet.create({
   bar: { flexDirection: 'row', flexWrap: 'wrap', alignItems: 'center', gap: GAP },
   barScroll: { flexWrap: 'nowrap' },
   chevron: { fontSize: SMALL_FONT },
+  chipSlot: { maxWidth: '100%', minWidth: 0, flexShrink: 1 },
   chip: {
     flexDirection: 'row',
     maxWidth: '100%',

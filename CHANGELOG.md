@@ -1,8 +1,13 @@
 # Changelog
 
+## 3.40.1
+
+- A filter chip now really stays inside its row on the web: the wrapper around each chip is capped at the row and may shrink, so the chip's label ends in an ellipsis and its remove cross stays inside the card at 360 px. 3.40.0 capped only the chip inside that wrapper, which grew with its text, so its line below did not hold on the web.
+- The Add filter search field ends a placeholder too long for it in an ellipsis on the web; before, it was cut mid-letter.
+
 ## 3.40.0
 
-- A filter chip never runs past its row or card: a long label shortens with an ellipsis inside the chip, and the remove cross keeps its full 44 px tap box. The full text stays the chip's screen reader name and, on the web, its title. Before, a long stored text at 360 px pushed the chip past the card edge and hid the cross.
+- (Held only from 3.40.1 on the web, see above.) A filter chip never runs past its row or card: a long label shortens with an ellipsis inside the chip, and the remove cross keeps its full 44 px tap box. The full text stays the chip's screen reader name and, on the web, its title. Before, a long stored text at 360 px pushed the chip past the card edge and hid the cross.
 - A quick view never runs past its row: a long label, even one long word, ends in an ellipsis inside the pill (`TogglePill oneLine`), and the full label stays its screen reader name and, on the web, its title. Other pills still wrap.
 
 ## 3.39.0
