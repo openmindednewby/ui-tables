@@ -1,5 +1,9 @@
 # Changelog
 
+## 3.40.3
+
+- `createBrowserUrlAdapter().subscribe` now also fires when a router changes the query string with `history.pushState` or `history.replaceState`, so `useListUrlState` follows in-app navigation and redirects. Before, it heard only back/forward (`popstate`), and a list mounted before a router redirect kept the old query. A navigation that keeps the query string does not fire. An app that re-read the URL in its own adapter wrapper for this can drop the wrapper.
+
 ## 3.40.2
 
 - `FilterChipBar layout={ChipBarLayout.Scroll}`: each chip is capped at the visible width of the sideways scroller, so a long chip wraps inside one screen width while the row still scrolls. Before, a chip in a scrolling row never wrapped and could run past the screen edge. The wrapping row is unchanged.

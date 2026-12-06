@@ -1,3 +1,5 @@
+import { subscribeToQueryChanges } from './historyNavigation';
+
 /** Where the list state is read from and written to; the browser history by default. */
 export interface UrlAdapter {
   read: () => string;
@@ -17,9 +19,6 @@ export function createBrowserUrlAdapter(): UrlAdapter {
       const next = `${pathname}${query === '' ? '' : `?${query}`}${hash}`;
       window.history.pushState(window.history.state, '', next);
     },
-    subscribe: (onChange) => {
-      window.addEventListener('popstate', onChange);
-      return () => window.removeEventListener('popstate', onChange);
-    },
+    subscribe: subscribeToQueryChanges,
   };
 }
