@@ -10,7 +10,8 @@ const LINE_GAP = 2;
 const ACTION_GAP = 8;
 const ACTION_TOP = 6;
 const LABEL_GAP = 4;
-const SEPARATOR = ' · ';
+const SUMMARY_SEPARATOR = ' ·​';
+const SUMMARY_LABEL_SEPARATOR = ': ';
 const LABEL_SEPARATOR = ': ';
 const FIRST_COLUMN = 0;
 
@@ -81,8 +82,8 @@ export function CompactCardLines<T>({ columns, ...part }: CompactCardLinesProps<
         <Text style={[styles.summary, { color: labelColor }]} testID={`${rowTestID}-summary`}>
           {parts.map(({ col, value }, i) => (
             <Text key={col.key} testID={`${rowTestID}-${col.key}`}>
-              {i === FIRST_COLUMN ? '' : SEPARATOR}
-              {`${col.header}${LABEL_SEPARATOR}`}
+              {i === FIRST_COLUMN ? '' : SUMMARY_SEPARATOR}
+              {`${col.header}${SUMMARY_LABEL_SEPARATOR}`}
               <Text style={{ color: textColor }}>{value}</Text>
             </Text>
           ))}

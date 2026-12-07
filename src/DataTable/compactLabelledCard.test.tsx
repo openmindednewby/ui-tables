@@ -66,7 +66,7 @@ describe('CardLineLayout.CompactLabelled', () => {
 
     const summary = screen.getByTestId('items-row-i1-summary').textContent;
 
-    expect(summary).toBe('Status: Open');
+    expect(summary).toBe('Status: Open');
   });
 
   it('with the default Compact layout, renders no title or action labels', () => {
