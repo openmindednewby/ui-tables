@@ -13,6 +13,7 @@ const theme: UiTheme = {
 };
 const t: UiValue['t'] = (key) => key;
 const ALWAYS_STACKED = 100000;
+const SUMMARY = 'Decision: Clear ·​Risk: 12';
 
 interface Hit {
   id: string;
@@ -44,7 +45,16 @@ describe('DataTable compact card', () => {
 
     const summary = screen.getByTestId('hits-row-h1-summary').textContent;
 
-    expect(summary).toBe('Decision: Clear · Risk: 12');
+    expect(summary).toBe(SUMMARY);
+  });
+
+  it('with summary columns, leaves no breakable space, so a wrapped line never ends on a space', () => {
+    renderCompact();
+
+    const summary = screen.getByTestId('hits-row-h1-summary').textContent ?? '';
+
+    expect(summary).not.toMatch(/ /);
+    expect(summary).toContain(' ·​');
   });
 
   it('with a primary column that has summaryText, renders it as the bold title', () => {
@@ -81,7 +91,7 @@ describe('DataTable compact card', () => {
 
     expect(actions.textContent).toBe('Dismiss');
     expect(screen.getByTestId('hits-row-h1-judge').textContent).toBe('Dismiss');
-    expect(summary).toBe('Decision: Clear · Risk: 12');
+    expect(summary).toBe(SUMMARY);
   });
 
   it('with no cardAction column, renders no action line', () => {
