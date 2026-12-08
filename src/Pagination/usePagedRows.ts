@@ -45,7 +45,9 @@ export interface PagedRows<T> {
  */
 export function usePagedRows<T>(rows: readonly T[], options: UsePagedRowsOptions = {}): PagedRows<T> {
   const pageSize = Math.max(1, options.pageSize ?? DEFAULT_PAGE_SIZE);
-  const [currentPage, setCurrentPage] = useState(0);
+  const [paging, setPaging] = useState({ page: 0, size: pageSize });
+  const currentPage = paging.size === pageSize ? paging.page : 0;
+  const setCurrentPage = useCallback((page: number) => setPaging({ page, size: pageSize }), [pageSize]);
 
   const totalPages = Math.ceil(rows.length / pageSize);
 
@@ -59,7 +61,7 @@ export function usePagedRows<T>(rows: readonly T[], options: UsePagedRowsOptions
   useEffect(() => {
     const lastValidPage = totalPages > 0 ? totalPages - 1 : 0;
     if (currentPage > lastValidPage) setCurrentPage(lastValidPage);
-  }, [currentPage, totalPages]);
+  }, [currentPage, totalPages, setCurrentPage]);
 
   const pageRows = useMemo(() => {
     const start = currentPage * pageSize;
@@ -72,7 +74,7 @@ export function usePagedRows<T>(rows: readonly T[], options: UsePagedRowsOptions
       const clamped = Math.min(Math.max(0, page), lastValidPage);
       setCurrentPage(clamped);
     },
-    [totalPages],
+    [totalPages, setCurrentPage],
   );
 
   return {

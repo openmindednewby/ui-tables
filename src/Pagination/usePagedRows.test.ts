@@ -37,6 +37,18 @@ describe('usePagedRows', () => {
     expect(result.current.pageRows).toEqual([0]);
   });
 
+  describe('page size change', () => {
+    it('with a later page open, goes back to the first page', () => {
+      const { result, rerender } = renderHook(({ size }) => usePagedRows(rows(100), { pageSize: size }), { initialProps: { size: 10 } });
+      act(() => result.current.setPage(3));
+
+      rerender({ size: 25 });
+
+      expect(result.current.currentPage).toBe(0);
+      expect(result.current.pageRows[0]).toBe(0);
+    });
+  });
+
   describe('empty input', () => {
     it('reports zero pages and no pager', () => {
       const { result } = renderHook(() => usePagedRows([], { pageSize: 10 }));
