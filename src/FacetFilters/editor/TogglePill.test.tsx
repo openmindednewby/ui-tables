@@ -68,11 +68,11 @@ describe('TogglePill', () => {
     expect([on.tick > 0, on.padding + on.tick, on.weight]).toEqual([true, off.padding + off.tick, off.weight]);
   });
 
-  it('that can be ticked, keeps room for the tick while it is off', () => {
+  it('that is off, keeps the 14 px side padding of the pills before 3.38.1', () => {
     renderPill(false);
 
     const pill = getComputedStyle(screen.getByTestId(ID));
 
-    expect([pill.paddingLeft, pill.paddingRight]).toEqual(['23px', '23px']);
+    expect([pill.paddingLeft, pill.paddingRight]).toEqual(['14px', '14px']);
   });
 });

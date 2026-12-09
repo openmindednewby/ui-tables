@@ -39,7 +39,7 @@ export function TogglePill({ label, selected, onPress, hint, role, testID, tone,
       accessibilityState={{ checked: selected }}
       aria-checked={selected}
       onPress={onPress}
-      style={[e.pill, canTick && !selected && e.pillOff, look]}
+      style={[e.pill, canTick && selected && e.pillOn, look]}
       testID={testID}
     >
       {tone !== undefined && <View aria-hidden style={[e.dot, { backgroundColor: tone }]} testID={`${testID}-dot`} />}

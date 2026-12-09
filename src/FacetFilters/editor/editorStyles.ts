@@ -36,7 +36,7 @@ export const POPOVER_WIDTH = 360;
 export const editorStyles = StyleSheet.create({
   pills: { flexDirection: 'row', flexWrap: 'wrap', gap: GAP },
   pill: { flexDirection: 'row', alignItems: 'center', gap: SMALL_GAP, maxWidth: '100%', minHeight: MIN_TARGET_PX, paddingHorizontal: PAD_H, paddingVertical: PILL_PAD_V, borderWidth: BORDER, borderRadius: PILL_RADIUS },
-  pillOff: { paddingHorizontal: PAD_H + (TICK + SMALL_GAP) / 2 },
+  pillOn: { paddingHorizontal: PAD_H - (TICK + SMALL_GAP) / 2 },
   pillText: { flexShrink: 1, fontSize: FONT },
   pillTextWrap: { minWidth: 0, wordBreak: 'break-word' } as TextStyle,
   pillTextOn: { fontWeight: BOLD },
