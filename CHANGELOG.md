@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+- `TogglePill`: an off pill is back to the 14 px side padding it had before 3.38.1 (3.38.1 to 3.40.5 padded it 23 px, so a 360 px sheet fit 2 pills a row instead of 3). A picked pill still keeps its width: it takes the room of the tick out of its own padding (5 px a side) instead of the off pill reserving it.
+
 ## 3.40.3
 
 - `createBrowserUrlAdapter().subscribe` now also fires when a router changes the query string with `history.pushState` or `history.replaceState`, so `useListUrlState` follows in-app navigation and redirects. Before, it heard only back/forward (`popstate`), and a list mounted before a router redirect kept the old query. A navigation that keeps the query string does not fire. An app that re-read the URL in its own adapter wrapper for this can drop the wrapper.
