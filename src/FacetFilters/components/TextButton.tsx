@@ -9,7 +9,7 @@ import { accentInk } from './accentInk';
 import { ChipBackdrop } from './ChipBackdrop';
 import { useChipLook } from './ChipLook';
 import { chipSizeStyles as c } from './chipSizeStyles';
-import { controlBorderOf } from './controlBorder';
+import { controlBorderOf } from '@dloizides/design-tokens';
 import { facetStyles as s } from './styles';
 
 const DISABLED_OPACITY = 0.5;

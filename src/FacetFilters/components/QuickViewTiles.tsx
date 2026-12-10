@@ -7,7 +7,7 @@ import { MIN_TARGET_PX } from '../../minTarget';
 import { ChipBarLayout } from '../ChipBarLayout';
 import { facetTestIds } from '../testIds';
 import type { QuickView } from './AddFilterExtras';
-import { controlBorderOf } from './controlBorder';
+import { controlBorderOf } from '@dloizides/design-tokens';
 import type { UiTheme } from '@dloizides/ui-feedback';
 
 const TILE_RADIUS = 8;

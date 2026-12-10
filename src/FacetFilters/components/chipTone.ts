@@ -1,4 +1,4 @@
-import { controlBorderOf } from './controlBorder';
+import { controlBorderOf } from '@dloizides/design-tokens';
 import type { UiTheme } from '@dloizides/ui-feedback';
 
 import { softBrandTint } from '../../DataTable/styles';
