@@ -52,4 +52,37 @@ describe('DateFieldChip', () => {
 
     expect(onChange).toHaveBeenCalledWith(null);
   });
+
+  it('with no fields, renders no which-date group', () => {
+    render(<DateFieldChip fields={[]} labels={LABELS} onChange={jest.fn()} ranges={RANGES} value={null} />);
+
+    const group = screen.queryByRole('radiogroup', { name: LABELS.fieldGroup });
+
+    expect(group).toBeNull();
+  });
+
+  it('with one field and hideLoneField, renders no which-date group', () => {
+    render(<DateFieldChip fields={FIELDS.slice(0, 1)} hideLoneField labels={LABELS} onChange={jest.fn()} ranges={RANGES} value={null} />);
+
+    const field = screen.queryByTestId(dateFieldTestID('updated'));
+
+    expect(field).toBeNull();
+  });
+
+  it('with one field and hideLoneField, picking a range uses that field', () => {
+    const onChange = jest.fn();
+    render(<DateFieldChip fields={FIELDS.slice(0, 1)} hideLoneField labels={LABELS} onChange={onChange} ranges={RANGES} value={null} />);
+
+    fireEvent.click(screen.getByTestId(dateRangeTestID('30d')));
+
+    expect(onChange).toHaveBeenCalledWith({ field: 'updated', range: '30d' });
+  });
+
+  it('with one field and no hideLoneField, keeps the which-date group', () => {
+    render(<DateFieldChip fields={FIELDS.slice(0, 1)} labels={LABELS} onChange={jest.fn()} ranges={RANGES} value={null} />);
+
+    const field = screen.queryByTestId(dateFieldTestID('updated'));
+
+    expect(field).not.toBeNull();
+  });
 });
