@@ -41,7 +41,7 @@ export function TextButton({ label, hint, onPress, expanded, disabled = false, t
       style={[dashed ? [c.shell, c.body] : s.textButton, disabled && { opacity: DISABLED_OPACITY }]}
       testID={testID}
     >
-      {dashed && <ChipBackdrop dashed testID={`${testID}-pill`} tone={{ borderColor: theme.colors.border, backgroundColor: theme.colors.surface }} />}
+      {dashed && <ChipBackdrop dashed testID={`${testID}-pill`} tone={{ borderColor: ink, backgroundColor: theme.colors.surface }} />}
       <Text style={[s.chipText, s.chipLabel, compact && c.text, { color: ink }]}>
         {dashed && <Text aria-hidden>{PLUS_GLYPH}</Text>}
         {label}
