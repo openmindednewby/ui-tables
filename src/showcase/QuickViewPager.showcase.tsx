@@ -3,11 +3,13 @@ import { Text, View } from 'react-native';
 
 import { UiProvider, type UiTheme } from '@dloizides/ui-feedback';
 
+import { ChipBarLayout } from '../FacetFilters/ChipBarLayout';
 import { CursorFooter } from '../FacetFilters/components/CursorFooter';
 import { QuickViewTiles } from '../FacetFilters/components/QuickViewTiles';
 import type { CursorFooterLabels } from '../FacetFilters/types';
 
 const MAX_WIDTH = 720;
+const NARROW_WIDTH = 360;
 const PADDING = 16;
 const GAP = 16;
 const PAGE_SIZE = 50;
@@ -39,6 +41,7 @@ export function QuickViewPagerShowcase({ theme }: QuickViewPagerShowcaseProps): 
     <UiProvider t={(key) => key} theme={theme}>
       <View style={{ maxWidth: MAX_WIDTH, padding: PADDING, gap: GAP }}>
         <QuickViewTiles quickViews={views} testIDPrefix="qv-showcase" onQuickView={(key) => setPicked(key === picked ? '' : key)} />
+        <View style={{ maxWidth: NARROW_WIDTH }}><QuickViewTiles layout={ChipBarLayout.Scroll} quickViews={views} testIDPrefix="qv-showcase-narrow" onQuickView={(key) => setPicked(key === picked ? "" : key)} /></View>
         <CursorFooter hasNext hasPrev={false} labels={LABELS} size={PAGE_SIZE} testIDPrefix="qv-showcase" total={TOTAL} onNext={() => undefined} onPrev={() => undefined} />
       </View>
     </UiProvider>

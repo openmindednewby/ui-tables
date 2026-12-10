@@ -7,6 +7,7 @@ import { CARD_STACK_BREAKPOINT } from '../../DataTable/constants';
 import { editorStyles as e } from './editorStyles';
 import { OverlayPopover } from './OverlayPopover';
 import { InSheet } from './SheetOptions';
+import { useOnePopover } from '../hooks/useOnePopover';
 
 export interface EditorAnchor {
   left: number;
@@ -27,6 +28,7 @@ export interface FacetPopoverProps {
 export function FacetPopover({ anchor, onClose, closeLabel, closeHint, testID, width: popoverWidth, children }: FacetPopoverProps): React.ReactElement {
   const { theme } = useUi();
   const { height, width } = useWindowDimensions();
+  useOnePopover(onClose);
   const surface = { backgroundColor: theme.colors.surface, borderColor: theme.colors.border, shadowColor: theme.colors.text };
   if (width >= CARD_STACK_BREAKPOINT) {
     return <OverlayPopover anchor={anchor} closeHint={closeHint} closeLabel={closeLabel} onClose={onClose} testID={testID} width={popoverWidth}>{children}</OverlayPopover>;

@@ -1,9 +1,10 @@
 import React from 'react';
-import { Pressable, StyleSheet, Text, View } from 'react-native';
+import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 
 import { useUi } from '@dloizides/ui-feedback';
 
 import { MIN_TARGET_PX } from '../../minTarget';
+import { ChipBarLayout } from '../ChipBarLayout';
 import { facetTestIds } from '../testIds';
 import type { QuickView } from './AddFilterExtras';
 import { controlBorderOf } from './controlBorder';
@@ -20,6 +21,7 @@ const BOLD = '700' as const;
 
 const s = StyleSheet.create({
   row: { flexDirection: 'row', flexWrap: 'wrap', gap: GAP },
+  scrollRow: { flexDirection: 'row', gap: GAP },
   tile: { minWidth: TILE_MIN_WIDTH, minHeight: MIN_TARGET_PX, maxWidth: '100%', justifyContent: 'center', paddingHorizontal: PAD_H, paddingVertical: PAD_V, borderWidth: 1, borderRadius: TILE_RADIUS },
   label: { fontSize: FONT, fontWeight: BOLD },
   count: { fontSize: SMALL_FONT },
@@ -29,6 +31,7 @@ export interface QuickViewTilesProps {
   quickViews: readonly QuickView[];
   onQuickView: (key: string) => void;
   testIDPrefix?: string;
+  layout?: ChipBarLayout;
 }
 
 const PICKED_FILL_STEP = '50';
@@ -42,23 +45,23 @@ export function tileBoxOf(theme: UiTheme, selected: boolean): { borderColor: str
 
 const countLine = (view: QuickView): string => view.countLabel ?? (view.count === undefined || view.count === null ? '' : String(view.count));
 
-/** Quick views as preset tiles on the page: the bold label with its count on a small line under it; a selected view draws picked. */
-export function QuickViewTiles({ quickViews, onQuickView, testIDPrefix }: QuickViewTilesProps): React.ReactElement {
+/** Quick views as preset tiles on the page: the bold label with its count on a small line under it; a selected view draws picked; `layout` Scroll keeps one sideways-scrolling row. */
+export function QuickViewTiles({ quickViews, onQuickView, testIDPrefix, layout = ChipBarLayout.Wrap }: QuickViewTilesProps): React.ReactElement {
   const { theme } = useUi();
   const ids = facetTestIds(testIDPrefix);
-  return (
-    <View style={s.row}>
-      {quickViews.map((view) => {
-        const id = ids.quickView(view.key);
-        const count = countLine(view);
-        const selected = view.selected === true;
-        return (
-          <Pressable accessibilityHint={view.hint} accessibilityLabel={count === '' ? view.label : `${view.label} ${count}`} accessibilityRole="button" accessibilityState={{ selected }} key={view.key} onPress={() => onQuickView(view.key)} style={[s.tile, tileBoxOf(theme, selected)]} testID={`${id}-tile`} {...{ dataSet: { count, selected: String(selected) } }}>
-            <Text style={[s.label, { color: theme.colors.text }]}>{view.label}</Text>
-            {count !== '' && <Text style={[s.count, { color: selected ? theme.colors.text : theme.colors.textSecondary }]} testID={`${id}-count`}>{count}</Text>}
-          </Pressable>
-        );
-      })}
-    </View>
-  );
+  const tiles = quickViews.map((view) => {
+    const id = ids.quickView(view.key);
+    const count = countLine(view);
+    const selected = view.selected === true;
+    return (
+      <Pressable accessibilityHint={view.hint} accessibilityLabel={count === '' ? view.label : `${view.label} ${count}`} accessibilityRole="button" accessibilityState={{ selected }} key={view.key} onPress={() => onQuickView(view.key)} style={[s.tile, tileBoxOf(theme, selected)]} testID={`${id}-tile`} {...{ dataSet: { count, selected: String(selected) } }}>
+        <Text style={[s.label, { color: theme.colors.text }]}>{view.label}</Text>
+        {count !== '' && <Text style={[s.count, { color: selected ? theme.colors.text : theme.colors.textSecondary }]} testID={`${id}-count`}>{count}</Text>}
+      </Pressable>
+    );
+  });
+  if (layout === ChipBarLayout.Scroll) {
+    return <ScrollView horizontal contentContainerStyle={s.scrollRow} showsHorizontalScrollIndicator={false} testID={`${ids.quickView('row')}-scroll`}>{tiles}</ScrollView>;
+  }
+  return <View style={s.row}>{tiles}</View>;
 }

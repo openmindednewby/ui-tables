@@ -1,5 +1,6 @@
 import { fireEvent, render, screen } from '@testing-library/react';
 
+import { ChipBarLayout } from '../ChipBarLayout';
 import { facetTestIds } from '../testIds';
 import { QuickViewTiles } from './QuickViewTiles';
 
@@ -42,5 +43,13 @@ describe('QuickViewTiles', () => {
     const marks = ['waiting', 'open'].map((key) => screen.getByTestId(`${ids.quickView(key)}-tile`).getAttribute('data-selected'));
 
     expect(marks).toEqual(['true', 'false']);
+  });
+
+  it('with layout Scroll, keeps every tile in one sideways-scrolling row', () => {
+    render(<QuickViewTiles layout={ChipBarLayout.Scroll} onQuickView={jest.fn()} quickViews={VIEWS} testIDPrefix="t" />);
+
+    const row = screen.getByTestId(`${ids.quickView('row')}-scroll`);
+
+    expect(row.querySelectorAll('[data-testid$="-tile"]').length).toBe(VIEWS.length);
   });
 });
