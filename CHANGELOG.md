@@ -2,8 +2,9 @@
 
 ## Unreleased
 
+- `CursorFooter`: 3.44.0's `pageSizeSlot` (no consumers) is removed in favour of the element-returning `labels.pageSize`, keeping `CursorFooter` at 12 props (UI-COMPOSE-1).
 - `QuickViewTiles`: a `QuickView` takes `selected`; a selected tile draws picked (brand-tinted fill, brand outline, count in text ink) and reports `aria-selected`.
-- `CursorFooter`: new `pageSizeSlot` renders the app's page-size menu (for example "50 per page ▾") in place of the page-size text, at every width.
+- `CursorFooter`: `labels.pageSize` may return an element (the app's page-size menu, for example "50 per page ▾"), shown in place of the page-size text at every width.
 - `FacetMatrixEditor`: `FacetMatrix.compactColumns` keeps only those columns (plus Any) on a narrow window, and `compactHint` adds one line under the rows there; hidden picks stay applied. New showcase story `QuickViewPagerShowcase`; `CheckEditorShowcase` shows the compact mode.
 
 - `FacetMatrixEditor` (the Check editor): one row per check with Any plus a joined result strip, a filled picked state, Match any/all in the header, Clear and a filled Apply, in a popover up to 720 px wide. New showcase story `CheckEditorShowcase`.

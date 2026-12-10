@@ -22,24 +22,23 @@ export interface CursorFooterProps {
   shown?: number;
   compactBelow?: number;
   navLook?: FooterNavLook;
-  pageSizeSlot?: React.ReactNode;
 }
 
-/** Footer for a cursor-paged list: found count, page size (or the `pageSizeSlot` menu, shown at every width), Previous, the optional row range and Next. */
-export function CursorFooter({ total, size, hasPrev, hasNext, onPrev, onNext, labels, testIDPrefix, pageIndex, shown, compactBelow, navLook = FooterNavLook.Icons, pageSizeSlot }: CursorFooterProps): React.ReactElement {
+/** Footer for a cursor-paged list: found count, page size (text, or the app's menu when `labels.pageSize` returns an element), Previous, the optional row range and Next. */
+export function CursorFooter({ total, size, hasPrev, hasNext, onPrev, onNext, labels, testIDPrefix, pageIndex, shown, compactBelow, navLook = FooterNavLook.Icons }: CursorFooterProps): React.ReactElement {
   const { theme } = useUi();
   const compact = useCompactFooter(compactBelow);
   const ids = facetTestIds(testIDPrefix);
+  const sizeLabel = labels.pageSize(size);
   const range = <RowRange format={labels.range} pageIndex={pageIndex} shown={shown} size={size} testID={ids.range} />;
   return (
     <View style={[s.footer, compact && s.footerCompact]} testID={ids.footer}>
       {total !== null && <FoundCount compact={compact} testID={ids.found} text={labels.found(total)} value={labels.foundValue?.(total)} />}
-      {pageSizeSlot}
-      {pageSizeSlot === undefined && !compact && (
+      {typeof sizeLabel === 'string' ? !compact && (
         <Text style={[s.chipText, { color: theme.colors.textSecondary }]} testID={ids.pageSize}>
-          {labels.pageSize(size)}
+          {sizeLabel}
         </Text>
-      )}
+      ) : sizeLabel}
       <View style={s.footerNav}>
         <PageNavButton compact={compact} disabled={!hasPrev} glyph={PREV_GLYPH} glyphAfter={false} hint={labels.prevHint} label={labels.prev} look={navLook} onPress={onPrev} testID={ids.prev} />
         {range}

@@ -20,7 +20,7 @@ const VIEWS = [
 
 const LABELS: CursorFooterLabels = {
   found: (n) => `showcase.pager.found ${String(n)}`,
-  pageSize: (n) => `showcase.pager.pageSize ${String(n)}`,
+  pageSize: (n) => <Text testID="qv-showcase-size">{`showcase.pager.pageSize ${String(n)} ▾`}</Text>,
   prev: 'showcase.pager.prev',
   prevHint: 'showcase.pager.prevHint',
   next: 'showcase.pager.next',
@@ -31,7 +31,7 @@ export interface QuickViewPagerShowcaseProps {
   theme: UiTheme;
 }
 
-/** Showcase story: quick-view tiles with one picked, over a cursor footer whose page size is an app menu in the slot. */
+/** Showcase story: quick-view tiles with one picked, over a cursor footer whose page-size label returns an app menu. */
 export function QuickViewPagerShowcase({ theme }: QuickViewPagerShowcaseProps): React.ReactElement {
   const [picked, setPicked] = useState('waiting');
   const views = VIEWS.map((view) => ({ ...view, selected: view.key === picked }));
@@ -39,7 +39,7 @@ export function QuickViewPagerShowcase({ theme }: QuickViewPagerShowcaseProps): 
     <UiProvider t={(key) => key} theme={theme}>
       <View style={{ maxWidth: MAX_WIDTH, padding: PADDING, gap: GAP }}>
         <QuickViewTiles quickViews={views} testIDPrefix="qv-showcase" onQuickView={(key) => setPicked(key === picked ? '' : key)} />
-        <CursorFooter hasNext hasPrev={false} labels={LABELS} pageSizeSlot={<Text testID="qv-showcase-size">{`${String(PAGE_SIZE)} ▾`}</Text>} size={PAGE_SIZE} testIDPrefix="qv-showcase" total={TOTAL} onNext={() => undefined} onPrev={() => undefined} />
+        <CursorFooter hasNext hasPrev={false} labels={LABELS} size={PAGE_SIZE} testIDPrefix="qv-showcase" total={TOTAL} onNext={() => undefined} onPrev={() => undefined} />
       </View>
     </UiProvider>
   );

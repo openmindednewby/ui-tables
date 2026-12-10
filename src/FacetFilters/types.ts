@@ -133,7 +133,8 @@ export interface DateFilterChipLabels {
 
 export interface CursorFooterLabels {
   found: (total: number) => string;
-  pageSize: (size: number) => string;
+  /** The page-size text, or an app's page-size menu (shown at every width) when it returns an element. */
+  pageSize: (size: number) => string | ReactNode;
   prev: string;
   prevHint: string;
   next: string;
