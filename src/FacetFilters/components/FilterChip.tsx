@@ -29,18 +29,21 @@ export interface FilterChipProps {
   active?: boolean;
   testIDPrefix?: string;
   chevron?: boolean;
+  /** Overrides the chip button's testID (`<prefix>-chip-<facetKey>` by default). */
+  testID?: string;
 }
 
 /** An active filter: "Label: values" opens its editor, the cross removes the filter. */
-export function FilterChip({ facetKey, label, summary, open, onPress, onRemove, editHint, removeLabel, removeHint, active = true, testIDPrefix, chevron = false }: FilterChipProps): React.ReactElement {
+export function FilterChip({ facetKey, label, summary, open, onPress, onRemove, editHint, removeLabel, removeHint, active = true, testIDPrefix, chevron = false, testID }: FilterChipProps): React.ReactElement {
   const { theme } = useUi();
   const ids = facetTestIds(testIDPrefix);
   const text = `${label}${LABEL_SEPARATOR}${summary}`;
   const compact = useChipLook().size === ChipSize.Compact;
   const tone = chipTone(theme, active);
+  const chipID = testID ?? ids.chip(facetKey);
   return (
     <View style={compact ? c.shell : [s.chip, tone]}>
-      {compact && <ChipBackdrop testID={`${ids.chip(facetKey)}-pill`} tone={tone} />}
+      {compact && <ChipBackdrop testID={`${chipID}-pill`} tone={tone} />}
       <Pressable
         accessibilityHint={editHint}
         accessibilityLabel={text}
@@ -49,7 +52,7 @@ export function FilterChip({ facetKey, label, summary, open, onPress, onRemove, 
         {...activeDataSet(active)}
         onPress={onPress}
         style={compact ? c.body : s.chipBody}
-        testID={ids.chip(facetKey)}
+        testID={chipID}
       >
         <Text style={[s.chipText, s.wrapAnywhere, compact && c.text, { color: theme.colors.text }]}>
           <Text style={s.chipLabel}>{`${label}${LABEL_SEPARATOR}`}</Text>

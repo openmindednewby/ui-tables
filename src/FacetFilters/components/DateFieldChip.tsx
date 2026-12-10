@@ -22,6 +22,8 @@ export interface DateFieldChipProps {
   labels: DateFieldChipLabels;
   testID?: string;
   testIDPrefix?: string;
+  /** Hide the which-date group when there is only one field; with no fields it is always hidden. */
+  hideLoneField?: boolean;
 }
 
 function pick(value: DateFilterValue | null, fields: readonly FacetOption[], ranges: readonly FacetOption[]): DateFilterValue | null {
@@ -31,23 +33,29 @@ function pick(value: DateFilterValue | null, fields: readonly FacetOption[], ran
   return field === undefined || range === undefined ? null : { field: field.value, range: range.value };
 }
 
+function showsFieldGroup(fields: readonly FacetOption[], hideLoneField: boolean): boolean {
+  return fields.length > 1 || (fields.length === 1 && !hideLoneField);
+}
+
 /** The which-date chip editor: choose the date (updated, created, reviewed) and the range it filters on. */
-export function DateFieldChip({ fields, ranges, value, onChange, labels, testID, testIDPrefix }: DateFieldChipProps): React.ReactElement {
+export function DateFieldChip({ fields, ranges, value, onChange, labels, testID, testIDPrefix, hideLoneField = false }: DateFieldChipProps): React.ReactElement {
   const { theme } = useUi();
   const ids = facetTestIds(testIDPrefix);
   const current = pick(value, fields, ranges);
   const muted = { color: theme.colors.textSecondary };
+  const withFields = showsFieldGroup(fields, hideLoneField);
   if (useChipLook().editor !== FacetEditorLook.Rows) {
     return (
       <View accessibilityLabel={labels.title} style={panelStyle(theme.colors)} testID={testID ?? ids.dateChip}>
-        <DatePillsBody current={current} fieldID={ids.dateField} fields={fields} labels={labels} onChange={onChange} rangeID={ids.dateRange} ranges={ranges} value={value} />
+        <DatePillsBody current={current} withFields={withFields} fieldID={ids.dateField} fields={fields} labels={labels} onChange={onChange} rangeID={ids.dateRange} ranges={ranges} value={value} />
         {value !== null && <TextButton hint={labels.clearHint} label={labels.clear} onPress={() => onChange(null)} testID={ids.dateClear} />}
       </View>
     );
   }
   return (
     <View accessibilityLabel={labels.title} style={panelStyle(theme.colors)} testID={testID ?? ids.dateChip}>
-      <Text style={[s.panelTitle, muted]}>{labels.fieldGroup}</Text>
+      {withFields && <Text style={[s.panelTitle, muted]}>{labels.fieldGroup}</Text>}
+      {withFields && (
       <View accessibilityLabel={labels.fieldGroup} accessibilityRole="radiogroup">
         {fields.map((f) => (
           <ToggleOption
@@ -61,6 +69,7 @@ export function DateFieldChip({ fields, ranges, value, onChange, labels, testID,
           />
         ))}
       </View>
+      )}
       <Text style={[s.panelTitle, muted]}>{labels.rangeGroup}</Text>
       <View accessibilityLabel={labels.rangeGroup} accessibilityRole="radiogroup">
         {ranges.map((r) => (

@@ -61,4 +61,12 @@ describe('FilterChip', () => {
 
     expect(body.getAttribute('aria-label')).toBe(`Reference: ${LONG_SUMMARY}`);
   });
+
+  it('with a testID, puts it on the chip button that carries the active state', () => {
+    render(<FilterChip active={false} editHint="Opens" facetKey="queue" label="Queue" open={false} removeHint="Removes" removeLabel="Remove" summary="New" testID="queue-new" onPress={jest.fn()} />);
+
+    const chip = screen.getByTestId('queue-new');
+
+    expect(chip).toHaveAttribute('data-active', 'false');
+  });
 });
