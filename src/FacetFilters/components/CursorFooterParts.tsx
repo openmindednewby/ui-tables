@@ -1,3 +1,6 @@
+import { FooterNavLook } from '../FooterNavLook';
+import { readableInk } from './readableInk';
+import { TextButton } from './TextButton';
 import React from 'react';
 import { Pressable, Text, useWindowDimensions } from 'react-native';
 
@@ -90,6 +93,36 @@ export function ChevronButton({ glyph, label, hint, disabled, onPress, testID }:
     >
       <Text aria-hidden style={[s.footerChevron, { color: theme.colors.text }]}>
         {glyph}
+      </Text>
+    </Pressable>
+  );
+}
+
+interface PageNavButtonProps {
+  look: FooterNavLook;
+  compact: boolean;
+  glyph: string;
+  glyphAfter: boolean;
+  label: string;
+  hint: string;
+  disabled: boolean;
+  onPress: () => void;
+  testID: string;
+}
+
+/** One footer page button: glyph and word in the Text look, else a chevron on a compact footer or the plain word. */
+export function PageNavButton({ look, compact, glyph, glyphAfter, label, hint, disabled, onPress, testID }: PageNavButtonProps): React.ReactElement {
+  const { theme } = useUi();
+  if (look !== FooterNavLook.Text) {
+    return compact ? <ChevronButton disabled={disabled} glyph={glyph} hint={hint} label={label} onPress={onPress} testID={testID} /> : <TextButton disabled={disabled} hint={hint} label={label} onPress={onPress} testID={testID} />;
+  }
+  const ink = readableInk(theme.palette.primary['500'], [theme.colors.background, theme.colors.surface], theme.colors.text);
+  return (
+    <Pressable accessibilityHint={hint} accessibilityLabel={label} accessibilityRole="button" accessibilityState={disabled ? { disabled } : undefined} disabled={disabled} onPress={onPress} style={[s.textButton, disabled && { opacity: DISABLED_OPACITY }]} testID={testID}>
+      <Text style={[s.chipText, s.chipLabel, { color: ink }]}>
+        {!glyphAfter && <Text aria-hidden>{`${glyph} `}</Text>}
+        {label}
+        {glyphAfter && <Text aria-hidden>{` ${glyph}`}</Text>}
       </Text>
     </Pressable>
   );

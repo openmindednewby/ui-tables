@@ -43,7 +43,7 @@ export function AddFilterMenu({ facets, hint, ids, onPick, onClose, labels }: Ad
   return (
     <View ref={cap.ref} style={[panelStyle(theme.colors), { maxHeight: cap.maxHeight }]} testID={ids.addMenu}>
       <ScrollView testID={`${ids.addMenu}-scroll`}>
-      {extras !== null && <QuickViewChips extras={extras} ids={ids} />}
+      {extras !== null && extras.menuQuickViewsEnabled !== false && <QuickViewChips extras={extras} ids={ids} />}
       {grouped && <ListSearchField hint={labels?.searchHint ?? hint} label={placeholder} onChangeText={setQuery} onSubmit={pickFirst} placeholder={placeholder} testID={ids.addSearch} value={query} />}
       {sections.map((section) => (
         <View key={section.key} testID={section.key === '' ? undefined : ids.addGroup(section.key)}>

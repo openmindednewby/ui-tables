@@ -6,6 +6,8 @@ export interface QuickView {
   label: string;
   hint: string;
   count?: number | null;
+  /** The count as shown (for example 200+); defaults to `count`. */
+  countLabel?: string;
 }
 
 /** Quick views above the Add filter menu; `onOpen` is called once each time the menu opens. */
@@ -14,6 +16,8 @@ export interface AddFilterExtras {
   title: string;
   onQuickView: (key: string) => void;
   onOpen?: () => void;
+  /** False keeps the quick views out of the Add filter menu, for pages that show them as tiles. */
+  menuQuickViewsEnabled?: boolean;
 }
 
 export interface AddFilterExtrasProviderProps {

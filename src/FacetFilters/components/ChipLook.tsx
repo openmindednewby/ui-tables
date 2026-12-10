@@ -1,3 +1,4 @@
+import { AddFilterMenuLook } from '../AddFilterMenuLook';
 import React, { createContext, useContext } from 'react';
 
 import { AddFilterPosition } from '../AddFilterPosition';
@@ -10,9 +11,10 @@ export interface ChipLook {
   addFilter: TextButtonVariant;
   editor?: FacetEditorLook;
   addFilterPosition?: AddFilterPosition;
+  addMenu?: AddFilterMenuLook;
 }
 
-const DEFAULT_LOOK: ChipLook = { size: ChipSize.Regular, addFilter: TextButtonVariant.Plain, editor: FacetEditorLook.Pills, addFilterPosition: AddFilterPosition.End };
+const DEFAULT_LOOK: ChipLook = { size: ChipSize.Regular, addFilter: TextButtonVariant.Plain, editor: FacetEditorLook.Pills, addFilterPosition: AddFilterPosition.End, addMenu: AddFilterMenuLook.List };
 const ChipLookContext = createContext<ChipLook>(DEFAULT_LOOK);
 
 export interface ChipLookProviderProps {

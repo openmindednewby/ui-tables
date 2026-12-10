@@ -1,6 +1,7 @@
 import React from 'react';
 import { ScrollView, View } from 'react-native';
 
+import { AddFilterMenuLook } from '../AddFilterMenuLook';
 import { AddFilterPosition } from '../AddFilterPosition';
 import { ChipBarLayout } from '../ChipBarLayout';
 
@@ -12,7 +13,7 @@ import { OpenFacetEditor } from '../editor/OpenFacetEditor';
 import { useChipAnchors } from '../hooks/useChipAnchors';
 import { useScrollCap } from '../hooks/useScrollCap';
 import { useAddFilterExtras } from './AddFilterExtras';
-import { AddFilterMenu } from './AddFilterMenu';
+import { AddFilterSurface } from './AddFilterSurface';
 import { useChipLook } from './ChipLook';
 import { FilterChip } from './FilterChip';
 import { TextButton } from './TextButton';
@@ -35,6 +36,7 @@ export interface FilterChipBarProps {
 
 const NO_KEYS: readonly string[] = [];
 const NO_VALUES: FacetValues = {};
+const ADD_ANCHOR_KEY = '__add-filter__';
 
 /** A row of facet chips with Add filter (after the chips, or first via the chip look) and Reset; `trailing` replaces Reset, `layout` Scroll keeps one sideways-scrolling row. */
 export function FilterChipBar({ facets, values, onChange, defaultValues = NO_VALUES, labels, leading, trailing, testID, testIDPrefix, pinnedKeys = NO_KEYS, layout = ChipBarLayout.Wrap, chevron = false }: FilterChipBarProps): React.ReactElement {
@@ -54,7 +56,9 @@ export function FilterChipBar({ facets, values, onChange, defaultValues = NO_VAL
     bar.toggleAdding();
   };
   const addAtStart = look.addFilterPosition === AddFilterPosition.Start;
-  const addButton = bar.addable.length > 0 ? <TextButton expanded={bar.adding} hint={labels.addFilterHint} label={labels.addFilter} onPress={pressAddFilter} testID={ids.addFilter} variant={look.addFilter} /> : null;
+  const twoPane = look.addMenu === AddFilterMenuLook.TwoPane;
+  const addPill = bar.addable.length > 0 ? <TextButton expanded={bar.adding} hint={labels.addFilterHint} label={labels.addFilter} onPress={pressAddFilter} testID={ids.addFilter} variant={look.addFilter} /> : null;
+  const addButton = twoPane && addPill !== null ? <View onLayout={anchors.onChipLayout(ADD_ANCHOR_KEY)}>{addPill}</View> : addPill;
   const showReset = trailing === undefined && !isSameFacets(values, defaultValues);
 
   const chips = (
@@ -94,7 +98,7 @@ export function FilterChipBar({ facets, values, onChange, defaultValues = NO_VAL
       ) : (
         <View onLayout={anchors.onRowLayout} style={s.bar}>{chips}</View>
       )}
-      {bar.adding && <AddFilterMenu facets={bar.addable} hint={labels.addFilterHint} ids={ids} labels={labels} onClose={bar.toggleAdding} onPick={bar.startFacet} />}
+      {bar.adding && <AddFilterSurface anchor={anchors.anchorFor(ADD_ANCHOR_KEY)} facets={bar.addable} ids={ids} labels={labels} onClose={bar.toggleAdding} onPick={bar.startFacet} twoPane={twoPane} />}
       {open !== undefined && (
         <OpenFacetEditor anchor={anchors.anchorFor(open.key)} facet={open} labels={labels} onChange={onChange} onClose={bar.closeEditor} testIDPrefix={testIDPrefix} values={values} />
       )}

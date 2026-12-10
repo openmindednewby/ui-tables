@@ -1,0 +1,37 @@
+import { fireEvent, render, screen } from '@testing-library/react';
+
+import { facetTestIds } from '../testIds';
+import { QuickViewTiles } from './QuickViewTiles';
+
+const ids = facetTestIds('t');
+const VIEWS = [
+  { key: 'waiting', label: 'Waiting', hint: 'Shows waiting', count: 200, countLabel: '200+' },
+  { key: 'open', label: 'Open case', hint: 'Shows open', count: 12 },
+];
+
+describe('QuickViewTiles', () => {
+  it('with a tile pressed, applies its quick view by key', () => {
+    const onQuickView = jest.fn();
+    render(<QuickViewTiles onQuickView={onQuickView} quickViews={VIEWS} testIDPrefix="t" />);
+
+    fireEvent.click(screen.getByTestId(`${ids.quickView('open')}-tile`));
+
+    expect(onQuickView.mock.calls).toEqual([['open']]);
+  });
+
+  it('with a count label, shows it on the line under the label, else the count', () => {
+    render(<QuickViewTiles onQuickView={jest.fn()} quickViews={VIEWS} testIDPrefix="t" />);
+
+    const lines = [screen.getByTestId(`${ids.quickView('waiting')}-count`).textContent, screen.getByTestId(`${ids.quickView('open')}-count`).textContent];
+
+    expect(lines).toEqual(['200+', '12']);
+  });
+
+  it('with any tile, draws an 8 px radius box at least 124 px wide', () => {
+    render(<QuickViewTiles onQuickView={jest.fn()} quickViews={VIEWS} testIDPrefix="t" />);
+
+    const tile = screen.getByTestId(`${ids.quickView('open')}-tile`);
+
+    expect(tile).toHaveStyle({ borderTopLeftRadius: '8px', minWidth: '124px' });
+  });
+});

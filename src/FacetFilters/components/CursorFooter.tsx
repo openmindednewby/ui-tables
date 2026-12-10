@@ -5,8 +5,8 @@ import { useUi } from '@dloizides/ui-feedback';
 
 import { facetTestIds } from '../testIds';
 import type { CursorFooterLabels } from '../types';
-import { ChevronButton, FoundCount, NEXT_GLYPH, PREV_GLYPH, RowRange, useCompactFooter } from './CursorFooterParts';
-import { TextButton } from './TextButton';
+import { PageNavButton, FoundCount, NEXT_GLYPH, PREV_GLYPH, RowRange, useCompactFooter } from './CursorFooterParts';
+import { FooterNavLook } from '../FooterNavLook';
 import { facetStyles as s } from './styles';
 
 export interface CursorFooterProps {
@@ -21,10 +21,11 @@ export interface CursorFooterProps {
   pageIndex?: number;
   shown?: number;
   compactBelow?: number;
+  navLook?: FooterNavLook;
 }
 
 /** Footer for a cursor-paged list: found count, page size, Previous, the optional row range and Next. */
-export function CursorFooter({ total, size, hasPrev, hasNext, onPrev, onNext, labels, testIDPrefix, pageIndex, shown, compactBelow }: CursorFooterProps): React.ReactElement {
+export function CursorFooter({ total, size, hasPrev, hasNext, onPrev, onNext, labels, testIDPrefix, pageIndex, shown, compactBelow, navLook = FooterNavLook.Icons }: CursorFooterProps): React.ReactElement {
   const { theme } = useUi();
   const compact = useCompactFooter(compactBelow);
   const ids = facetTestIds(testIDPrefix);
@@ -37,19 +38,11 @@ export function CursorFooter({ total, size, hasPrev, hasNext, onPrev, onNext, la
           {labels.pageSize(size)}
         </Text>
       )}
-      {compact ? (
-        <View style={s.footerNav}>
-          <ChevronButton disabled={!hasPrev} glyph={PREV_GLYPH} hint={labels.prevHint} label={labels.prev} onPress={onPrev} testID={ids.prev} />
-          {range}
-          <ChevronButton disabled={!hasNext} glyph={NEXT_GLYPH} hint={labels.nextHint} label={labels.next} onPress={onNext} testID={ids.next} />
-        </View>
-      ) : (
-        <View style={s.footerNav}>
-          <TextButton disabled={!hasPrev} hint={labels.prevHint} label={labels.prev} onPress={onPrev} testID={ids.prev} />
-          {range}
-          <TextButton disabled={!hasNext} hint={labels.nextHint} label={labels.next} onPress={onNext} testID={ids.next} />
-        </View>
-      )}
+      <View style={s.footerNav}>
+        <PageNavButton compact={compact} disabled={!hasPrev} glyph={PREV_GLYPH} glyphAfter={false} hint={labels.prevHint} label={labels.prev} look={navLook} onPress={onPrev} testID={ids.prev} />
+        {range}
+        <PageNavButton compact={compact} disabled={!hasNext} glyph={NEXT_GLYPH} glyphAfter hint={labels.nextHint} label={labels.next} look={navLook} onPress={onNext} testID={ids.next} />
+      </View>
     </View>
   );
 }

@@ -20,6 +20,8 @@ export interface FacetDefinition {
   kind?: FacetKind | `${FacetKind}`;
   /** The Add filter menu group this facet is listed under. */
   group?: FacetGroup;
+  /** A short line shown under the facet in the two-pane Add filter. */
+  description?: string;
   /** Rows and columns of a matrix facet; a value is `row.column`. */
   matrix?: FacetMatrix;
   /** Error text of a text facet value, or undefined when it is valid. */
@@ -93,6 +95,7 @@ export interface FilterChipBarLabels {
   searchHint?: string;
   apply?: string;
   applyHint?: string;
+  backHint?: string;
 }
 
 /** Already-translated copy for the which-date chip. */
