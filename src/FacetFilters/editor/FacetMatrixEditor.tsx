@@ -27,6 +27,7 @@ const s = StyleSheet.create({
   footer: { flexDirection: 'row', alignItems: 'center', justifyContent: 'flex-end', gap: GAP },
   apply: { minHeight: MIN_TARGET_PX, justifyContent: 'center', paddingHorizontal: APPLY_PAD, borderRadius: RADIUS },
   applyText: { fontSize: 15, fontWeight: '700' },
+  hint: { fontSize: 12 },
 });
 
 export interface FacetMatrixEditorProps {
@@ -37,7 +38,13 @@ export interface FacetMatrixEditorProps {
   idOf: (part?: string) => string;
 }
 
-const anyFirst = (matrix: FacetMatrix, anyLabel: string): FacetMatrix['columns'] => [{ value: ANY, label: anyLabel }, ...matrix.columns];
+/** The columns drawn: only `compactColumns` on a narrow window when set, else every column. */
+export function shownColumns(matrix: FacetMatrix, compact: boolean): FacetMatrix['columns'] {
+  const kept = matrix.compactColumns;
+  return compact && kept !== undefined ? matrix.columns.filter((column) => kept.includes(column.value)) : matrix.columns;
+}
+
+const anyFirst = (columns: FacetMatrix['columns'], anyLabel: string): FacetMatrix['columns'] => [{ value: ANY, label: anyLabel }, ...columns];
 
 /** A matrix facet: a title with the mode choice, one row per row option with Any plus a segment per column, then Clear and Apply. */
 export function FacetMatrixEditor({ facet, values, onApply, labels, idOf }: FacetMatrixEditorProps): React.ReactElement | null {
@@ -48,8 +55,9 @@ export function FacetMatrixEditor({ facet, values, onApply, labels, idOf }: Face
   const [draft, setDraft] = useState<readonly string[]>(values[facet.key] ?? NO_VALUES);
   const [mode, setMode] = useState<string>(values[matrix?.modeKey ?? '']?.[0] ?? modes[0]?.value ?? '');
   if (matrix === undefined) return null;
-  const columns = anyFirst(matrix, labels.any ?? labels.allSelected);
   const stacked = width < CARD_STACK_BREAKPOINT;
+  const columns = anyFirst(shownColumns(matrix, stacked), labels.any ?? labels.allSelected);
+  const hint = stacked ? matrix.compactHint : undefined;
   const press = (row: string, column: string): void => setDraft(column === ANY ? clearRow(draft, row) : toggleCell(draft, cellValue(row, column)));
   const applyLabel = labels.apply ?? labels.done ?? labels.editHint;
   const apply = (): void => onApply(applyMatrix(values, facet.key, matrix.modeKey, draft, mode));
@@ -70,6 +78,7 @@ export function FacetMatrixEditor({ facet, values, onApply, labels, idOf }: Face
           );
         })}
       </View>
+      {hint !== undefined && <Text style={[s.hint, { color: theme.colors.textSecondary }]} testID={idOf('compact-hint')}>{hint}</Text>}
       <View style={s.footer}>
         <TextButton hint={labels.clearHint ?? labels.resetHint} label={labels.clear ?? labels.reset} onPress={() => setDraft(NO_VALUES)} testID={idOf('clear')} />
         <Pressable accessibilityHint={labels.applyHint ?? labels.editHint} accessibilityLabel={applyLabel} accessibilityRole="button" onPress={apply} style={[s.apply, { backgroundColor: strongBrand(theme) }]} testID={idOf('apply')}>

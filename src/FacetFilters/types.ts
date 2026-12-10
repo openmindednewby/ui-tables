@@ -51,6 +51,10 @@ export interface FacetMatrix {
   columns: readonly FacetOption[];
   modeKey?: string;
   modes?: readonly FacetOption[];
+  /** Column values kept on a narrow window; the others stay applied but are not shown. */
+  compactColumns?: readonly string[];
+  /** One line under the rows on a narrow window, for example where the hidden columns are set. */
+  compactHint?: string;
 }
 
 export type FacetValues = Readonly<Record<string, readonly string[] | undefined>>;

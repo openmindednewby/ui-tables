@@ -23,6 +23,14 @@ function renderFooter(extra: Partial<CursorFooterProps> = {}): { onNext: jest.Mo
 }
 
 describe('CursorFooter', () => {
+  it('with a page size slot, shows the slot in place of the page size text', () => {
+    renderFooter({ pageSizeSlot: <button data-testid="size-menu">50 per page</button> });
+
+    const shown = [screen.queryByTestId('size-menu') !== null, screen.queryByTestId(ids.pageSize) !== null];
+
+    expect(shown).toEqual([true, false]);
+  });
+
   it('with a total and size, shows the found count and page size', () => {
     renderFooter();
 

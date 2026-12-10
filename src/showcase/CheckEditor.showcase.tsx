@@ -45,6 +45,8 @@ const CHECKS: FacetDefinition = {
     ],
     modeKey: 'checkMode',
     modes: [{ value: 'any', label: 'showcase.checkEditor.matchAny' }, { value: 'all', label: 'showcase.checkEditor.matchAll' }],
+    compactColumns: ['passed', 'failed'],
+    compactHint: 'showcase.checkEditor.compactHint',
   },
 };
 
@@ -52,7 +54,7 @@ export interface CheckEditorShowcaseProps {
   theme: UiTheme;
 }
 
-/** Showcase story: the matrix Check editor, one row per check with Any plus a result strip, Match any/all, Clear and Apply. */
+/** Showcase story: the matrix Check editor, one row per check with Any plus a result strip, Match any/all, Clear and Apply; narrow windows keep Any / Passed / Failed plus a hint. */
 export function CheckEditorShowcase({ theme }: CheckEditorShowcaseProps): React.ReactElement {
   const [values, setValues] = useState<FacetValues>({ check: ['aml.failed'], checkMode: ['any'] });
   return (

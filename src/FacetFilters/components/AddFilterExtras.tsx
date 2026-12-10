@@ -8,6 +8,8 @@ export interface QuickView {
   count?: number | null;
   /** The count as shown (for example 200+); defaults to `count`. */
   countLabel?: string;
+  /** True when this view's filters are the ones on screen; tiles draw it picked. */
+  selected?: boolean;
 }
 
 /** Quick views above the Add filter menu; `onOpen` is called once each time the menu opens. */

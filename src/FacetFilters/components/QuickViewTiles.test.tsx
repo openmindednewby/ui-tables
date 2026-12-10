@@ -34,4 +34,13 @@ describe('QuickViewTiles', () => {
 
     expect(tile).toHaveStyle({ borderTopLeftRadius: '8px', minWidth: '124px' });
   });
+
+  it('with one view selected, marks only that tile selected', () => {
+    const views = [{ ...VIEWS[0], selected: true }, VIEWS[1]];
+    render(<QuickViewTiles onQuickView={jest.fn()} quickViews={views} testIDPrefix="t" />);
+
+    const marks = ['waiting', 'open'].map((key) => screen.getByTestId(`${ids.quickView(key)}-tile`).getAttribute('data-selected'));
+
+    expect(marks).toEqual(['true', 'false']);
+  });
 });
