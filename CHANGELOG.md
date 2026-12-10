@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- `FacetMatrixEditor` (the Check editor): one row per check with Any plus a joined result strip, a filled picked state, Match any/all in the header, Clear and a filled Apply, in a popover up to 720 px wide. New showcase story `CheckEditorShowcase`.
 - `TogglePill`: an off pill is back to the 14 px side padding it had before 3.38.1 (3.38.1 to 3.40.5 padded it 23 px, so a 360 px sheet fit 2 pills a row instead of 3). A picked pill still keeps its width: it takes the room of the tick out of its own padding (5 px a side) instead of the off pill reserving it.
 
 ## 3.40.3

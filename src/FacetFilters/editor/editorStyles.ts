@@ -32,6 +32,7 @@ const FOCUS_RING = 3;
 const BOLD = '600' as const;
 
 export const POPOVER_WIDTH = 360;
+export const MATRIX_POPOVER_WIDTH = 720;
 
 export const editorStyles = StyleSheet.create({
   pills: { flexDirection: 'row', flexWrap: 'wrap', gap: GAP },
