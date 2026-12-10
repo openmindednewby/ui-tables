@@ -42,16 +42,17 @@ export interface StatusPillProps {
   color: string;
   testID?: string;
   variant?: PillVariant;
+  singleLine?: boolean;
 }
 
-/** A status label with a tone glyph, so the tone never relies on colour alone. */
-export function StatusPill({ label, tone, color, testID, variant = PillVariant.Outline }: StatusPillProps): React.ReactElement {
+/** A status label with a tone glyph, so the tone never relies on colour alone; singleLine keeps the label on one line, cut with an ellipsis. */
+export function StatusPill({ label, tone, color, testID, variant = PillVariant.Outline, singleLine = false }: StatusPillProps): React.ReactElement {
   return (
     <View accessibilityLabel={label} accessibilityRole="text" style={[styles.pill, pillBox(color, variant)]} testID={testID}>
       <Text aria-hidden style={[styles.text, { color }]}>
         {TONE_GLYPH[tone]}
       </Text>
-      <Text style={[styles.text, { color }]}>{label}</Text>
+      <Text numberOfLines={singleLine ? 1 : undefined} style={[styles.text, { color }]}>{label}</Text>
     </View>
   );
 }
