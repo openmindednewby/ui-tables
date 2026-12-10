@@ -39,7 +39,7 @@ export type { UrlStateDefaults } from './utils/urlState';
 export { toggleFacetValue, removeFacet, activeFacetKeys, isSameFacets, facetSummary } from './utils/facetState';
 export { toggleColumn, resolveVisibleColumns } from './utils/columns';
 export * from './constants';
-export type { FacetOption, FacetDefinition, FacetValues, DateFilterValue, ListFilterState, FilterChipBarLabels, DateFieldChipLabels, ColumnOption, ColumnPickerLabels, DateFilterChipLabels, CursorFooterLabels, FacetGroup, FacetMatrix } from './types';
+export type { FacetOption, FacetDefinition, FacetValues, DateFilterValue, ListFilterState, FilterChipBarLabels, DateFieldChipLabels, ColumnOption, ColumnPickerLabels, DateFilterChipLabels, CursorFooterLabels, FacetGroup, FacetMatrix, FacetEditorSlot } from './types';
 export { AddFilterExtrasProvider, useAddFilterExtras } from './components/AddFilterExtras';
 export type { AddFilterExtras, AddFilterExtrasProviderProps, QuickView } from './components/AddFilterExtras';
 export { groupFacets, hasFacetGroups } from './utils/groupFacets';

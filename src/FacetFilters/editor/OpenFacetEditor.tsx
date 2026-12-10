@@ -47,6 +47,7 @@ export function OpenFacetEditor({ facet, values, onChange, onClose, labels, anch
         onClear={() => onChange(removeFacet(values, facet.key))}
         onDone={onClose}
         onPickOnly={(v) => onChange(setSingleFacetValue(values, facet.key, v))}
+        onSet={(next) => onChange(next.length === 0 ? removeFacet(values, facet.key) : { ...values, [facet.key]: next })}
         onToggle={toggle}
         selected={selected}
         testIDPrefix={testIDPrefix}

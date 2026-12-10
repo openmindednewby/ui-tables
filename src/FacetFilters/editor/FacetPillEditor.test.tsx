@@ -27,10 +27,11 @@ interface Spies {
   onPickOnly: jest.Mock;
   onClear: jest.Mock;
   onDone: jest.Mock;
+  onSet: jest.Mock;
 }
 
 function renderEditor(facet: FacetDefinition, selected: readonly string[]): Spies {
-  const spies = { onToggle: jest.fn(), onPickOnly: jest.fn(), onClear: jest.fn(), onDone: jest.fn() };
+  const spies = { onToggle: jest.fn(), onPickOnly: jest.fn(), onClear: jest.fn(), onDone: jest.fn(), onSet: jest.fn() };
   render(<FacetPillEditor facet={facet} labels={LABELS} selected={selected} {...spies} />);
   return spies;
 }

@@ -18,6 +18,7 @@ export interface FacetPillEditorProps {
   facet: FacetDefinition;
   selected: readonly string[];
   onToggle: (value: string) => void;
+  onSet: (values: readonly string[]) => void;
   onPickOnly: (value: string | null) => void;
   onClear: () => void;
   onDone: () => void;
@@ -30,7 +31,7 @@ function action(label: string | undefined, hint: string | undefined, onPress: ()
 }
 
 /** The open facet chip as toggle pills: many values as pills, one value as a segmented Any/value choice, long lists with a search box. */
-export function FacetPillEditor({ facet, selected, onToggle, onPickOnly, onClear, onDone, labels, testIDPrefix }: FacetPillEditorProps): React.ReactElement {
+export function FacetPillEditor({ facet, selected, onToggle, onSet, onPickOnly, onClear, onDone, labels, testIDPrefix }: FacetPillEditorProps): React.ReactElement {
   const ids = facetTestIds(testIDPrefix);
   const optionID = (value: string): string => (value === ANY_VALUE ? `${ids.editor}-any` : ids.option(facet.key, value));
   const isSelected = (value: string): boolean => selected.includes(value);
@@ -39,7 +40,8 @@ export function FacetPillEditor({ facet, selected, onToggle, onPickOnly, onClear
   return (
     <View accessibilityLabel={facet.label} style={e.body} testID={ids.editor}>
       <EditorHeader clear={action(labels.clear, labels.clearHint, onClear, `${ids.editor}-clear`)} done={action(labels.done, labels.doneHint, onDone, `${ids.editor}-done`)} title={facet.label} />
-      {kind === FacetKind.Single && (
+      {facet.renderEditor?.({ options: facet.options, selected, onChange: onSet, searchTestID: `${ids.editor}-search`, optionTestID: optionID })}
+      {facet.renderEditor === undefined && kind === FacetKind.Single && (
         <SheetOptions testID={optionsTestID}>
           <SegmentedChoice
             hint={labels.optionHint}
@@ -51,10 +53,10 @@ export function FacetPillEditor({ facet, selected, onToggle, onPickOnly, onClear
           />
         </SheetOptions>
       )}
-      {kind === FacetKind.Search && (
+      {facet.renderEditor === undefined && kind === FacetKind.Search && (
         <SearchPills isSelected={isSelected} label={facet.label} onToggle={onToggle} optionHint={labels.optionHint} options={facet.options} optionsTestID={optionsTestID} placeholder={labels.searchPlaceholder ?? facet.label} searchHint={labels.searchHint ?? labels.optionHint} testID={`${ids.editor}-search`} testIDOf={optionID} />
       )}
-      {kind === FacetKind.Multi && (
+      {facet.renderEditor === undefined && kind === FacetKind.Multi && (
         <SheetOptions testID={optionsTestID}>
           <PillGroup hint={labels.optionHint} isSelected={isSelected} label={facet.label} onPress={onToggle} options={facet.options} role={ToggleRole.Checkbox} testIDOf={optionID} />
         </SheetOptions>

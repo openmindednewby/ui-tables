@@ -1,3 +1,5 @@
+import type { ReactNode } from 'react';
+
 import type { FacetKind } from './FacetKind';
 
 export interface FacetOption {
@@ -22,6 +24,17 @@ export interface FacetDefinition {
   matrix?: FacetMatrix;
   /** Error text of a text facet value, or undefined when it is valid. */
   validate?: (value: string) => string | undefined;
+  /** Draws the open chip's editor body in place of the built-in pills; the header with Clear and Done stays. */
+  renderEditor?: (slot: FacetEditorSlot) => ReactNode;
+}
+
+/** What a facet's own editor body gets: the options, the picked values, a setter and the test ids of the built-in editor. */
+export interface FacetEditorSlot {
+  options: readonly FacetOption[];
+  selected: readonly string[];
+  onChange: (values: readonly string[]) => void;
+  searchTestID: string;
+  optionTestID: (value: string) => string;
 }
 
 /** A named group of the Add filter menu; `key` names its test id. */
