@@ -1,23 +1,32 @@
 import React, { useState } from 'react';
-import { StyleSheet, Text, View } from 'react-native';
+import { Pressable, StyleSheet, Text, View, useWindowDimensions } from 'react-native';
 
 import { useUi } from '@dloizides/ui-feedback';
 
-import { ToggleRole } from '../ToggleRole';
+import { CARD_STACK_BREAKPOINT } from '../../DataTable/constants';
+import { MIN_TARGET_PX } from '../../minTarget';
 import { TextButton } from '../components/TextButton';
-import type { FacetDefinition, FacetValues, FilterChipBarLabels } from '../types';
-import { applyMatrix, cellValue, toggleCell } from '../utils/matrixState';
-import { SegmentedChoice } from './SegmentedChoice';
-import { SheetOptions } from './SheetOptions';
-import { TogglePill } from './TogglePill';
-import { editorStyles as e } from './editorStyles';
+import type { FacetDefinition, FacetMatrix, FacetValues, FilterChipBarLabels } from '../types';
+import { applyMatrix, cellValue, clearRow, rowPicks, toggleCell } from '../utils/matrixState';
+import { FilledSegments } from './FilledSegments';
+import { strongBrand } from './strongBrand';
 
 const NO_VALUES: readonly string[] = [];
+const ANY = 'any';
+const GAP = 8;
+const ROW_PAD = 6;
+const APPLY_PAD = 18;
+const RADIUS = 8;
 
 const s = StyleSheet.create({
-  cells: { flexDirection: 'row', flexWrap: 'wrap', gap: 6 },
-  row: { gap: 4 },
-  rowLabel: { fontSize: 13, fontWeight: '600' },
+  header: { flexDirection: 'row', flexWrap: 'wrap', alignItems: 'center', justifyContent: 'space-between', gap: GAP },
+  title: { fontSize: 15, fontWeight: '700' },
+  row: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', gap: GAP, paddingVertical: ROW_PAD, borderBottomWidth: 1 },
+  rowStacked: { flexDirection: 'column', alignItems: 'stretch' },
+  rowLabel: { flexShrink: 1, fontSize: 14 },
+  footer: { flexDirection: 'row', alignItems: 'center', justifyContent: 'flex-end', gap: GAP },
+  apply: { minHeight: MIN_TARGET_PX, justifyContent: 'center', paddingHorizontal: APPLY_PAD, borderRadius: RADIUS },
+  applyText: { fontSize: 15, fontWeight: '700' },
 });
 
 export interface FacetMatrixEditorProps {
@@ -28,31 +37,45 @@ export interface FacetMatrixEditorProps {
   idOf: (part?: string) => string;
 }
 
-/** A matrix facet: one row of column pills per row option, an optional mode choice and Apply; values already picked stay picked. */
+const anyFirst = (matrix: FacetMatrix, anyLabel: string): FacetMatrix['columns'] => [{ value: ANY, label: anyLabel }, ...matrix.columns];
+
+/** A matrix facet: a title with the mode choice, one row per row option with Any plus a segment per column, then Clear and Apply. */
 export function FacetMatrixEditor({ facet, values, onApply, labels, idOf }: FacetMatrixEditorProps): React.ReactElement | null {
   const { theme } = useUi();
+  const { width } = useWindowDimensions();
   const matrix = facet.matrix;
   const modes = matrix?.modes ?? [];
   const [draft, setDraft] = useState<readonly string[]>(values[facet.key] ?? NO_VALUES);
   const [mode, setMode] = useState<string>(values[matrix?.modeKey ?? '']?.[0] ?? modes[0]?.value ?? '');
   if (matrix === undefined) return null;
+  const columns = anyFirst(matrix, labels.any ?? labels.allSelected);
+  const stacked = width < CARD_STACK_BREAKPOINT;
+  const press = (row: string, column: string): void => setDraft(column === ANY ? clearRow(draft, row) : toggleCell(draft, cellValue(row, column)));
+  const applyLabel = labels.apply ?? labels.done ?? labels.editHint;
+  const apply = (): void => onApply(applyMatrix(values, facet.key, matrix.modeKey, draft, mode));
   return (
-    <View accessibilityLabel={facet.label} style={e.body} testID={idOf('editor')}>
-      <SheetOptions testID={idOf('options')}>
-        {matrix.rows.map((row) => (
-          <View key={row.value} style={s.row}>
-            <Text style={[s.rowLabel, { color: theme.colors.text }]}>{row.label}</Text>
-            <View style={s.cells}>
-              {matrix.columns.map((column) => {
-                const value = cellValue(row.value, column.value);
-                return <TogglePill hint={labels.optionHint} key={value} label={column.label} onPress={() => setDraft(toggleCell(draft, value))} role={ToggleRole.Checkbox} selected={draft.includes(value)} testID={idOf(`cell-${row.value}-${column.value}`)} />;
-              })}
+    <View accessibilityLabel={facet.label} style={{ gap: GAP }} testID={idOf('editor')}>
+      <View style={s.header}>
+        <Text accessibilityRole="header" style={[s.title, { color: theme.colors.text }]}>{facet.label}</Text>
+        {modes.length > 0 && <FilledSegments hint={labels.optionHint} isOn={(v) => v === mode} label={facet.label} onPress={setMode} options={modes} testIDOf={(v) => idOf(`mode-${v}`)} />}
+      </View>
+      <View testID={idOf('options')}>
+        {matrix.rows.map((row) => {
+          const picks = rowPicks(draft, row.value);
+          return (
+            <View key={row.value} style={[s.row, stacked && s.rowStacked, { borderColor: theme.colors.border }]}>
+              <Text style={[s.rowLabel, { color: theme.colors.text }]}>{row.label}</Text>
+              <FilledSegments multiple hint={labels.optionHint} isOn={(c) => (c === ANY ? picks.length === 0 : picks.includes(c))} label={row.label} onPress={(c) => press(row.value, c)} options={columns} testIDOf={(c) => idOf(`cell-${row.value}-${c}`)} />
             </View>
-          </View>
-        ))}
-      </SheetOptions>
-      {modes.length > 0 && <SegmentedChoice hint={labels.optionHint} label={facet.label} onPick={setMode} options={modes} selected={mode} testIDOf={(value) => idOf(`mode-${value}`)} />}
-      <TextButton hint={labels.applyHint ?? labels.editHint} label={labels.apply ?? labels.done ?? labels.editHint} onPress={() => onApply(applyMatrix(values, facet.key, matrix.modeKey, draft, mode))} testID={idOf('apply')} />
+          );
+        })}
+      </View>
+      <View style={s.footer}>
+        <TextButton hint={labels.clearHint ?? labels.resetHint} label={labels.clear ?? labels.reset} onPress={() => setDraft(NO_VALUES)} testID={idOf('clear')} />
+        <Pressable accessibilityHint={labels.applyHint ?? labels.editHint} accessibilityLabel={applyLabel} accessibilityRole="button" onPress={apply} style={[s.apply, { backgroundColor: strongBrand(theme) }]} testID={idOf('apply')}>
+          <Text style={[s.applyText, { color: theme.colors.surface }]}>{applyLabel}</Text>
+        </Pressable>
+      </View>
     </View>
   );
 }

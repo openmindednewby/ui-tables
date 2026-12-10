@@ -19,16 +19,17 @@ export interface FacetPopoverProps {
   closeLabel: string;
   closeHint: string;
   testID: string;
+  width?: number;
   children: React.ReactNode;
 }
 
 /** The chip editor shell: a popover on wide screens, a bottom sheet kept inside the visible screen on phones. */
-export function FacetPopover({ anchor, onClose, closeLabel, closeHint, testID, children }: FacetPopoverProps): React.ReactElement {
+export function FacetPopover({ anchor, onClose, closeLabel, closeHint, testID, width: popoverWidth, children }: FacetPopoverProps): React.ReactElement {
   const { theme } = useUi();
   const { height, width } = useWindowDimensions();
   const surface = { backgroundColor: theme.colors.surface, borderColor: theme.colors.border, shadowColor: theme.colors.text };
   if (width >= CARD_STACK_BREAKPOINT) {
-    return <OverlayPopover anchor={anchor} closeHint={closeHint} closeLabel={closeLabel} onClose={onClose} testID={testID}>{children}</OverlayPopover>;
+    return <OverlayPopover anchor={anchor} closeHint={closeHint} closeLabel={closeLabel} onClose={onClose} testID={testID} width={popoverWidth}>{children}</OverlayPopover>;
   }
   return (
     <Modal transparent animationType="slide" onRequestClose={onClose} visible>

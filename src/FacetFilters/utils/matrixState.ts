@@ -11,6 +11,18 @@ export function toggleCell(draft: readonly string[], value: string): string[] {
   return draft.includes(value) ? draft.filter((picked) => picked !== value) : [...draft, value];
 }
 
+/** The picked columns of one row. */
+export function rowPicks(draft: readonly string[], row: string): string[] {
+  const prefix = cellValue(row, '');
+  return draft.filter((value) => value.startsWith(prefix)).map((value) => value.slice(prefix.length));
+}
+
+/** The picked cells with every cell of one row removed (the row back to Any). */
+export function clearRow(draft: readonly string[], row: string): string[] {
+  const prefix = cellValue(row, '');
+  return draft.filter((value) => !value.startsWith(prefix));
+}
+
 /** The facet values after Apply: the picked cells under `key` and the mode under `modeKey`; nothing picked removes both. */
 export function applyMatrix(values: FacetValues, key: string, modeKey: string | undefined, draft: readonly string[], mode: string): FacetValues {
   const picked = draft.length > 0;
