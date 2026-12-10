@@ -34,12 +34,12 @@ function renderBar(look?: { size?: ChipSize; addFilter?: TextButtonVariant }): v
 const rgbOf = (css: string): string => css.replace(/\s/g, '').replace(/^rgba?\(/, '').replace(/(,1(\.0+)?)?\)$/, '');
 
 describe('TextButton DashedChip', () => {
-  it('with the dashed add-filter look, draws the pill border in the label ink', () => {
+  it('with the dashed add-filter look, draws the pill border in the control tone, not the label ink', () => {
     renderBar({ size: ChipSize.Compact, addFilter: TextButtonVariant.DashedChip });
 
     const pill = screen.getByTestId(`${ids.addFilter}-pill`).firstElementChild as HTMLElement;
     const label = screen.getByTestId(ids.addFilter).querySelector('div[dir="auto"]') as HTMLElement;
 
-    expect(rgbOf(pill.style.borderTopColor)).toBe(rgbOf(label.style.color));
+    expect(rgbOf(pill.style.borderTopColor)).not.toBe(rgbOf(label.style.color));
   });
 });

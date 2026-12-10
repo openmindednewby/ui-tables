@@ -4,7 +4,7 @@ import { MIN_TARGET_PX } from '../../minTarget';
 
 export const COMPACT_PILL_PX = 30;
 const PILL_INSET = (MIN_TARGET_PX - COMPACT_PILL_PX) / 2;
-const RADIUS = COMPACT_PILL_PX / 2;
+const RADIUS = MIN_TARGET_PX / 2;
 const BORDER = 1;
 const PAD_H = 10;
 const PAD_V = 10;

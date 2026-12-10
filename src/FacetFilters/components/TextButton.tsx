@@ -5,10 +5,11 @@ import { useUi } from '@dloizides/ui-feedback';
 
 import { ChipSize } from '../ChipSize';
 import { TextButtonVariant } from '../TextButtonVariant';
+import { accentInk } from './accentInk';
 import { ChipBackdrop } from './ChipBackdrop';
 import { useChipLook } from './ChipLook';
 import { chipSizeStyles as c } from './chipSizeStyles';
-import { readableInk } from './readableInk';
+import { controlBorderOf } from './controlBorder';
 import { facetStyles as s } from './styles';
 
 const DISABLED_OPACITY = 0.5;
@@ -24,12 +25,12 @@ export interface TextButtonProps {
   variant?: TextButtonVariant;
 }
 
-/** A quiet 44 px text action used for Add filter, Reset and Clear; DashedChip draws it as a dashed pill. */
+/** A quiet 44 px accent text action used for Add filter, Reset and Clear; DashedChip draws it as a dashed pill. */
 export function TextButton({ label, hint, onPress, expanded, disabled = false, testID, variant = TextButtonVariant.Plain }: TextButtonProps): React.ReactElement {
   const { theme } = useUi();
   const compact = useChipLook().size === ChipSize.Compact;
   const dashed = variant === TextButtonVariant.DashedChip;
-  const ink = readableInk(theme.palette.primary['500'], [theme.colors.background, theme.colors.surface], theme.colors.text);
+  const ink = accentInk(theme);
   return (
     <Pressable
       accessibilityHint={hint}
@@ -41,7 +42,7 @@ export function TextButton({ label, hint, onPress, expanded, disabled = false, t
       style={[dashed ? [c.shell, c.body] : s.textButton, disabled && { opacity: DISABLED_OPACITY }]}
       testID={testID}
     >
-      {dashed && <ChipBackdrop dashed testID={`${testID}-pill`} tone={{ borderColor: ink, backgroundColor: theme.colors.surface }} />}
+      {dashed && <ChipBackdrop dashed testID={`${testID}-pill`} tone={{ borderColor: controlBorderOf(theme), backgroundColor: theme.colors.surface }} />}
       <Text style={[s.chipText, s.chipLabel, compact && c.text, { color: ink }]}>
         {dashed && <Text aria-hidden>{PLUS_GLYPH}</Text>}
         {label}
