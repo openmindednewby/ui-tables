@@ -1,7 +1,8 @@
-import { render, screen, fireEvent } from '@testing-library/react';
+import { render, screen, fireEvent, within } from '@testing-library/react';
 import React from 'react';
 
 import { UiProvider, type UiTheme, type UiValue } from '@dloizides/ui-feedback';
+import { MOTION_TEST_IDS } from '@dloizides/ui-motion';
 
 import { DataTable } from './DataTable';
 import {
@@ -139,23 +140,23 @@ describe('DataTable', () => {
 });
 
 describe('DataTable — row-hover highlight (v1 `.clickable:hover`)', () => {
-  it('tints an interactive row on hover-in and reverts on hover-out', () => {
+  it('with an interactive row, carries the shared ui-motion wash layer', () => {
     renderTable(<DataTable rowAction={{ none: 'test table' }} columns={columns} rows={rows} keyExtractor={(r) => r.id} onRowPress={jest.fn()} stackBreakpoint={0} testID="grid" />);
-    const row = screen.getByTestId('grid-row-a');
-    const before = row.getAttribute('style');
-    fireEvent.mouseEnter(row);
-    const hovered = row.getAttribute('style');
-    expect(hovered).not.toBe(before);
-    fireEvent.mouseLeave(row);
-    expect(row.getAttribute('style')).toBe(before);
+
+    const washes = within(screen.getByTestId('grid-row-a')).getAllByTestId(MOTION_TEST_IDS.interactionWash);
+
+    expect(washes).toHaveLength(1);
   });
 
-  it('does NOT tint a static (non-interactive) row on hover — only clickable rows highlight', () => {
+  it('with a static row, carries no wash layer and keeps its style on hover', () => {
     renderTable(<DataTable rowAction={{ none: 'test table' }} columns={columns} rows={rows} keyExtractor={(r) => r.id} stackBreakpoint={0} testID="grid" />);
     const row = screen.getByTestId('grid-row-a');
     const before = row.getAttribute('style');
+
     fireEvent.mouseEnter(row);
+
     expect(row.getAttribute('style')).toBe(before);
+    expect(within(row).queryAllByTestId(MOTION_TEST_IDS.interactionWash)).toHaveLength(0);
   });
 
   it('highlights only the hovered row, not its siblings', () => {

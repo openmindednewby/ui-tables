@@ -48,8 +48,6 @@ export interface DataTableRowProps<T> {
   getRowDetailAccessibilityLabel?: (row: T) => string;
   /** This row is currently expanded (computed by the parent from `expandedRowKeys`). */
   expanded: boolean;
-  onHoverIn: () => void;
-  onHoverOut: () => void;
   styleOverrides?: DataTableStyleOverrides;
 }
 
@@ -68,8 +66,6 @@ export function DataTableRow<T>({
   renderRowDetail,
   getRowDetailAccessibilityLabel,
   expanded,
-  onHoverIn,
-  onHoverOut,
   styleOverrides: o,
 }: DataTableRowProps<T>): React.ReactElement {
   const { theme, t } = useUi();
@@ -133,9 +129,7 @@ export function DataTableRow<T>({
       stacked={stacked}
       style={style}
       testID={rowID}
-      onHoverIn={onHoverIn}
-      onHoverOut={onHoverOut}
-      interaction={{ brand: theme.palette.primary['500'], fallbackTint: colors.border }}
+      interaction={{ brand: theme.palette.primary['500'] }}
       onPress={pressRow}
     >
       <RowPressProvider value={pressRow}>

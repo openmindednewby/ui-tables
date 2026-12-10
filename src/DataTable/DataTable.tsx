@@ -30,7 +30,7 @@
  * This component is the ORCHESTRATOR: the frame, the state views, the header and the two
  * layout branches. A row's own behaviour lives in `DataTableRow`.
  */
-import React, { useCallback, useContext, useMemo, useState } from 'react';
+import React, { useCallback, useContext, useMemo } from 'react';
 import { Text, View } from 'react-native';
 
 import { useUi } from '@dloizides/ui-feedback';
@@ -48,7 +48,7 @@ import { DataTableRow } from './DataTableRow';
 import { JoinedFrameContext } from './joinedFrameContext';
 import { LoadingTable } from './LoadingTable';
 import { SelectAllBanner } from './SelectAllBanner';
-import { selectionStyles as sel, softBrandTint, tableStyles as s } from './styles';
+import { selectionStyles as sel, tableStyles as s } from './styles';
 import { CardLineLayout, CardLineLayoutContext } from './CardLineLayout';
 import { densitySlotStyles, rowPaddingToCells, TableDensityContext, withDensityCell } from './density';
 import { TableDefaultsContext } from './TableDefaults';
@@ -87,13 +87,7 @@ export function DataTable<T>(props: DataTableProps<T>): React.ReactElement {
   const dense = densitySlotStyles(density);
   const o = withDensityCell(callerOverrides, dense);
 
-  // Web row-hover highlight (v1 `.ui-table tr.clickable:hover`): only interactive rows
-  // (those with `onRowPress`) tint on hover, so static rows never light up. The tint is
-  // the theme's soft brand fill (re-themes per tenant), falling back to a subtle surface
-  // tint. `onHoverIn`/`onHoverOut` are no-ops on native, so this is native-safe.
   const interactive = onRowPress !== undefined;
-  const [hoveredKey, setHoveredKey] = useState<string | undefined>(undefined);
-  const hoverTint = softBrandTint(theme.palette.primary['500']) ?? colors.background;
 
   // Computed ONCE per render and indexed into by both branches: `keyExtractor` is the
   // caller's function, and calling it twice per row (once for the key, once for selection
@@ -132,13 +126,6 @@ export function DataTable<T>(props: DataTableProps<T>): React.ReactElement {
     },
     [rowTint, zebra, colors.background],
   );
-
-  /**
-   * A row's background: the hover tint when this interactive row is hovered (wins over
-   * zebra/rowTint, matching v1's `:hover td { background }`), otherwise the base tint.
-   */
-  const rowBg = (row: T, index: number, key: string): string | undefined =>
-    interactive && hoveredKey === key ? hoverTint : rowBackground(row, index);
 
   /** Loading / empty share the frame + centred state block. */
   const stateView = (label: string): React.ReactElement => (
@@ -207,8 +194,6 @@ export function DataTable<T>(props: DataTableProps<T>): React.ReactElement {
         style={style}
         styleOverrides={o}
         tableTestID={testID}
-        onHoverIn={() => setHoveredKey(key)}
-        onHoverOut={() => setHoveredKey((current) => (current === key ? undefined : current))}
         onRowPress={onRowPress}
       />
     );
@@ -246,7 +231,7 @@ export function DataTable<T>(props: DataTableProps<T>): React.ReactElement {
         <CardLineLayoutContext.Provider value={cardLineLayout}>
         {rows.map((row, i) => {
           const key = rowKeys[i] ?? keyExtractor(row);
-          const bg = rowBg(row, i, key);
+          const bg = rowBackground(row, i);
           return renderRow(row, key, i, [
             s.card,
             { borderTopColor: colors.border },
@@ -289,7 +274,7 @@ export function DataTable<T>(props: DataTableProps<T>): React.ReactElement {
       <TableDensityContext.Provider value={density}>
       {rows.map((row, i) => {
         const key = rowKeys[i] ?? keyExtractor(row);
-        const bg = rowBg(row, i, key);
+        const bg = rowBackground(row, i);
         return renderRow(row, key, i, [s.row, dense?.row, rowPaddingToCells(dense), { borderTopColor: colors.border }, bg ? { backgroundColor: bg } : null, o?.row]);
       })}
       </TableDensityContext.Provider>

@@ -26,7 +26,9 @@
 import React, { useContext } from 'react';
 import { Pressable, View, type StyleProp, type ViewProps, type ViewStyle } from 'react-native';
 
-import { focusRingStyle, rowInteractionStyle, type RowInteractionTokens } from './rowInteraction';
+import { useInteractionWash } from '@dloizides/ui-motion';
+
+import { focusRingStyle, rowInteractionStyle, webFocused, type RowInteractionTokens } from './rowInteraction';
 import { densitySlotStyles, TableDensityContext } from './density';
 import { TableDefaultsContext } from './TableDefaults';
 import { useTableLook } from './tableLook';
@@ -71,8 +73,6 @@ export interface TableRowProps {
   a11y: RowA11y;
   /** Present ⇒ the row is interactive. */
   onPress?: () => void;
-  onHoverIn?: () => void;
-  onHoverOut?: () => void;
   /** The checkbox element. Present ⇒ the selectable frame shape. */
   selectionSlot?: React.ReactNode;
   /** Card-stack rows lay their content out as a column, not a row. */
@@ -116,15 +116,14 @@ export function TableRow({
   children,
   a11y,
   onPress,
-  onHoverIn,
-  onHoverOut,
   selectionSlot,
   stacked,
   keyboard,
   interaction,
 }: TableRowProps): React.ReactElement {
   const interactive = onPress !== undefined;
-  const hover = interactive ? { onHoverIn, onHoverOut } : null;
+  const wash = useInteractionWash({ tint: interaction.brand, disabled: !interactive });
+  const hover = interactive ? { onHoverIn: wash.onHoverIn, onHoverOut: wash.onHoverOut, onPressIn: wash.onPressIn, onPressOut: wash.onPressOut } : null;
   const frame = useFrameFocus();
   const density = useContext(TableDensityContext);
   const look = useTableLook(useContext(TableDefaultsContext).look);
@@ -134,7 +133,8 @@ export function TableRow({
   // --- shapes 1 + 2: unchanged from 1.9.2 (plus the optional roving tabindex) ---
   if (selectionSlot === undefined) {
     return interactive ? (
-      <Pressable style={(state) => [style, lookRow, rowInteractionStyle(state, interaction)]} testID={testID} onPress={onPress} {...hover} {...a11y} {...focusProps(keyboard)}>
+      <Pressable style={(state) => [style, lookRow, rowInteractionStyle(webFocused(state), interaction)]} testID={testID} onPress={onPress} {...hover} {...a11y} {...focusProps(keyboard)}>
+        {wash.layer}
         {children}
       </Pressable>
     ) : (
@@ -157,11 +157,12 @@ export function TableRow({
   const contentStyle = stacked ? sel.cardContent : sel.rowContent;
   const content = interactive ? (
     <Pressable
-      style={(state) => [contentStyle, rowInteractionStyle(keyboard === undefined ? state : { pressed: state.pressed }, interaction)]}
+      style={(state) => [contentStyle, rowInteractionStyle(keyboard === undefined && webFocused(state), interaction)]}
       tabIndex={keyboard === undefined ? undefined : TAB_INDEX_INACTIVE}
       onPress={onPress}
       {...hover}
     >
+      {wash.layer}
       {children}
     </Pressable>
   ) : (
