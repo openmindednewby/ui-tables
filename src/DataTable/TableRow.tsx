@@ -24,10 +24,11 @@
  * area, never a descendant of it — the gesture it receives is its own.
  */
 import React, { useContext } from 'react';
-import { Pressable, View, type StyleProp, type ViewProps, type ViewStyle } from 'react-native';
+import { Platform, Pressable, View, type StyleProp, type ViewProps, type ViewStyle } from 'react-native';
 
 import { useInteractionWash } from '@dloizides/ui-motion';
 
+import { NativeRowFrame, rowOpenTestID, splitRowA11y } from './NativeRowFrame';
 import { focusRingStyle, rowInteractionStyle, webFocused, type RowInteractionTokens } from './rowInteraction';
 import { densitySlotStyles, TableDensityContext } from './density';
 import { TableDefaultsContext } from './TableDefaults';
@@ -131,6 +132,17 @@ export function TableRow({
   const frameStyle = [style, lookRow, focusRingStyle(frame.focused, interaction)];
 
   // --- shapes 1 + 2: unchanged from 1.9.2 (plus the optional roving tabindex) ---
+  const native = Platform.OS !== 'web';
+  const split = splitRowA11y(a11y);
+
+  if (selectionSlot === undefined && interactive && native) {
+    return (
+      <NativeRowFrame style={[style, lookRow]} testID={testID} openTestID={rowOpenTestID(testID)} opener={split.opener} onPress={onPress} handlers={hover} layer={wash.layer}>
+        {children}
+      </NativeRowFrame>
+    );
+  }
+
   if (selectionSlot === undefined) {
     return interactive ? (
       <Pressable style={(state) => [style, lookRow, rowInteractionStyle(webFocused(state), interaction)]} testID={testID} onPress={onPress} {...hover} {...a11y} {...focusProps(keyboard)}>
@@ -155,7 +167,8 @@ export function TableRow({
   // RNW's default focusability, so a selectable-but-not-navigable table stays exactly as
   // reachable by Tab as an interactive row is today.
   const contentStyle = stacked ? sel.cardContent : sel.rowContent;
-  const content = interactive ? (
+  const nativeContent = onPress !== undefined && native;
+  const webContent = interactive ? (
     <Pressable
       style={(state) => [contentStyle, rowInteractionStyle(keyboard === undefined && webFocused(state), interaction)]}
       tabIndex={keyboard === undefined ? undefined : TAB_INDEX_INACTIVE}
@@ -168,9 +181,14 @@ export function TableRow({
   ) : (
     <View style={contentStyle}>{children}</View>
   );
+  const content = nativeContent ? (
+    <NativeRowFrame style={contentStyle} openTestID={rowOpenTestID(testID)} opener={split.opener} onPress={onPress} handlers={hover} layer={wash.layer}>
+      {children}
+    </NativeRowFrame>
+  ) : webContent;
 
   return (
-    <View style={frameStyle} testID={testID} {...a11y} {...focusProps(keyboard, frame)}>
+    <View style={frameStyle} testID={testID} {...(nativeContent ? split.frame : a11y)} {...focusProps(keyboard, frame)}>
       <View style={[sel.selectCell, densitySlotStyles(density)?.rowSelectCell]}>{selectionSlot}</View>
       {content}
     </View>
