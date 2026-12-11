@@ -36,6 +36,8 @@ export interface FacetTestIds {
   addSearch: string;
   quickView: (key: string) => string;
   addGroup: (key: string) => string;
+  queues: string;
+  queue: (key: string) => string;
 }
 
 const UNPREFIXED: FacetTestIds = {
@@ -58,6 +60,8 @@ const UNPREFIXED: FacetTestIds = {
   addSearch: 'add-filter-search',
   quickView: (key) => `quick-view-${key}`,
   addGroup: (key) => `add-filter-group-${key}`,
+  queues: 'queue-segments',
+  queue: (key) => `queue-segment-${key}`,
 };
 
 /** The facet filter test ids: the 3.8.0 ids with no prefix, `<prefix>-chip-<key>` style ids with one. */
@@ -91,5 +95,7 @@ export function facetTestIds(prefix?: string): FacetTestIds {
     addSearch: p('add-filter-search'),
     quickView: (key) => p(`quick-view-${key}`),
     addGroup: (key) => p(`add-filter-group-${key}`),
+    queues: p('queues'),
+    queue: (key) => p(`queue-${key}`),
   };
 }

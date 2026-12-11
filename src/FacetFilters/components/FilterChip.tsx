@@ -63,7 +63,7 @@ export function FilterChip({ facetKey, label, summary, open, onPress, onRemove, 
         {wash.layer}
         <Text style={[s.chipText, s.wrapAnywhere, compact && c.text, { color: theme.colors.text }]}>
           <Text style={s.chipLabel}>{`${label}${LABEL_SEPARATOR}`}</Text>
-          {summary}
+          {compact ? <Text style={{ color: theme.colors.textSecondary }}>{summary}</Text> : summary}
           {chevron && <ChipChevron color={theme.colors.textSecondary} />}
         </Text>
       </Pressable>

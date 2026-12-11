@@ -2,7 +2,7 @@ import { StyleSheet } from 'react-native';
 
 import { MIN_TARGET_PX } from '../../minTarget';
 
-export const COMPACT_PILL_PX = 30;
+export const COMPACT_PILL_PX = 32;
 const PILL_INSET = (MIN_TARGET_PX - COMPACT_PILL_PX) / 2;
 const RADIUS = MIN_TARGET_PX / 2;
 const BORDER = 1;

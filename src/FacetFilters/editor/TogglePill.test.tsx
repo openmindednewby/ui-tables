@@ -1,5 +1,7 @@
 import { createEvent, fireEvent, render, screen } from '@testing-library/react';
 
+import { ChipSize } from '../ChipSize';
+import { ChipLookProvider } from '../components/ChipLook';
 import { ToggleRole } from '../ToggleRole';
 import { TogglePill } from './TogglePill';
 
@@ -68,8 +70,8 @@ describe('TogglePill', () => {
     expect([on.tick > 0, on.padding + on.tick, on.weight]).toEqual([true, off.padding + off.tick, off.weight]);
   });
 
-  it('that is off, keeps the 14 px side padding of the pills before 3.38.1', () => {
-    renderPill(false);
+  it('that is off in the regular look, keeps the 14 px side padding of the pills before 3.38.1', () => {
+    render(<ChipLookProvider look={{ size: ChipSize.Regular }}><TogglePill hint="Toggles" label="Some option" onPress={jest.fn()} role={ToggleRole.Checkbox} selected={false} testID={ID} /></ChipLookProvider>);
 
     const pill = getComputedStyle(screen.getByTestId(ID));
 
