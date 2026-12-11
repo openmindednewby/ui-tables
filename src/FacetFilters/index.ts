@@ -62,6 +62,9 @@ export { setSingleFacetValue, matchingOptions, countryOptionLabel } from './util
 export { AddFilterMenuLook } from './AddFilterMenuLook';
 export { FooterNavLook } from './FooterNavLook';
 export { QuickViewTiles } from './components/QuickViewTiles';
+export { QUEUE_SEGMENT_PX, QueueSegments } from './components/QueueSegments';
+export type { QueueSegmentsProps } from './components/QueueSegments';
+export type { QueueSegment } from './components/QueueSegmentButton';
 export type { QuickViewTilesProps } from './components/QuickViewTiles';
 export { AddFilterPanes } from './components/AddFilterPanes';
 export type { AddFilterPanesProps, AddFilterPanesLabels } from './components/AddFilterPanes';

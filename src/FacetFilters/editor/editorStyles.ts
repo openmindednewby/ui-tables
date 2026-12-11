@@ -30,6 +30,9 @@ const LAYER = 10;
 const SHEET_TOP_GAP = 48;
 const FOCUS_RING = 3;
 const BOLD = '600' as const;
+const COMPACT_FONT = 13;
+const COMPACT_PAD_H = 11;
+const COMPACT_TICK_ROOM = (TICK + SMALL_GAP) / 2;
 
 export const POPOVER_WIDTH = 360;
 export const MATRIX_POPOVER_WIDTH = 720;
@@ -38,6 +41,10 @@ export const editorStyles = StyleSheet.create({
   pills: { flexDirection: 'row', flexWrap: 'wrap', gap: GAP },
   pill: { flexDirection: 'row', alignItems: 'center', gap: SMALL_GAP, maxWidth: '100%', minHeight: MIN_TARGET_PX, paddingHorizontal: PAD_H, paddingVertical: PILL_PAD_V, borderWidth: BORDER, borderRadius: PILL_RADIUS },
   pillOn: { paddingHorizontal: PAD_H - (TICK + SMALL_GAP) / 2 },
+  pillCompact: { borderWidth: 0, paddingHorizontal: COMPACT_PAD_H, position: 'relative' },
+  pillCompactRoom: { paddingHorizontal: COMPACT_PAD_H + COMPACT_TICK_ROOM },
+  pillsCompact: { columnGap: SMALL_GAP, rowGap: 0 },
+  pillTextCompact: { fontSize: COMPACT_FONT },
   pillText: { flexShrink: 1, fontSize: FONT },
   pillTextWrap: { minWidth: 0, wordBreak: 'break-word' } as TextStyle,
   pillTextOn: { fontWeight: BOLD },

@@ -34,7 +34,7 @@ describe('AddFilterMenu', () => {
     expect([onQuickView.mock.calls, screen.getByTestId(ids.quickView('waiting')).getAttribute('data-count')]).toEqual([[['waiting']], '3']);
   });
 
-  it('with a quick view, which is never ticked, keeps no room for a tick', () => {
+  it('with a quick view, which is never ticked, keeps only the compact side padding and no room for a tick', () => {
     render(
       <AddFilterExtrasProvider value={{ title: 'Quick views', quickViews: [{ key: 'waiting', label: 'Waiting', hint: 'Shows waiting' }], onQuickView: jest.fn() }}>
         <AddFilterMenu facets={FACETS} hint="Adds" ids={ids} onPick={jest.fn()} />
@@ -43,7 +43,7 @@ describe('AddFilterMenu', () => {
 
     const pill = getComputedStyle(screen.getByTestId(`${ids.quickView('waiting')}-pill`));
 
-    expect([pill.paddingLeft, pill.paddingRight]).toEqual(['14px', '14px']);
+    expect([pill.paddingLeft, pill.paddingRight]).toEqual(['11px', '11px']);
   });
 
   it('with Escape pressed while open, closes the menu', () => {

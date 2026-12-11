@@ -37,20 +37,26 @@ function renderBar(look?: { size?: ChipSize; addFilter?: TextButtonVariant }): v
 }
 
 describe('chipSizeStyles', () => {
-  it('with the compact pill, keeps a 44 px tap box and insets a 30 px pill inside it', () => {
+  it('with the compact pill, keeps a 44 px tap box and insets a 32 px pill inside it', () => {
     const backdrop = StyleSheet.flatten(chipSizeStyles.backdrop);
 
     const pill = MIN_TARGET_PX - Number(backdrop.top) - Number(backdrop.bottom);
 
-    expect([StyleSheet.flatten(chipSizeStyles.body).minHeight, pill]).toEqual([MIN_TARGET_PX, COMPACT_PILL_PX]);
+    expect([StyleSheet.flatten(chipSizeStyles.body).minHeight, pill, COMPACT_PILL_PX]).toEqual([MIN_TARGET_PX, COMPACT_PILL_PX, 32]);
   });
 });
 
 describe('ChipLookProvider', () => {
-  it('with no provider, draws no compact pill and no dashed Add filter', () => {
+  it('with no provider, draws the compact pill and no dashed Add filter', () => {
     renderBar();
 
-    expect([screen.queryByTestId(`${ids.chip('risk')}-pill`), screen.queryByTestId(`${ids.addFilter}-pill`)]).toEqual([null, null]);
+    expect([screen.queryByTestId(`${ids.chip('risk')}-pill`) !== null, screen.queryByTestId(`${ids.addFilter}-pill`)]).toEqual([true, null]);
+  });
+
+  it('with the regular size, draws no compact pill', () => {
+    renderBar({ size: ChipSize.Regular });
+
+    expect(screen.queryByTestId(`${ids.chip('risk')}-pill`)).toBeNull();
   });
 
   it('with the compact size, draws the thin pill behind each facet chip', () => {
