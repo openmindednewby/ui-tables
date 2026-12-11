@@ -13,6 +13,7 @@ import { useChipLook } from './ChipLook';
 import { chipSizeStyles as c } from './chipSizeStyles';
 import { chipTone } from './chipTone';
 import { facetStyles as s } from './styles';
+import { useChipWash } from './useChipWash';
 
 const LABEL_SEPARATOR = ': ';
 const PART_JOINER = ' · ';
@@ -43,6 +44,7 @@ export function DateFilterChip({ fields, ranges, value, open, onPress, labels, t
   const compact = useChipLook().size === ChipSize.Compact;
   const tone = chipTone(theme, active);
   const testID = facetTestIds(testIDPrefix).dateTrigger;
+  const wash = useChipWash();
   return (
     <Pressable
       accessibilityHint={labels.editHint}
@@ -50,11 +52,13 @@ export function DateFilterChip({ fields, ranges, value, open, onPress, labels, t
       accessibilityRole="button"
       accessibilityState={{ expanded: open }}
       {...activeDataSet(active)}
+      {...wash.handlers}
       onPress={onPress}
       style={compact ? [c.shell, c.body] : [s.chip, s.chipBody, tone]}
       testID={testID}
     >
       {compact && <ChipBackdrop testID={`${testID}-pill`} tone={tone} />}
+      {wash.layer}
       <Text numberOfLines={1} style={[s.chipText, compact && c.text, { color: theme.colors.text }]}>
         <Text style={s.chipLabel}>{`${labels.title}${LABEL_SEPARATOR}`}</Text>
         {summary}

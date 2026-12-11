@@ -2,7 +2,7 @@ import { StyleSheet, type TextStyle } from 'react-native';
 
 import { MIN_TARGET_PX } from '../../minTarget';
 
-const CHIP_RADIUS = MIN_TARGET_PX / 2;
+export const CHIP_RADIUS = MIN_TARGET_PX / 2;
 const BORDER = 1;
 const PAD_H = 12;
 const PAD_V = 8;

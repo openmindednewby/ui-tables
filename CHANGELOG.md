@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- `FilterChip`, `DateFilterChip`: the shared `@dloizides/ui-motion` hover and press wash (`useInteractionWash`, reduced motion respected); the look at rest is unchanged. `FilterChip.onToggleOff` runs instead of `onPress` when the chip is active, so a second click clears a single-select chip. `SegmentedChoice.offValue`: pressing the picked segment picks the off value; `FacetPillEditor` passes Any, so a single-select facet toggles back to Any. New showcase story `ChipToggleShowcase` (D-MC-1137).
 - `CursorFooter`: 3.44.0's `pageSizeSlot` (no consumers) is removed in favour of the element-returning `labels.pageSize`, keeping `CursorFooter` at 12 props (UI-COMPOSE-1).
 - `QuickViewTiles`: a `QuickView` takes `selected`; a selected tile draws picked (brand-tinted fill, brand outline, count in text ink) and reports `aria-selected`.
 - `CursorFooter`: `labels.pageSize` may return an element (the app's page-size menu, for example "50 per page ▾"), shown in place of the page-size text at every width.
