@@ -16,6 +16,8 @@ export { FilterBarLayout } from './FilterBarLayout';
 export { CardLineLayout } from './CardLineLayout';
 export { CellText } from './CellText';
 export { TableSkeletonRows } from './TableSkeletonRows';
+export { RefreshingRows } from './RefreshingRows';
+export type { RefreshingRowsProps } from './RefreshingRows';
 export type { SkeletonColumn, TableSkeletonRowsProps } from './TableSkeletonRows';
 export { SKELETON_TEST_ID, skeletonRowTestID } from './skeletonBars';
 export type { CellTextProps } from './CellText';
