@@ -46,6 +46,7 @@ export function FacetPillEditor({ facet, selected, onToggle, onSet, onPickOnly, 
           <SegmentedChoice
             hint={labels.optionHint}
             label={facet.label}
+            offValue={ANY_VALUE}
             onPick={(v) => onPickOnly(v === ANY_VALUE ? null : v)}
             options={[{ value: ANY_VALUE, label: labels.any ?? labels.allSelected }, ...facet.options]}
             selected={selected[0] ?? ANY_VALUE}

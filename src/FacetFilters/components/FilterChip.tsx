@@ -12,6 +12,7 @@ import { useChipLook } from './ChipLook';
 import { chipSizeStyles as c } from './chipSizeStyles';
 import { chipTone } from './chipTone';
 import { facetStyles as s } from './styles';
+import { useChipWash } from './useChipWash';
 
 const REMOVE_GLYPH = '×';
 const LABEL_SEPARATOR = ': ';
@@ -31,16 +32,20 @@ export interface FilterChipProps {
   chevron?: boolean;
   /** Overrides the chip button's testID (`<prefix>-chip-<facetKey>` by default). */
   testID?: string;
+  /** Runs instead of onPress when the chip is active, so a second click clears a single-select chip. */
+  onToggleOff?: () => void;
 }
 
 /** An active filter: "Label: values" opens its editor, the cross removes the filter. */
-export function FilterChip({ facetKey, label, summary, open, onPress, onRemove, editHint, removeLabel, removeHint, active = true, testIDPrefix, chevron = false, testID }: FilterChipProps): React.ReactElement {
+export function FilterChip({ facetKey, label, summary, open, onPress, onRemove, editHint, removeLabel, removeHint, active = true, testIDPrefix, chevron = false, testID, onToggleOff }: FilterChipProps): React.ReactElement {
   const { theme } = useUi();
   const ids = facetTestIds(testIDPrefix);
   const text = `${label}${LABEL_SEPARATOR}${summary}`;
   const compact = useChipLook().size === ChipSize.Compact;
   const tone = chipTone(theme, active);
   const chipID = testID ?? ids.chip(facetKey);
+  const wash = useChipWash();
+  const press = active && onToggleOff !== undefined ? onToggleOff : onPress;
   return (
     <View style={compact ? c.shell : [s.chip, tone]}>
       {compact && <ChipBackdrop testID={`${chipID}-pill`} tone={tone} />}
@@ -50,10 +55,12 @@ export function FilterChip({ facetKey, label, summary, open, onPress, onRemove, 
         accessibilityRole="button"
         accessibilityState={{ expanded: open }}
         {...activeDataSet(active)}
-        onPress={onPress}
+        {...wash.handlers}
+        onPress={press}
         style={compact ? c.body : s.chipBody}
         testID={chipID}
       >
+        {wash.layer}
         <Text style={[s.chipText, s.wrapAnywhere, compact && c.text, { color: theme.colors.text }]}>
           <Text style={s.chipLabel}>{`${label}${LABEL_SEPARATOR}`}</Text>
           {summary}
