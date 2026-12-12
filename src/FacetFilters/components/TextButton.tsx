@@ -23,10 +23,12 @@ export interface TextButtonProps {
   disabled?: boolean;
   testID: string;
   variant?: TextButtonVariant;
+  /** A fixed box height in place of the 44 px floor (a desktop pointer action). */
+  height?: number;
 }
 
 /** A quiet 44 px accent text action used for Add filter, Reset and Clear; DashedChip draws it as a dashed pill. */
-export function TextButton({ label, hint, onPress, expanded, disabled = false, testID, variant = TextButtonVariant.Plain }: TextButtonProps): React.ReactElement {
+export function TextButton({ label, hint, onPress, expanded, disabled = false, testID, variant = TextButtonVariant.Plain, height }: TextButtonProps): React.ReactElement {
   const { theme } = useUi();
   const compact = useChipLook().size === ChipSize.Compact;
   const dashed = variant === TextButtonVariant.DashedChip;
@@ -39,7 +41,7 @@ export function TextButton({ label, hint, onPress, expanded, disabled = false, t
       accessibilityState={expanded === undefined && !disabled ? undefined : { expanded, disabled }}
       disabled={disabled}
       onPress={onPress}
-      style={[dashed ? [c.shell, c.body] : s.textButton, disabled && { opacity: DISABLED_OPACITY }]}
+      style={[dashed ? [c.shell, c.body] : s.textButton, disabled && { opacity: DISABLED_OPACITY }, height !== undefined && { height, minHeight: height }]}
       testID={testID}
     >
       {dashed && <ChipBackdrop dashed testID={`${testID}-pill`} tone={{ borderColor: controlBorderOf(theme), backgroundColor: theme.colors.surface }} />}

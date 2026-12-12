@@ -4,6 +4,7 @@ import { Pressable, StyleSheet, Text, View, useWindowDimensions } from 'react-na
 import { useUi } from '@dloizides/ui-feedback';
 
 import { CARD_STACK_BREAKPOINT } from '../../DataTable/constants';
+import { FILTER_ACTION_COMPACT_PX } from '../../Filters/actionSize';
 import { MIN_TARGET_PX } from '../../minTarget';
 import { TextButton } from '../components/TextButton';
 import type { FacetDefinition, FacetMatrix, FacetValues, FilterChipBarLabels } from '../types';
@@ -28,6 +29,7 @@ const s = StyleSheet.create({
   rowLabel: { flexShrink: 1, fontSize: 14 },
   footer: { flexDirection: 'row', alignItems: 'center', justifyContent: 'flex-end', gap: GAP },
   apply: { minHeight: MIN_TARGET_PX, justifyContent: 'center', paddingHorizontal: APPLY_PAD, borderRadius: RADIUS },
+  applyDesktop: { height: FILTER_ACTION_COMPACT_PX, minHeight: FILTER_ACTION_COMPACT_PX },
   applyText: { fontSize: 15, fontWeight: '700' },
   hint: { fontSize: 12 },
 });
@@ -61,6 +63,7 @@ export function FacetMatrixEditor({ facet, values, onApply, labels, idOf }: Face
   const stacked = width < CARD_STACK_BREAKPOINT;
   const columns = anyFirst(shownColumns(matrix, stacked), labels.any ?? labels.allSelected);
   const hint = stacked ? matrix.compactHint : undefined;
+  const actionHeight = stacked ? undefined : FILTER_ACTION_COMPACT_PX;
   const press = (row: string, column: string): void => setDraft(column === ANY ? clearRow(draft, row) : toggleCell(draft, cellValue(row, column)));
   const applyLabel = labels.apply ?? labels.done ?? labels.editHint;
   const apply = (): void => onApply(applyMatrix(values, facet.key, matrix.modeKey, draft, mode));
@@ -85,8 +88,8 @@ export function FacetMatrixEditor({ facet, values, onApply, labels, idOf }: Face
       </SheetOptions>
       {hint !== undefined && <Text style={[s.hint, { color: theme.colors.textSecondary }]} testID={idOf('compact-hint')}>{hint}</Text>}
       <View style={s.footer}>
-        <TextButton hint={labels.clearHint ?? labels.resetHint} label={labels.clear ?? labels.reset} onPress={() => setDraft(NO_VALUES)} testID={idOf('clear')} />
-        <Pressable accessibilityHint={labels.applyHint ?? labels.editHint} accessibilityLabel={applyLabel} accessibilityRole="button" onPress={apply} style={[s.apply, { backgroundColor: strongBrand(theme) }]} testID={idOf('apply')}>
+        <TextButton height={actionHeight} hint={labels.clearHint ?? labels.resetHint} label={labels.clear ?? labels.reset} onPress={() => setDraft(NO_VALUES)} testID={idOf('clear')} />
+        <Pressable accessibilityHint={labels.applyHint ?? labels.editHint} accessibilityLabel={applyLabel} accessibilityRole="button" onPress={apply} style={[s.apply, !stacked && s.applyDesktop, { backgroundColor: strongBrand(theme) }]} testID={idOf('apply')}>
           <Text style={[s.applyText, { color: theme.colors.surface }]}>{applyLabel}</Text>
         </Pressable>
       </View>
