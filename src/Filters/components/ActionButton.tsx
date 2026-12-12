@@ -35,7 +35,7 @@ export function ActionButton({ label, hint, tone, disabled = false, onPress, tes
   const compact = useContext(FiltersCompactActionsContext);
   const stretch = useContext(FiltersStretchActionsContext);
   const look = useSelectLookMetrics();
-  const lookBox = look === undefined ? null : { height: look.height, minHeight: look.height, paddingVertical: 0 };
+  const lookBox = look === undefined || compact ? null : { height: look.height, minHeight: look.height, paddingVertical: 0 };
 
   return (
     <Pressable

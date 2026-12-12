@@ -4,6 +4,7 @@ import { useWindowDimensions } from 'react-native';
 import { SelectLookProvider, selectLookMetrics, type SelectLook } from '@dloizides/ui-forms';
 import { UiProvider, type UiTheme } from '@dloizides/ui-feedback';
 
+import { FiltersCompactActionsContext } from '../actionSize';
 import { ActionButton } from './ActionButton';
 
 const THEME: UiTheme = {
@@ -12,11 +13,13 @@ const THEME: UiTheme = {
   semantic: { error: { '500': '#dc2626' } },
 };
 
-function renderedHeight(look: SelectLook | undefined): string {
+function renderedHeight(look: SelectLook | undefined, compact = false): string {
   const button = <ActionButton label="Apply" hint="Applies the filters" tone="primary" onPress={() => undefined} testID="apply" />;
   render(
     <UiProvider theme={THEME} t={(key) => key}>
-      {look === undefined ? button : <SelectLookProvider look={look}>{button}</SelectLookProvider>}
+      <FiltersCompactActionsContext.Provider value={compact}>
+        {look === undefined ? button : <SelectLookProvider look={look}>{button}</SelectLookProvider>}
+      </FiltersCompactActionsContext.Provider>
     </UiProvider>,
   );
   return getComputedStyle(screen.getByTestId('apply')).height;
@@ -47,5 +50,11 @@ describe('ActionButton', () => {
     const height = renderedHeight(look);
 
     expect(height).toBe('');
+  });
+
+  it('under the field look in the compact desktop bar, keeps its own 36 px height', () => {
+    const height = renderedHeight('field', true);
+
+    expect(height).toBe('36px');
   });
 });

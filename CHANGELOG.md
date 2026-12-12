@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- `Filters`: Apply and Clear in the compact desktop bar keep their 36 px height under a select look; 3.48.0 stretched them to the 44 px field box, so a console under `look="field"` drew them taller than the 36 px bar. The phone sheet row and a bar outside `Filters` still follow the look.
 - `FilterChip`, `DateFilterChip`: the shared `@dloizides/ui-motion` hover and press wash (`useInteractionWash`, reduced motion respected); the look at rest is unchanged. `FilterChip.onToggleOff` runs instead of `onPress` when the chip is active, so a second click clears a single-select chip. `SegmentedChoice.offValue`: pressing the picked segment picks the off value; `FacetPillEditor` passes Any, so a single-select facet toggles back to Any. New showcase story `ChipToggleShowcase` (D-MC-1137).
 - `CursorFooter`: 3.44.0's `pageSizeSlot` (no consumers) is removed in favour of the element-returning `labels.pageSize`, keeping `CursorFooter` at 12 props (UI-COMPOSE-1).
 - `QuickViewTiles`: a `QuickView` takes `selected`; a selected tile draws picked (brand-tinted fill, brand outline, count in text ink) and reports `aria-selected`.
