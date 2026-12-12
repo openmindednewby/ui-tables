@@ -10,6 +10,9 @@ export function InSheet({ children }: { children: React.ReactNode }): React.Reac
   return <InSheetContext.Provider value>{children}</InSheetContext.Provider>;
 }
 
+/** True when the editor is drawn in the phone sheet. */
+export const useInSheet = (): boolean => useContext(InSheetContext);
+
 /** The options of an editor; in the phone sheet they scroll between the fixed rows around them. */
 export function SheetOptions({ children, testID }: { children: React.ReactNode; testID: string }): React.ReactElement {
   if (!useContext(InSheetContext)) return <>{children}</>;

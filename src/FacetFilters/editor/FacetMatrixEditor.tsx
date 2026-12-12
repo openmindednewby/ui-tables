@@ -8,7 +8,9 @@ import { MIN_TARGET_PX } from '../../minTarget';
 import { TextButton } from '../components/TextButton';
 import type { FacetDefinition, FacetMatrix, FacetValues, FilterChipBarLabels } from '../types';
 import { applyMatrix, cellValue, clearRow, rowPicks, toggleCell } from '../utils/matrixState';
+import { editorStyles as e } from './editorStyles';
 import { FilledSegments } from './FilledSegments';
+import { SheetOptions, useInSheet } from './SheetOptions';
 import { strongBrand } from './strongBrand';
 
 const NO_VALUES: readonly string[] = [];
@@ -50,6 +52,7 @@ const anyFirst = (columns: FacetMatrix['columns'], anyLabel: string): FacetMatri
 export function FacetMatrixEditor({ facet, values, onApply, labels, idOf }: FacetMatrixEditorProps): React.ReactElement | null {
   const { theme } = useUi();
   const { width } = useWindowDimensions();
+  const inSheet = useInSheet();
   const matrix = facet.matrix;
   const modes = matrix?.modes ?? [];
   const [draft, setDraft] = useState<readonly string[]>(values[facet.key] ?? NO_VALUES);
@@ -62,12 +65,13 @@ export function FacetMatrixEditor({ facet, values, onApply, labels, idOf }: Face
   const applyLabel = labels.apply ?? labels.done ?? labels.editHint;
   const apply = (): void => onApply(applyMatrix(values, facet.key, matrix.modeKey, draft, mode));
   return (
-    <View accessibilityLabel={facet.label} style={{ gap: GAP }} testID={idOf('editor')}>
+    <View accessibilityLabel={facet.label} style={e.body} testID={idOf('editor')}>
       <View style={s.header}>
         <Text accessibilityRole="header" style={[s.title, { color: theme.colors.text }]}>{facet.label}</Text>
         {modes.length > 0 && <FilledSegments hint={labels.optionHint} isOn={(v) => v === mode} label={facet.label} onPress={setMode} options={modes} testIDOf={(v) => idOf(`mode-${v}`)} />}
       </View>
-      <View testID={idOf('options')}>
+      <SheetOptions testID={idOf('options')}>
+        <View testID={inSheet ? undefined : idOf('options')}>
         {matrix.rows.map((row) => {
           const picks = rowPicks(draft, row.value);
           return (
@@ -77,7 +81,8 @@ export function FacetMatrixEditor({ facet, values, onApply, labels, idOf }: Face
             </View>
           );
         })}
-      </View>
+        </View>
+      </SheetOptions>
       {hint !== undefined && <Text style={[s.hint, { color: theme.colors.textSecondary }]} testID={idOf('compact-hint')}>{hint}</Text>}
       <View style={s.footer}>
         <TextButton hint={labels.clearHint ?? labels.resetHint} label={labels.clear ?? labels.reset} onPress={() => setDraft(NO_VALUES)} testID={idOf('clear')} />

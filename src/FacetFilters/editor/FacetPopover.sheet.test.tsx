@@ -70,6 +70,14 @@ describe('FacetPopover on a phone', () => {
     expect([scroll.contains(screen.getByTestId('t-step-cell-a-ok')), scroll.contains(screen.getByTestId('t-step-apply'))]).toEqual([true, false]);
   });
 
+  it('at 360x640 with a matrix filter, makes its rows the scroll and lets the editor shrink so Apply stays in view', () => {
+    openEditor(MATRIX);
+
+    const sizing = [getComputedStyle(screen.getByTestId('t-step-options')).overflowY, getComputedStyle(screen.getByTestId('t-step-editor')).flexShrink];
+
+    expect(sizing).toEqual(['auto', '1']);
+  });
+
   it('on a wide window, adds no second scroll inside the popover', () => {
     mockWindow = { ...PHONE, width: WIDE };
 
