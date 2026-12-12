@@ -15,6 +15,7 @@ import { Platform, StyleSheet, type TextStyle } from 'react-native';
 import { controlStyles } from '@dloizides/ui-forms';
 
 import { MIN_TARGET_PX } from '../minTarget';
+import { FILTER_ACTION_COMPACT_PX as ACTION_COMPACT_HEIGHT } from './actionSize';
 
 const FIELD_GAP = 4;
 const SWITCH_ROW_GAP = 8;
@@ -23,8 +24,6 @@ const ACTION_PAD_V = 8;
 const ACTION_RADIUS = 8;
 const ACTION_FONT = 13;
 const ACTION_BORDER = 1;
-/** Desktop actions of every variant: a 36 px box (pointer input); below the stack breakpoint they keep the 44 px floor. */
-const ACTION_COMPACT_HEIGHT = 36;
 const ACTION_COMPACT_PAD_H = 12;
 const ACTION_COMPACT_PAD_V = 0;
 /** `Field` carries the 16px vertical form rhythm; a filter bar spaces via FilterBar's own gap. */
