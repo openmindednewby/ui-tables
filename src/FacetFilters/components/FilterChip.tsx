@@ -9,7 +9,7 @@ import { activeDataSet } from './activeDataSet';
 import { ChipBackdrop } from './ChipBackdrop';
 import { ChipChevron } from './ChipChevron';
 import { useChipLook } from './ChipLook';
-import { chipSizeStyles as c } from './chipSizeStyles';
+import { COMPACT_PILL_RADIUS, chipSizeStyles as c } from './chipSizeStyles';
 import { chipTone } from './chipTone';
 import { facetStyles as s } from './styles';
 import { useChipWash } from './useChipWash';
@@ -44,11 +44,11 @@ export function FilterChip({ facetKey, label, summary, open, onPress, onRemove, 
   const compact = useChipLook().size === ChipSize.Compact;
   const tone = chipTone(theme, active);
   const chipID = testID ?? ids.chip(facetKey);
-  const wash = useChipWash();
+  const wash = useChipWash(compact ? COMPACT_PILL_RADIUS : undefined);
   const press = active && onToggleOff !== undefined ? onToggleOff : onPress;
   return (
     <View style={compact ? c.shell : [s.chip, tone]}>
-      {compact && <ChipBackdrop testID={`${chipID}-pill`} tone={tone} />}
+      {compact && <ChipBackdrop testID={`${chipID}-pill`} tone={tone} wash={wash.layer} />}
       <Pressable
         accessibilityHint={editHint}
         accessibilityLabel={text}
@@ -60,7 +60,7 @@ export function FilterChip({ facetKey, label, summary, open, onPress, onRemove, 
         style={compact ? c.body : s.chipBody}
         testID={chipID}
       >
-        {wash.layer}
+        {!compact && wash.layer}
         <Text style={[s.chipText, s.wrapAnywhere, compact && c.text, { color: theme.colors.text }]}>
           <Text style={s.chipLabel}>{`${label}${LABEL_SEPARATOR}`}</Text>
           {compact ? <Text style={{ color: theme.colors.textSecondary }}>{summary}</Text> : summary}
