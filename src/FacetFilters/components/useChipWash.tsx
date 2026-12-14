@@ -8,10 +8,10 @@ export interface ChipWash {
   layer: InteractionWash['layer'];
 }
 
-/** The house ui-motion hover and press wash for a filter chip, tinted with the theme text ink; reduced motion is handled by the shared hook. */
-export function useChipWash(): ChipWash {
+/** The house ui-motion hover and press wash for a chip, tinted with the theme text ink, rounded to the radius of the box it fills. */
+export function useChipWash(radius: number = CHIP_RADIUS): ChipWash {
   const { theme } = useUi();
-  const wash = useInteractionWash({ tint: theme.colors.text, radius: CHIP_RADIUS });
+  const wash = useInteractionWash({ tint: theme.colors.text, radius });
   return {
     handlers: { onHoverIn: wash.onHoverIn, onHoverOut: wash.onHoverOut, onPressIn: wash.onPressIn, onPressOut: wash.onPressOut },
     layer: wash.layer,

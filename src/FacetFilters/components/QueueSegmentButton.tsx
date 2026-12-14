@@ -5,7 +5,7 @@ import { useUi } from '@dloizides/ui-feedback';
 
 import { spaceKeyProps } from '../utils/spaceKeyProps';
 import { chipTone } from './chipTone';
-import { queueStyles as q } from './queueStyles';
+import { QUEUE_SEGMENT_RADIUS, queueStyles as q } from './queueStyles';
 import { useChipWash } from './useChipWash';
 
 export interface QueueSegment {
@@ -25,7 +25,7 @@ export interface QueueSegmentButtonProps {
 /** One queue in the segmented control: a 28 px segment in a 44 px tap box, the picked one tinted and underlined in the brand. */
 export function QueueSegmentButton({ segment, picked, onPress, hint, testID }: QueueSegmentButtonProps): React.ReactElement {
   const { theme } = useUi();
-  const wash = useChipWash();
+  const wash = useChipWash(QUEUE_SEGMENT_RADIUS);
   const pickedLook = picked ? { backgroundColor: chipTone(theme, true).backgroundColor, borderBottomColor: theme.palette.primary['500'] } : undefined;
   const count = segment.count ?? '';
   return (
