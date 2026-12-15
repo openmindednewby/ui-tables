@@ -210,6 +210,8 @@ export interface DataTableBaseProps<T> {
   cardLineLayout?: CardLineLayout;
   /** Desktop row density; `TableDensity.Dense` gives 36 px rows and a 34 px header band. Default: the nearest `TableDefaultsProvider` density, else comfortable. */
   density?: TableDensity;
+  /** Extra tap area in px above and below each pressable row, so a short row still gets a 44 px tap target without changing its drawn height. Default none. */
+  rowHitSlop?: number;
   /**
    * Per-slot style overrides, merged LAST so the consumer always wins — including over
    * the inline colours taken from `useUi().theme`. Omit for the shared defaults.

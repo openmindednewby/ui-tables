@@ -28,6 +28,7 @@ import { Platform, Pressable, View, type StyleProp, type ViewProps, type ViewSty
 
 import { useInteractionWash } from '@dloizides/ui-motion';
 
+import { RowHitArea, rowHitSlopInsets } from './RowHitArea';
 import { NativeRowFrame, rowOpenTestID, splitRowA11y } from './NativeRowFrame';
 import { focusRingStyle, rowInteractionStyle, webFocused, type RowInteractionTokens } from './rowInteraction';
 import { densitySlotStyles, TableDensityContext } from './density';
@@ -80,6 +81,8 @@ export interface TableRowProps {
   stacked?: boolean;
   keyboard?: RowKeyboard;
   interaction: RowInteractionTokens;
+  /** Extra tap area in px above and below an interactive row. */
+  hitSlop?: number;
 }
 
 /**
@@ -121,6 +124,7 @@ export function TableRow({
   stacked,
   keyboard,
   interaction,
+  hitSlop,
 }: TableRowProps): React.ReactElement {
   const interactive = onPress !== undefined;
   const wash = useInteractionWash({ tint: interaction.brand, disabled: !interactive });
@@ -134,10 +138,12 @@ export function TableRow({
   // --- shapes 1 + 2: unchanged from 1.9.2 (plus the optional roving tabindex) ---
   const native = Platform.OS !== 'web';
   const split = splitRowA11y(a11y);
+  const insets = rowHitSlopInsets(hitSlop);
+  const hitArea = <RowHitArea slop={hitSlop} testID={testID} />;
 
   if (selectionSlot === undefined && interactive && native) {
     return (
-      <NativeRowFrame style={[style, lookRow]} testID={testID} openTestID={rowOpenTestID(testID)} opener={split.opener} onPress={onPress} handlers={hover} layer={wash.layer}>
+      <NativeRowFrame hitSlop={insets} style={[style, lookRow]} testID={testID} openTestID={rowOpenTestID(testID)} opener={split.opener} onPress={onPress} handlers={hover} layer={wash.layer}>
         {children}
       </NativeRowFrame>
     );
@@ -145,7 +151,8 @@ export function TableRow({
 
   if (selectionSlot === undefined) {
     return interactive ? (
-      <Pressable style={(state) => [style, lookRow, rowInteractionStyle(webFocused(state), interaction)]} testID={testID} onPress={onPress} {...hover} {...a11y} {...focusProps(keyboard)}>
+      <Pressable style={(state) => [style, lookRow, rowInteractionStyle(webFocused(state), interaction)]} hitSlop={insets} testID={testID} onPress={onPress} {...hover} {...a11y} {...focusProps(keyboard)}>
+        {hitArea}
         {wash.layer}
         {children}
       </Pressable>
@@ -171,10 +178,12 @@ export function TableRow({
   const webContent = interactive ? (
     <Pressable
       style={(state) => [contentStyle, rowInteractionStyle(keyboard === undefined && webFocused(state), interaction)]}
+      hitSlop={insets}
       tabIndex={keyboard === undefined ? undefined : TAB_INDEX_INACTIVE}
       onPress={onPress}
       {...hover}
     >
+      {hitArea}
       {wash.layer}
       {children}
     </Pressable>
@@ -182,7 +191,7 @@ export function TableRow({
     <View style={contentStyle}>{children}</View>
   );
   const content = nativeContent ? (
-    <NativeRowFrame style={contentStyle} openTestID={rowOpenTestID(testID)} opener={split.opener} onPress={onPress} handlers={hover} layer={wash.layer}>
+    <NativeRowFrame hitSlop={insets} style={contentStyle} openTestID={rowOpenTestID(testID)} opener={split.opener} onPress={onPress} handlers={hover} layer={wash.layer}>
       {children}
     </NativeRowFrame>
   ) : webContent;

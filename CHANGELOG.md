@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- `DataTable.rowHitSlop`: extra tap area in px above and below each pressable row, so a short (dense) row reaches a 44 px tap target without changing its drawn height. Web draws an invisible layer (`rowHitTestID(rowTestID)`), native passes `hitSlop`. Default none; tables that omit it render exactly as before.
 - `FacetMatrixEditor` (the Check editor): Clear and Apply draw at the 36 px desktop filter action height at or above the stack breakpoint, like the `Filters` bar actions; below it they keep the 44 px floor. `TextButton` takes an optional `height`; the 36 px value is exported once as `FILTER_ACTION_COMPACT_PX`.
 - `Filters`: Apply and Clear in the compact desktop bar keep their 36 px height under a select look; 3.48.0 stretched them to the 44 px field box, so a console under `look="field"` drew them taller than the 36 px bar. The phone sheet row and a bar outside `Filters` still follow the look.
 - `FilterChip`, `DateFilterChip`: the shared `@dloizides/ui-motion` hover and press wash (`useInteractionWash`, reduced motion respected); the look at rest is unchanged. `FilterChip.onToggleOff` runs instead of `onPress` when the chip is active, so a second click clears a single-select chip. `SegmentedChoice.offValue`: pressing the picked segment picks the off value; `FacetPillEditor` passes Any, so a single-select facet toggles back to Any. New showcase story `ChipToggleShowcase` (D-MC-1137).

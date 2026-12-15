@@ -49,6 +49,8 @@ export interface DataTableRowProps<T> {
   /** This row is currently expanded (computed by the parent from `expandedRowKeys`). */
   expanded: boolean;
   styleOverrides?: DataTableStyleOverrides;
+  /** Extra tap area in px above and below the row. */
+  hitSlop?: number;
 }
 
 export function DataTableRow<T>({
@@ -67,6 +69,7 @@ export function DataTableRow<T>({
   getRowDetailAccessibilityLabel,
   expanded,
   styleOverrides: o,
+  hitSlop,
 }: DataTableRowProps<T>): React.ReactElement {
   const { theme, t } = useUi();
   const { colors } = theme;
@@ -100,6 +103,7 @@ export function DataTableRow<T>({
   const rowNode = (
     <TableRow
       a11y={a11y}
+      hitSlop={hitSlop}
       keyboard={
         keyboardNavigation
           ? {

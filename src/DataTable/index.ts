@@ -33,5 +33,6 @@ export {
   rowFadeTestID,
   selectAllTestID,
 } from './constants';
+export { rowHitTestID } from './RowHitArea';
 export { TableDefaultsProvider, TableDefaultsContext } from './TableDefaults';
 export type { TableDefaults, TableDefaultsProviderProps, PagerRowsVariant } from './TableDefaults';

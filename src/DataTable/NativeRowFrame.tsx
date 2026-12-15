@@ -1,5 +1,5 @@
 import React from 'react';
-import { Pressable, StyleSheet, type PressableProps, type StyleProp, type ViewStyle } from 'react-native';
+import { Pressable, StyleSheet, type Insets, type PressableProps, type StyleProp, type ViewStyle } from 'react-native';
 
 import type { RowA11y } from './TableRow';
 
@@ -25,6 +25,7 @@ export interface NativeRowFrameProps {
   handlers: PressHandlers | null;
   layer: React.ReactNode;
   children: React.ReactNode;
+  hitSlop?: Insets;
 }
 
 /** The test id of a native row's row-open button. */
@@ -39,9 +40,9 @@ export function splitRowA11y(a11y: RowA11y): NativeRowA11y {
 }
 
 /** A native interactive row: a non-accessible touch frame with the row-open button beneath its cells. */
-export function NativeRowFrame({ testID, openTestID, style, opener, onPress, handlers, layer, children }: NativeRowFrameProps): React.ReactElement {
+export function NativeRowFrame({ testID, openTestID, style, opener, onPress, handlers, layer, children, hitSlop }: NativeRowFrameProps): React.ReactElement {
   return (
-    <Pressable accessible={false} focusable={false} style={style} testID={testID} onPress={onPress} {...handlers}>
+    <Pressable accessible={false} focusable={false} hitSlop={hitSlop} style={style} testID={testID} onPress={onPress} {...handlers}>
       {layer}
       <Pressable style={StyleSheet.absoluteFill} testID={openTestID} onPress={onPress} {...opener} />
       {children}

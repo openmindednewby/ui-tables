@@ -68,7 +68,7 @@ export function DataTable<T>(props: DataTableProps<T>): React.ReactElement {
     getRowAccessibilityLabel, loading, loadingLabel, emptyLabel, loadingSkeletonRows,
     renderRowDetail, getRowDetailAccessibilityLabel, expandedRowKeys, styleOverrides: callerOverrides,
     selectedRowKeys, onSelectionChange, matchingCount, allMatchingSelected, onSelectAllMatchingChange,
-    keyboardNavigation = false, animateRows = true, density: densityProp,
+    keyboardNavigation = false, animateRows = true, density: densityProp, rowHitSlop,
     stackBreakpoint = CARD_STACK_BREAKPOINT, cardLineLayout = CardLineLayout.Stacked, containerStackEnabled = false, testID = TABLE_TEST_IDS.root,
   } = props;
 
@@ -184,6 +184,7 @@ export function DataTable<T>(props: DataTableProps<T>): React.ReactElement {
         expanded={expandedRowKeys?.includes(key) ?? false}
         getRowAccessibilityLabel={getRowAccessibilityLabel}
         getRowDetailAccessibilityLabel={getRowDetailAccessibilityLabel}
+        hitSlop={rowHitSlop}
         keyboardNavigation={keyboardNavigation}
         renderRowDetail={renderRowDetail}
         roving={roving}
