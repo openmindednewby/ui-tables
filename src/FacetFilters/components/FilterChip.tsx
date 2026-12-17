@@ -48,7 +48,7 @@ export function FilterChip({ facetKey, label, summary, open, onPress, onRemove, 
   const press = active && onToggleOff !== undefined ? onToggleOff : onPress;
   return (
     <View style={compact ? c.shell : [s.chip, tone]}>
-      {compact && <ChipBackdrop testID={`${chipID}-pill`} tone={tone} wash={wash.layer} />}
+      {compact ? <ChipBackdrop testID={`${chipID}-pill`} tone={tone} wash={wash.layer} /> : wash.layer}
       <Pressable
         accessibilityHint={editHint}
         accessibilityLabel={text}
@@ -60,7 +60,6 @@ export function FilterChip({ facetKey, label, summary, open, onPress, onRemove, 
         style={compact ? c.body : s.chipBody}
         testID={chipID}
       >
-        {!compact && wash.layer}
         <Text style={[s.chipText, s.wrapAnywhere, compact && c.text, { color: theme.colors.text }]}>
           <Text style={s.chipLabel}>{`${label}${LABEL_SEPARATOR}`}</Text>
           {compact ? <Text style={{ color: theme.colors.textSecondary }}>{summary}</Text> : summary}

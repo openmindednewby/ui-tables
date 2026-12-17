@@ -51,4 +51,24 @@ describe('chip interaction wash', () => {
 
     expect(wash).toBe(getComputedStyle(screen.getByTestId('queue-all-seg')).borderTopLeftRadius);
   });
+
+  it('with a regular filter chip and a remove button, the wash fills the whole pill and takes its radius', () => {
+    render(<ChipLookProvider look={{ size: ChipSize.Regular }}><FilterChip {...CHIP} /></ChipLookProvider>);
+
+    const wash = screen.getByTestId(MOTION_TEST_IDS.interactionWash);
+
+    const pill = screen.getByTestId('chip').parentElement as Element;
+    expect(wash.parentElement).toBe(pill);
+    expect(getComputedStyle(wash).borderTopLeftRadius).toBe(getComputedStyle(pill).borderTopLeftRadius);
+  });
+
+  it('with a regular date chip, the wash fills the pill and takes its radius', () => {
+    render(<ChipLookProvider look={{ size: ChipSize.Regular }}><DateFilterChip fields={[]} labels={DATE_LABELS as never} open={false} ranges={[]} testIDPrefix="list" value={null} onPress={jest.fn()} /></ChipLookProvider>);
+
+    const wash = screen.getByTestId(MOTION_TEST_IDS.interactionWash);
+
+    const pill = screen.getByTestId('list-chip-date');
+    expect(wash.parentElement).toBe(pill);
+    expect(getComputedStyle(wash).borderTopLeftRadius).toBe(getComputedStyle(pill).borderTopLeftRadius);
+  });
 });
