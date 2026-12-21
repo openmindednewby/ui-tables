@@ -1,5 +1,9 @@
 # Changelog
 
+## 3.51.0
+
+- `ChipLookProvider` opt-in `action` (`fill`, `hover`, `pressed`, `ink`): the colours of the filled Apply and Done buttons in the chip editors. Omitted keeps the theme's 700 brand step and no hover fill. Story `CheckEditor.showcase.tsx`.
+
 ## 3.50.0
 
 Opt-in looks; without them everything draws as before.

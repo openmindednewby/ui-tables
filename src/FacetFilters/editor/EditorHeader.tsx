@@ -4,9 +4,8 @@ import { Pressable, Text, View } from 'react-native';
 import { useUi } from '@dloizides/ui-feedback';
 
 import { TextButton } from '../components/TextButton';
-import { filledInk } from '../components/filledInk';
+import { useEditorAction } from './actionPaint';
 import { editorStyles as e } from './editorStyles';
-import { strongBrand } from './strongBrand';
 
 export interface EditorAction {
   label: string;
@@ -24,8 +23,7 @@ export interface EditorHeaderProps {
 /** The open editor's title row with an optional quiet Clear and a filled Done. */
 export function EditorHeader({ title, clear, done }: EditorHeaderProps): React.ReactElement {
   const { theme } = useUi();
-  const fill = strongBrand(theme);
-  const ink = filledInk(fill, [theme.colors.surface, theme.colors.text]);
+  const action = useEditorAction();
   return (
     <View style={e.header}>
       <Text accessibilityRole="header" numberOfLines={1} style={[e.title, { color: theme.colors.text }]}>
@@ -34,8 +32,8 @@ export function EditorHeader({ title, clear, done }: EditorHeaderProps): React.R
       <View style={e.actions}>
         {clear !== undefined && <TextButton hint={clear.hint} label={clear.label} onPress={clear.onPress} testID={clear.testID} />}
         {done !== undefined && (
-          <Pressable accessibilityHint={done.hint} accessibilityLabel={done.label} accessibilityRole="button" onPress={done.onPress} style={[e.done, { backgroundColor: fill }]} testID={done.testID}>
-            <Text style={[e.doneText, { color: ink }]}>{done.label}</Text>
+          <Pressable accessibilityHint={done.hint} accessibilityLabel={done.label} accessibilityRole="button" onPress={done.onPress} style={(state) => [e.done, action.fillStyle(state)]} testID={done.testID}>
+            <Text style={[e.doneText, { color: action.ink }]}>{done.label}</Text>
           </Pressable>
         )}
       </View>

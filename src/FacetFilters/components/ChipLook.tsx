@@ -5,6 +5,7 @@ import { AddFilterPosition } from '../AddFilterPosition';
 import { AddFilterTitleSize } from '../AddFilterTitleSize';
 import { ChipSize } from '../ChipSize';
 import { FacetEditorLook } from '../FacetEditorLook';
+import type { ActionPaint } from '../editor/actionPaint';
 import { TextButtonVariant } from '../TextButtonVariant';
 
 export interface ChipLook {
@@ -14,6 +15,8 @@ export interface ChipLook {
   addFilterPosition?: AddFilterPosition;
   addMenu?: AddFilterMenuLook;
   addMenuTitle?: AddFilterTitleSize;
+  /** Colours of the filled Apply and Done buttons; omitted keeps the theme's strong brand step. */
+  action?: ActionPaint;
 }
 
 const DEFAULT_LOOK: ChipLook = { size: ChipSize.Compact, addFilter: TextButtonVariant.Plain, editor: FacetEditorLook.Pills, addFilterPosition: AddFilterPosition.End, addMenu: AddFilterMenuLook.List, addMenuTitle: AddFilterTitleSize.Standard };

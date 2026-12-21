@@ -10,10 +10,10 @@ import { TextButton } from '../components/TextButton';
 import { MatrixLook } from '../MatrixLook';
 import type { FacetDefinition, FacetMatrix, FacetValues, FilterChipBarLabels } from '../types';
 import { applyMatrix, cellValue, clearRow, rowPicks, toggleCell } from '../utils/matrixState';
+import { useEditorAction } from './actionPaint';
 import { editorStyles as e } from './editorStyles';
 import { FilledSegments } from './FilledSegments';
 import { SheetOptions, useInSheet } from './SheetOptions';
-import { strongBrand } from './strongBrand';
 
 const NO_VALUES: readonly string[] = [];
 const ANY = 'any';
@@ -57,6 +57,7 @@ export function FacetMatrixEditor({ facet, values, onApply, labels, idOf }: Face
   const { theme } = useUi();
   const { width } = useWindowDimensions();
   const inSheet = useInSheet();
+  const action = useEditorAction();
   const matrix = facet.matrix;
   const modes = matrix?.modes ?? [];
   const [draft, setDraft] = useState<readonly string[]>(values[facet.key] ?? NO_VALUES);
@@ -94,8 +95,8 @@ export function FacetMatrixEditor({ facet, values, onApply, labels, idOf }: Face
       {hint !== undefined && <Text style={[s.hint, { color: theme.colors.textSecondary }]} testID={idOf('compact-hint')}>{hint}</Text>}
       <View style={s.footer}>
         <TextButton height={actionHeight} hint={labels.clearHint ?? labels.resetHint} label={labels.clear ?? labels.reset} onPress={() => setDraft(NO_VALUES)} testID={idOf('clear')} />
-        <Pressable accessibilityHint={labels.applyHint ?? labels.editHint} accessibilityLabel={applyLabel} accessibilityRole="button" onPress={apply} style={[s.apply, lowActions && s.applyDesktop, { backgroundColor: strongBrand(theme) }]} testID={idOf('apply')}>
-          <Text style={[s.applyText, { color: theme.colors.surface }]}>{applyLabel}</Text>
+        <Pressable accessibilityHint={labels.applyHint ?? labels.editHint} accessibilityLabel={applyLabel} accessibilityRole="button" onPress={apply} style={(state) => [s.apply, lowActions && s.applyDesktop, action.fillStyle(state)]} testID={idOf('apply')}>
+          <Text style={[s.applyText, { color: action.isCustom ? action.ink : theme.colors.surface }]}>{applyLabel}</Text>
         </Pressable>
       </View>
     </View>

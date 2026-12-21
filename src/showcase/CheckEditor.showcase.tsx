@@ -3,6 +3,7 @@ import { View } from 'react-native';
 
 import { UiProvider, type UiTheme } from '@dloizides/ui-feedback';
 
+import { ChipLookProvider } from '../FacetFilters/components/ChipLook';
 import { FacetKind } from '../FacetFilters/FacetKind';
 import { FacetMatrixEditor } from '../FacetFilters/editor/FacetMatrixEditor';
 import type { FacetDefinition, FacetValues, FilterChipBarLabels } from '../FacetFilters/types';
@@ -54,13 +55,16 @@ export interface CheckEditorShowcaseProps {
   theme: UiTheme;
 }
 
-/** Showcase story: the matrix Check editor, one row per check with Any plus a result strip, Match any/all, Clear and Apply; narrow windows keep Any / Passed / Failed plus a hint. */
+/** Showcase story: the matrix Check editor, one row per check with Any plus a result strip, Match any/all, Clear and Apply; narrow windows keep Any / Passed / Failed plus a hint. Below it, the same editor with Apply in the theme's main brand step. */
 export function CheckEditorShowcase({ theme }: CheckEditorShowcaseProps): React.ReactElement {
   const [values, setValues] = useState<FacetValues>({ check: ['aml.failed'], checkMode: ['any'] });
   return (
     <UiProvider t={(key) => key} theme={theme}>
       <View style={{ maxWidth: MAX_WIDTH, padding: PADDING }}>
         <FacetMatrixEditor facet={CHECKS} idOf={(part) => `check-editor-showcase-${part ?? ''}`} labels={LABELS} values={values} onApply={setValues} />
+        <ChipLookProvider look={{ action: { fill: theme.palette.primary['500'] } }}>
+          <FacetMatrixEditor facet={CHECKS} idOf={(part) => `check-editor-action-${part ?? ''}`} labels={LABELS} values={values} onApply={setValues} />
+        </ChipLookProvider>
       </View>
     </UiProvider>
   );

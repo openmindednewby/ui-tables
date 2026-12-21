@@ -28,6 +28,7 @@ export { ChipSize } from './ChipSize';
 export { TextButtonVariant } from './TextButtonVariant';
 export { ChipLookProvider, useChipLook } from './components/ChipLook';
 export type { ChipLook, ChipLookProviderProps } from './components/ChipLook';
+export type { ActionPaint } from './editor/actionPaint';
 export { COMPACT_PILL_PX } from './components/chipSizeStyles';
 export type { ToggleOptionProps } from './components/ToggleOption';
 export { useListUrlState } from './hooks/useListUrlState';
