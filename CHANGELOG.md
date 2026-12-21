@@ -1,5 +1,9 @@
 # Changelog
 
+## 3.52.0
+
+- ColumnPicker: ColumnRowLook.RoomyPlain, the roomy rows with no tick.
+
 ## 3.51.0
 
 - `ChipLookProvider` opt-in `action` (`fill`, `hover`, `pressed`, `ink`): the colours of the filled Apply and Done buttons in the chip editors. Omitted keeps the theme's 700 brand step and no hover fill. Story `CheckEditor.showcase.tsx`.
