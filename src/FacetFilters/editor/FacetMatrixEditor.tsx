@@ -7,6 +7,7 @@ import { CARD_STACK_BREAKPOINT } from '../../DataTable/constants';
 import { FILTER_ACTION_COMPACT_PX } from '../../Filters/actionSize';
 import { MIN_TARGET_PX } from '../../minTarget';
 import { TextButton } from '../components/TextButton';
+import { MatrixLook } from '../MatrixLook';
 import type { FacetDefinition, FacetMatrix, FacetValues, FilterChipBarLabels } from '../types';
 import { applyMatrix, cellValue, clearRow, rowPicks, toggleCell } from '../utils/matrixState';
 import { editorStyles as e } from './editorStyles';
@@ -26,6 +27,7 @@ const s = StyleSheet.create({
   title: { fontSize: 15, fontWeight: '700' },
   row: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', gap: GAP, paddingVertical: ROW_PAD, borderBottomWidth: 1 },
   rowStacked: { flexDirection: 'column', alignItems: 'stretch' },
+  rowInline: { flexWrap: 'wrap' },
   rowLabel: { flexShrink: 1, fontSize: 14 },
   footer: { flexDirection: 'row', alignItems: 'center', justifyContent: 'flex-end', gap: GAP },
   apply: { minHeight: MIN_TARGET_PX, justifyContent: 'center', paddingHorizontal: APPLY_PAD, borderRadius: RADIUS },
@@ -63,7 +65,10 @@ export function FacetMatrixEditor({ facet, values, onApply, labels, idOf }: Face
   const stacked = width < CARD_STACK_BREAKPOINT;
   const columns = anyFirst(shownColumns(matrix, stacked), labels.any ?? labels.allSelected);
   const hint = stacked ? matrix.compactHint : undefined;
-  const actionHeight = stacked ? undefined : FILTER_ACTION_COMPACT_PX;
+  const roomy = matrix.look === MatrixLook.Roomy;
+  const phoneRow = roomy ? s.rowInline : s.rowStacked;
+  const lowActions = !stacked && !roomy;
+  const actionHeight = lowActions ? FILTER_ACTION_COMPACT_PX : undefined;
   const press = (row: string, column: string): void => setDraft(column === ANY ? clearRow(draft, row) : toggleCell(draft, cellValue(row, column)));
   const applyLabel = labels.apply ?? labels.done ?? labels.editHint;
   const apply = (): void => onApply(applyMatrix(values, facet.key, matrix.modeKey, draft, mode));
@@ -78,7 +83,7 @@ export function FacetMatrixEditor({ facet, values, onApply, labels, idOf }: Face
         {matrix.rows.map((row) => {
           const picks = rowPicks(draft, row.value);
           return (
-            <View key={row.value} style={[s.row, stacked && s.rowStacked, { borderColor: theme.colors.border }]}>
+            <View key={row.value} style={[s.row, stacked && phoneRow, { borderColor: theme.colors.border }]}>
               <Text style={[s.rowLabel, { color: theme.colors.text }]}>{row.label}</Text>
               <FilledSegments multiple hint={labels.optionHint} isOn={(c) => (c === ANY ? picks.length === 0 : picks.includes(c))} label={row.label} onPress={(c) => press(row.value, c)} options={columns} testIDOf={(c) => idOf(`cell-${row.value}-${c}`)} />
             </View>
@@ -89,7 +94,7 @@ export function FacetMatrixEditor({ facet, values, onApply, labels, idOf }: Face
       {hint !== undefined && <Text style={[s.hint, { color: theme.colors.textSecondary }]} testID={idOf('compact-hint')}>{hint}</Text>}
       <View style={s.footer}>
         <TextButton height={actionHeight} hint={labels.clearHint ?? labels.resetHint} label={labels.clear ?? labels.reset} onPress={() => setDraft(NO_VALUES)} testID={idOf('clear')} />
-        <Pressable accessibilityHint={labels.applyHint ?? labels.editHint} accessibilityLabel={applyLabel} accessibilityRole="button" onPress={apply} style={[s.apply, !stacked && s.applyDesktop, { backgroundColor: strongBrand(theme) }]} testID={idOf('apply')}>
+        <Pressable accessibilityHint={labels.applyHint ?? labels.editHint} accessibilityLabel={applyLabel} accessibilityRole="button" onPress={apply} style={[s.apply, lowActions && s.applyDesktop, { backgroundColor: strongBrand(theme) }]} testID={idOf('apply')}>
           <Text style={[s.applyText, { color: theme.colors.surface }]}>{applyLabel}</Text>
         </Pressable>
       </View>

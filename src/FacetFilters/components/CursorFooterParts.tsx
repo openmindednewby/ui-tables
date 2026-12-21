@@ -113,7 +113,7 @@ interface PageNavButtonProps {
 /** One footer page button: glyph and word in the Text look, else a chevron on a compact footer or the plain word. */
 export function PageNavButton({ look, compact, glyph, glyphAfter, label, hint, disabled, onPress, testID }: PageNavButtonProps): React.ReactElement {
   const { theme } = useUi();
-  if (look !== FooterNavLook.Text) {
+  if (look === FooterNavLook.Icons) {
     return compact ? <ChevronButton disabled={disabled} glyph={glyph} hint={hint} label={label} onPress={onPress} testID={testID} /> : <TextButton disabled={disabled} hint={hint} label={label} onPress={onPress} testID={testID} />;
   }
   const ink = readableInk(theme.palette.primary['500'], [theme.colors.background, theme.colors.surface], theme.colors.text);

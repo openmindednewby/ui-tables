@@ -1,5 +1,15 @@
 # Changelog
 
+## 3.50.0
+
+Opt-in looks; without them everything draws as before.
+
+- `ColumnPicker` `rowLook={ColumnRowLook.Roomy}`: joined 48 px rows, 12 px side padding, 8 px corners and a 12 px tick.
+- `ChipLookProvider` `addMenuTitle: AddFilterTitleSize.Editor`: the two-pane Add filter title at 15 px, like the chip editors' titles.
+- `FacetMatrix.look: MatrixLook.Roomy`: on a phone the row label and its results share one line and wrap only when too wide; on a wide screen Clear and Apply are 44 px high.
+- `CursorFooter` `navLook={FooterNavLook.TextWrap}`: like `Text`, but on a compact footer the page buttons join with no gap and move to their own line when the row is too narrow, so Next is never cut off.
+- Fix: a compact `CursorFooter` with no found count (`total={null}`) wraps when its row is too narrow, in every look; before, Next ran off a 360 px screen. A row that fits, and a footer with a found count, draw as before.
+
 ## Unreleased
 
 - `DataTable.rowHitSlop`: extra tap area in px above and below each pressable row, so a short (dense) row reaches a 44 px tap target without changing its drawn height. Web draws an invisible layer (`rowHitTestID(rowTestID)`), native passes `hitSlop`. Default none; tables that omit it render exactly as before.

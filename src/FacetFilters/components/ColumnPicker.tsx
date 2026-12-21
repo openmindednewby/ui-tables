@@ -7,6 +7,7 @@ import { facetTestIds } from '../testIds';
 import type { ColumnOption, ColumnPickerLabels } from '../types';
 import { toggleColumn } from '../utils/columns';
 import { ToggleOption } from './ToggleOption';
+import { ColumnRowLook } from '../ColumnRowLook';
 import { ToggleRole } from '../ToggleRole';
 import { panelStyle } from './panelStyle';
 import { facetStyles as s } from './styles';
@@ -18,14 +19,16 @@ export interface ColumnPickerProps {
   labels: ColumnPickerLabels;
   testID?: string;
   testIDPrefix?: string;
+  rowLook?: ColumnRowLook;
 }
 
 /** Shows or hides table columns; locked columns stay on and say so in their hint. */
-export function ColumnPicker({ columns, visible, onChange, labels, testID, testIDPrefix }: ColumnPickerProps): React.ReactElement {
+export function ColumnPicker({ columns, visible, onChange, labels, testID, testIDPrefix, rowLook = ColumnRowLook.Standard }: ColumnPickerProps): React.ReactElement {
   const { theme } = useUi();
   const ids = facetTestIds(testIDPrefix);
+  const roomy = rowLook === ColumnRowLook.Roomy;
   return (
-    <View accessibilityLabel={labels.title} style={panelStyle(theme.colors)} testID={testID ?? ids.columnPicker}>
+    <View accessibilityLabel={labels.title} style={[panelStyle(theme.colors), roomy && s.panelJoined]} testID={testID ?? ids.columnPicker}>
       <Text style={[s.panelTitle, { color: theme.colors.textSecondary }]}>{labels.title}</Text>
       {columns.map((c) => (
         <ToggleOption
@@ -35,6 +38,7 @@ export function ColumnPicker({ columns, visible, onChange, labels, testID, testI
           label={c.label}
           onPress={() => onChange(toggleColumn(columns, visible, c.key))}
           role={ToggleRole.Checkbox}
+          roomy={roomy}
           selected={c.locked === true || visible.includes(c.key)}
           testID={ids.columnToggle(c.key)}
         />

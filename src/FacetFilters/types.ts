@@ -1,4 +1,5 @@
 import type { ReactNode } from 'react';
+import type { MatrixLook } from './MatrixLook';
 
 import type { FacetKind } from './FacetKind';
 
@@ -55,6 +56,7 @@ export interface FacetMatrix {
   compactColumns?: readonly string[];
   /** One line under the rows on a narrow window, for example where the hidden columns are set. */
   compactHint?: string;
+  look?: MatrixLook;
 }
 
 export type FacetValues = Readonly<Record<string, readonly string[] | undefined>>;

@@ -15,6 +15,7 @@ const PANEL_PAD = 8;
 const HALF_GAP = GAP / 2;
 const WIDE_GAP = GAP * 2;
 const MARK_WIDTH = FONT + GAP;
+const ROOMY_ROW = 48;
 
 export const facetStyles = StyleSheet.create({
   bar: { flexDirection: 'row', flexWrap: 'wrap', alignItems: 'center', gap: GAP },
@@ -40,7 +41,10 @@ export const facetStyles = StyleSheet.create({
   panel: { borderWidth: BORDER, borderRadius: PANEL_RADIUS, padding: PANEL_PAD, gap: HALF_GAP, width: '100%' },
   panelTitle: { fontSize: SMALL_FONT, fontWeight: WEIGHT },
   option: { flexDirection: 'row', alignItems: 'center', gap: GAP, minHeight: MIN_TARGET_PX, paddingHorizontal: PANEL_PAD },
+  panelJoined: { gap: 0 },
+  optionRoomy: { gap: PAD_H, minHeight: ROOMY_ROW, paddingHorizontal: PAD_H, borderRadius: PANEL_RADIUS },
   mark: { width: MARK_WIDTH, textAlign: 'center', fontSize: FONT, fontWeight: WEIGHT },
+  markRoomy: { width: PAD_H, fontSize: SMALL_FONT },
   stack: { gap: HALF_GAP },
   primary: { fontSize: FONT, fontWeight: WEIGHT },
   secondary: { fontSize: SMALL_FONT },
@@ -48,6 +52,10 @@ export const facetStyles = StyleSheet.create({
   footerNav: { flexDirection: 'row', alignItems: 'center', marginLeft: 'auto', gap: GAP },
   footerRange: { fontVariant: ['tabular-nums'] },
   footerCompact: { flexWrap: 'nowrap', gap: GAP },
+  footerCompactWrap: { gap: GAP },
+  footerApart: { justifyContent: 'space-between' },
+  footerNavWrap: { flexShrink: 1, flexWrap: 'wrap' },
+  footerNavJoined: { marginLeft: 0, gap: 0 },
   footerCount: { flexShrink: 1, minWidth: 0 },
   footerChevron: { fontSize: FONT * 2, lineHeight: FONT * 2 },
 });

@@ -4,6 +4,8 @@ import { Pressable, StyleSheet, Text, View } from 'react-native';
 import { useUi } from '@dloizides/ui-feedback';
 
 import { MIN_TARGET_PX } from '../../minTarget';
+import { AddFilterTitleSize } from '../AddFilterTitleSize';
+import { useChipLook } from './ChipLook';
 import { PREV_GLYPH } from './CursorFooterParts';
 import { TextButton } from './TextButton';
 
@@ -11,6 +13,7 @@ const PAD = 8;
 const RADIUS = 8;
 const FONT = 14;
 const SMALL_FONT = 12;
+const EDITOR_TITLE_FONT = 15;
 const BOLD = '600' as const;
 
 const s = StyleSheet.create({
@@ -18,6 +21,7 @@ const s = StyleSheet.create({
   tab: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', gap: PAD },
   label: { fontSize: FONT, flexShrink: 1 },
   bold: { fontWeight: BOLD },
+  editorTitle: { fontSize: EDITOR_TITLE_FONT },
   sub: { fontSize: SMALL_FONT },
   header: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', gap: PAD, minHeight: MIN_TARGET_PX },
   back: { minHeight: MIN_TARGET_PX, justifyContent: 'center', flexShrink: 1 },
@@ -76,10 +80,11 @@ interface PaneHeaderProps {
 /** The panes' header: the title, or a back button naming the open group, then Close. */
 export function PaneHeader({ title, backLabel, backHint, onBack, closeLabel, closeHint, onClose, testIDPrefix }: PaneHeaderProps): React.ReactElement {
   const { theme } = useUi();
+  const titleSize = useChipLook().addMenuTitle === AddFilterTitleSize.Editor ? s.editorTitle : null;
   return (
     <View style={s.header}>
       {backLabel === undefined ? (
-        <Text accessibilityRole="header" style={[s.label, s.bold, { color: theme.colors.text }]}>{title}</Text>
+        <Text accessibilityRole="header" style={[s.label, s.bold, titleSize, { color: theme.colors.text }]}>{title}</Text>
       ) : (
         <Pressable accessibilityHint={backHint} accessibilityLabel={backLabel} accessibilityRole="button" onPress={onBack} style={s.back} testID={`${testIDPrefix}-back`}>
           <Text style={[s.label, s.bold, { color: theme.colors.text }]}>

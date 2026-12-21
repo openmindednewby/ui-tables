@@ -19,6 +19,7 @@ export interface ToggleOptionProps {
   hint: string;
   role: ToggleRole | `${ToggleRole}`;
   disabled?: boolean;
+  roomy?: boolean;
   testID: string;
 }
 
@@ -28,7 +29,7 @@ function markFor(role: ToggleOptionProps['role'], selected: boolean): string {
 }
 
 /** One pickable row with a mark, so the picked state never relies on colour alone. */
-export function ToggleOption({ label, selected, onPress, hint, role, disabled = false, testID }: ToggleOptionProps): React.ReactElement {
+export function ToggleOption({ label, selected, onPress, hint, role, disabled = false, roomy = false, testID }: ToggleOptionProps): React.ReactElement {
   const { theme } = useUi();
   const brand = theme.palette.primary['500'];
   return (
@@ -41,10 +42,10 @@ export function ToggleOption({ label, selected, onPress, hint, role, disabled = 
       aria-checked={selected}
       disabled={disabled}
       onPress={onPress}
-      style={[s.option, disabled && { opacity: DISABLED_OPACITY }]}
+      style={[s.option, roomy && s.optionRoomy, disabled && { opacity: DISABLED_OPACITY }]}
       testID={testID}
     >
-      <Text aria-hidden style={[s.mark, { color: brand }]}>
+      <Text aria-hidden style={[s.mark, roomy && s.markRoomy, { color: brand }]}>
         {markFor(role, selected)}
       </Text>
       <Text style={[s.chipText, { color: theme.colors.text }]}>{label}</Text>
