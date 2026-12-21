@@ -73,6 +73,7 @@ export function RoomyLooksShowcase({ theme }: RoomyLooksShowcaseProps): React.Re
     <UiProvider t={(key) => key} theme={theme}>
       <View style={{ maxWidth: NARROW_WIDTH, gap: GAP }}>
         <ColumnPicker columns={COLUMNS} labels={COLUMN_LABELS} rowLook={ColumnRowLook.Roomy} testIDPrefix="roomy-showcase" visible={visible} onChange={setVisible} />
+        <ColumnPicker columns={COLUMNS} labels={COLUMN_LABELS} rowLook={ColumnRowLook.RoomyPlain} testIDPrefix="roomy-plain-showcase" visible={visible} onChange={setVisible} />
         <ChipLookProvider look={{ addMenu: AddFilterMenuLook.TwoPane, addMenuTitle: AddFilterTitleSize.Editor }}>
           <FilterChipBar facets={[CHECKS, NOTE]} labels={BAR_LABELS} pinnedKeys={[CHECKS.key]} testIDPrefix="roomy-showcase" values={values} onChange={setValues} />
         </ChipLookProvider>

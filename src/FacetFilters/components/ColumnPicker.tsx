@@ -26,7 +26,8 @@ export interface ColumnPickerProps {
 export function ColumnPicker({ columns, visible, onChange, labels, testID, testIDPrefix, rowLook = ColumnRowLook.Standard }: ColumnPickerProps): React.ReactElement {
   const { theme } = useUi();
   const ids = facetTestIds(testIDPrefix);
-  const roomy = rowLook === ColumnRowLook.Roomy;
+  const plain = rowLook === ColumnRowLook.RoomyPlain;
+  const roomy = plain || rowLook === ColumnRowLook.Roomy;
   return (
     <View accessibilityLabel={labels.title} style={[panelStyle(theme.colors), roomy && s.panelJoined]} testID={testID ?? ids.columnPicker}>
       <Text style={[s.panelTitle, { color: theme.colors.textSecondary }]}>{labels.title}</Text>
@@ -36,6 +37,7 @@ export function ColumnPicker({ columns, visible, onChange, labels, testID, testI
           hint={c.locked === true ? labels.lockedHint : labels.toggleHint}
           key={c.key}
           label={c.label}
+          markEnabled={!plain}
           onPress={() => onChange(toggleColumn(columns, visible, c.key))}
           role={ToggleRole.Checkbox}
           roomy={roomy}

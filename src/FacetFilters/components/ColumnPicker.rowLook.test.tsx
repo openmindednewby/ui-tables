@@ -25,4 +25,12 @@ describe('ColumnPicker', () => {
 
     expect(box).toMatchObject({ height: '44px', padding: '8px', gap: '4px' });
   });
+
+  it('with the plain roomy row look, keeps the 48 px row and draws no tick on a shown column', () => {
+    render(<ColumnPicker columns={[{ key: 'status', label: 'Status' }]} labels={LABELS} onChange={jest.fn()} rowLook={ColumnRowLook.RoomyPlain} testIDPrefix="list" visible={['status']} />);
+
+    const row = screen.getByTestId(ids.columnToggle('status'));
+
+    expect({ height: getComputedStyle(row).minHeight, text: row.textContent, checked: row.getAttribute('aria-checked') }).toEqual({ height: '48px', text: 'Status', checked: 'true' });
+  });
 });
