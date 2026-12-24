@@ -78,4 +78,14 @@ describe('ListSearchField', () => {
 
     expect(onSubmit).toHaveBeenCalledTimes(1);
   });
+  it.each([
+    ['plain', undefined],
+    ['Framed', SearchFieldLook.Framed],
+  ])('with the %s look and a placeholder wider than the box, clips it to one line ending in an ellipsis', (_name, look) => {
+    renderField({ look, placeholder: 'Search by full legal name, registration number or reference ID' });
+
+    const input = screen.getByTestId('list-search');
+
+    expect(input).toHaveStyle({ overflowX: 'hidden', overflowY: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' });
+  });
 });

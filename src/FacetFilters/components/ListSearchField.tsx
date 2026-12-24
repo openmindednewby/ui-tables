@@ -6,7 +6,7 @@ import { useUi } from '@dloizides/ui-feedback';
 import { useShortcutFocus } from '../hooks/useShortcutFocus';
 import { useLookSet } from '../../LookPreset/LookPresetProvider';
 import { SearchFieldLook } from '../SearchFieldLook';
-import { INNER_OUTLINE_OFF, searchFieldStyles as s } from './searchFieldStyles';
+import { INNER_OUTLINE_OFF, SINGLE_LINE_ELLIPSIS, searchFieldStyles as s } from './searchFieldStyles';
 
 export interface ListSearchFieldProps {
   value: string;
@@ -45,7 +45,10 @@ export function ListSearchField({ value, onChangeText, onSubmit, label, hint, pl
       accessibilityLabel={label}
       placeholder={placeholder}
       placeholderTextColor={colors.textSecondary}
-      style={framed ? [s.input, INNER_OUTLINE_OFF as unknown as TextStyle, { color: colors.text }] : [s.plain, { borderColor: colors.border, color: colors.text }]}
+      style={[
+        framed ? [s.input, INNER_OUTLINE_OFF as unknown as TextStyle, { color: colors.text }] : [s.plain, { borderColor: colors.border, color: colors.text }],
+        SINGLE_LINE_ELLIPSIS as unknown as TextStyle,
+      ]}
       testID={testID}
       value={value}
       onBlur={() => setFocused(false)}

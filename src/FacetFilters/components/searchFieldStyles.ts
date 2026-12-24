@@ -29,3 +29,5 @@ export const searchFieldStyles = StyleSheet.create({
 });
 
 export const INNER_OUTLINE_OFF = { outlineStyle: 'none' } as const;
+
+export const SINGLE_LINE_ELLIPSIS = { overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' } as const;
