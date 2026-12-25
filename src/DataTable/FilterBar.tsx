@@ -8,7 +8,7 @@
 import React, { useContext } from 'react';
 import { View, type StyleProp, type TextStyle, type ViewStyle } from 'react-native';
 
-import { useUi } from '@dloizides/ui-feedback';
+import { cornerStyle, useUi } from '@dloizides/ui-feedback';
 
 import { ResultSummary } from '../ListHeader/ResultSummary';
 
@@ -75,7 +75,7 @@ export function FilterBar({
         testID={TABLE_TEST_IDS.results}
       />
     ) : null;
-  const shell = [c.filters, { backgroundColor: colors.surface, borderColor: colors.border }, joined?.filters, layout === FilterBarLayout.Rows ? r.shell : null, o?.filters];
+  const shell = [c.filters, { backgroundColor: colors.surface, borderColor: colors.border, ...cornerStyle(theme, 'card') }, joined?.filters, layout === FilterBarLayout.Rows ? r.shell : null, o?.filters];
   const actionsCluster = actions ? <View style={[c.filtersActions, o?.filtersActions]}>{actions}</View> : null;
 
   if (layout === FilterBarLayout.Rows) {

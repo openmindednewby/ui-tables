@@ -22,7 +22,9 @@
  */
 import React, { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
-import { Platform, Pressable, Text, View, type StyleProp, type TextStyle, type ViewStyle } from 'react-native';
+import { Platform, Pressable, View, type StyleProp, type TextStyle, type ViewStyle } from 'react-native';
+
+import { cornerStyle, UiText as Text, useUi } from '@dloizides/ui-feedback';
 
 import { chromeStyles as c } from './styles';
 
@@ -168,6 +170,7 @@ export function SizeDropdown({
   triggerStyle,
   triggerTextStyle,
 }: SizeDropdownProps): React.ReactElement {
+  const { theme } = useUi();
   const anchorRef = useRef<View>(null);
   const menuRef = useRef<View>(null);
   const [isOpen, setIsOpen] = useState(false);
@@ -193,7 +196,7 @@ export function SizeDropdown({
     <View
       ref={menuRef}
       accessibilityRole="menu"
-      style={[c.sizeMenu, { borderColor, backgroundColor: surfaceColor }, webFixedStyle]}
+      style={[c.sizeMenu, { borderColor, backgroundColor: surfaceColor }, cornerStyle(theme, 'panel'), webFixedStyle]}
       testID={`${testID}-size-menu`}
     >
       {pageSizeOptions.map((size) => {
@@ -226,7 +229,7 @@ export function SizeDropdown({
         accessibilityState={{ expanded: isOpen }}
         aria-expanded={isOpen}
         onPress={toggle}
-        style={[c.sizeTrigger, { borderColor, backgroundColor: surfaceColor }, triggerStyle]}
+        style={[c.sizeTrigger, { borderColor, backgroundColor: surfaceColor }, cornerStyle(theme, 'control'), triggerStyle]}
       >
         <Text style={[c.sizeTriggerText, { color: textColor }, triggerTextStyle]}>{pageSize}</Text>
         <Text style={[c.sizeChevron, { color: mutedColor }]} aria-hidden>{isOpen ? CHEVRON_UP : CHEVRON_DOWN}</Text>

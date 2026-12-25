@@ -6,9 +6,9 @@
  * everything is themed from `useUi().theme` and labelled via the UiProvider `t`.
  */
 import React, { useContext } from 'react';
-import { Text, View, useWindowDimensions, type StyleProp, type TextStyle, type ViewStyle } from 'react-native';
+import { View, useWindowDimensions, type StyleProp, type TextStyle, type ViewStyle } from 'react-native';
 
-import { useUi } from '@dloizides/ui-feedback';
+import { UiText as Text, useUi } from '@dloizides/ui-feedback';
 
 import { CARD_STACK_BREAKPOINT, DEFAULT_PAGE_SIZE_OPTIONS, TABLE_I18N, TABLE_TEST_IDS } from './constants';
 import { pageBounds } from './pageBounds';

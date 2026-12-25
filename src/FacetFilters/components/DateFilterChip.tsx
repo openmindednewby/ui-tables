@@ -1,7 +1,7 @@
 import React from 'react';
-import { Pressable, Text } from 'react-native';
+import { Pressable } from 'react-native';
 
-import { useUi } from '@dloizides/ui-feedback';
+import { UiText as Text, useUi } from '@dloizides/ui-feedback';
 
 import { facetTestIds } from '../testIds';
 import type { DateFilterChipLabels, DateFilterValue, FacetOption } from '../types';

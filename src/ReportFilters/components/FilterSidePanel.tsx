@@ -1,7 +1,7 @@
 import React, { useCallback } from 'react';
-import { Modal, Pressable, ScrollView, StyleSheet, Text, View, useWindowDimensions } from 'react-native';
+import { Modal, Pressable, ScrollView, StyleSheet, View, useWindowDimensions } from 'react-native';
 
-import { MODAL_OVERLAY_COLOR, useUi } from '@dloizides/ui-feedback';
+import { UiText as Text, MODAL_OVERLAY_COLOR, useUi } from '@dloizides/ui-feedback';
 
 import { ActionButton } from '../../Filters/components/ActionButton';
 import { PANEL_MAX_WIDTH, PANEL_SCREEN_SHARE } from '../constants';

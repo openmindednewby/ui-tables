@@ -1,7 +1,7 @@
 import React from 'react';
-import { StyleSheet, Text, View } from 'react-native';
+import { StyleSheet, View } from 'react-native';
 
-import { useUi } from '@dloizides/ui-feedback';
+import { cornerStyle, UiText as Text, useUi } from '@dloizides/ui-feedback';
 
 import { BORDER_RADIUS, BORDER_WIDTH } from '../../DataTable/styles';
 
@@ -29,9 +29,10 @@ export interface LedgerFiltersCardProps {
 
 /** The themed card that holds the ledger's filters when they are placed apart from the table. */
 export function LedgerFiltersCard({ title, compact = false, children, testID }: LedgerFiltersCardProps): React.ReactElement {
-  const { colors } = useUi().theme;
+  const { theme } = useUi();
+  const { colors } = theme;
   return (
-    <View style={[styles.card, compact ? styles.compact : null, { backgroundColor: colors.surface, borderColor: colors.border }]} testID={testID}>
+    <View style={[styles.card, compact ? styles.compact : null, { backgroundColor: colors.surface, borderColor: colors.border, ...cornerStyle(theme, 'card') }]} testID={testID}>
       {title === undefined ? null : (
         <Text role="heading" style={[styles.title, { color: colors.text }]}>
           {title}

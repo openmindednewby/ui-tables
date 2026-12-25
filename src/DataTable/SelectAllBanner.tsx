@@ -15,9 +15,9 @@
  * and it keeps the four count-dependent sentences next to the states that choose them.
  */
 import React from 'react';
-import { Pressable, Text, View, type StyleProp, type ViewStyle } from 'react-native';
+import { Pressable, View, type StyleProp, type ViewStyle } from 'react-native';
 
-import { useUi } from '@dloizides/ui-feedback';
+import { UiText as Text, useUi } from '@dloizides/ui-feedback';
 
 import { TABLE_I18N } from './constants';
 import { SelectAllBannerMode } from './selectAllBannerMode';

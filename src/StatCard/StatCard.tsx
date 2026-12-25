@@ -3,9 +3,9 @@
  */
 import React, { memo } from 'react';
 
-import { StyleSheet, Text, View } from 'react-native';
+import { StyleSheet, View } from 'react-native';
 
-import { useUi } from '@dloizides/ui-feedback';
+import { cornerStyle, UiText as Text, useUi } from '@dloizides/ui-feedback';
 
 import { TABLE_I18N } from '../DataTable/constants';
 import { StatTone, resolveStatToneColor } from './StatTone';
@@ -53,7 +53,7 @@ export const StatCard = memo(({ label, value, testID, tone = StatTone.Neutral }:
       accessibilityHint={t(TABLE_I18N.statHint, label)}
       accessibilityLabel={t(TABLE_I18N.statCardLabel, label, formattedValue)}
       accessibilityRole="text"
-      style={[styles.card, { backgroundColor: colors.surface, borderColor: colors.border }]}
+      style={[styles.card, { backgroundColor: colors.surface, borderColor: colors.border, ...cornerStyle(theme, 'card') }]}
       testID={testID}
     >
       <Text style={[styles.label, { color: labelColor }]}>

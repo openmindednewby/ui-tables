@@ -5,11 +5,11 @@
  * own `actions` slot.
  */
 import React, { useContext } from 'react';
-import { Pressable, Text } from 'react-native';
+import { Pressable } from 'react-native';
 
 import { resolveOnBrand } from '@dloizides/design-tokens';
 import { useSelectLookMetrics } from '@dloizides/ui-forms';
-import { useUi } from '@dloizides/ui-feedback';
+import { cornerStyle, UiText as Text, useUi } from '@dloizides/ui-feedback';
 
 import { FiltersCompactActionsContext, FiltersStretchActionsContext } from '../actionSize';
 import { filterStyles as s } from '../styles';
@@ -50,6 +50,7 @@ export function ActionButton({ label, hint, tone, disabled = false, onPress, tes
         compact ? s.actionCompact : null,
         stretch ? s.actionStretch : null,
         lookBox,
+        cornerStyle(theme, 'control'),
         {
           borderColor: isPrimary ? brand : colors.border,
           backgroundColor: isPrimary ? brand : TRANSPARENT,

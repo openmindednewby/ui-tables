@@ -1,9 +1,9 @@
 import React, { useMemo, useState } from 'react';
 
-import { Pressable, StyleSheet, Text, View, useWindowDimensions } from 'react-native';
+import { Pressable, StyleSheet, View, useWindowDimensions } from 'react-native';
 import type { LayoutChangeEvent } from 'react-native';
 
-import { useUi } from '@dloizides/ui-feedback';
+import { UiText as Text, useUi } from '@dloizides/ui-feedback';
 
 import { MIN_TARGET_PX } from '../minTarget';
 import { MonthGridColumns } from './MonthGridColumns';

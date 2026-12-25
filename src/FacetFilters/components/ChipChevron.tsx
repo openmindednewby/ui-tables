@@ -1,5 +1,6 @@
 import React from 'react';
-import { Text } from 'react-native';
+
+import { UiText as Text } from '@dloizides/ui-feedback';
 
 import { facetStyles as s } from './styles';
 

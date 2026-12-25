@@ -1,7 +1,7 @@
 import React from 'react';
-import { Text, View } from 'react-native';
+import { View } from 'react-native';
 
-import { useUi } from '@dloizides/ui-feedback';
+import { UiText as Text, useUi } from '@dloizides/ui-feedback';
 
 import { formatRelativeTime, toEpochMs, type RelativeTimeStrings, type TimeInput } from '../../StatusLedger/utils/relativeTime';
 import { FACET_TEST_IDS } from '../constants';

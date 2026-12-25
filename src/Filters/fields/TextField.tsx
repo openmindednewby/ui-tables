@@ -3,7 +3,7 @@ import React from 'react';
 import { TextInput, type TextInputProps } from 'react-native';
 
 import { useA11y } from '@dloizides/a11y';
-import { useUi } from '@dloizides/ui-feedback';
+import { textFontStyle, useUi } from '@dloizides/ui-feedback';
 import { lookInputBox, useSelectLookMetrics, useThemedInput } from '@dloizides/ui-forms';
 
 import { fieldTestID } from '../constants';
@@ -46,7 +46,7 @@ export function TextField({ field, barTestID, value, onChange, onSubmit }: TextF
         value={value}
         onChangeText={onChange}
         onSubmitEditing={onSubmit}
-        style={[s.input, themed.style, lookInputBox(look)]}
+        style={[s.input, textFontStyle(theme), themed.style, lookInputBox(look)]}
       />
       {hintNode}
     </>

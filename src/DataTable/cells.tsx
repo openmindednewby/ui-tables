@@ -6,7 +6,9 @@
  * StyleSheet in this kit — they are applied inline at render time).
  */
 import React, { useContext } from 'react';
-import { Text, View } from 'react-native';
+import { View } from 'react-native';
+
+import { UiText as Text } from '@dloizides/ui-feedback';
 
 import { titleRef } from '../shared/titleRef';
 import { cellMinWidth, NO_WRAP_TEXT } from './cellFit';

@@ -1,7 +1,6 @@
 import React from 'react';
-import { Text } from 'react-native';
 
-import { useUi } from '@dloizides/ui-feedback';
+import { UiText as Text, useUi } from '@dloizides/ui-feedback';
 
 import { ToggleRole } from '../ToggleRole';
 import type { DateFieldChipLabels, DateFilterValue, FacetOption } from '../types';

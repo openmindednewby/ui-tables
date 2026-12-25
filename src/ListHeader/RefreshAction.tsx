@@ -1,8 +1,9 @@
 import React from 'react';
 
-import { StyleSheet, Text } from 'react-native';
+import { StyleSheet } from 'react-native';
 
 import { Button } from '@dloizides/ui-buttons';
+import { UiText as Text } from '@dloizides/ui-feedback';
 
 export const REFRESH_ACTION_TEST_ID = 'ui-refresh-action';
 

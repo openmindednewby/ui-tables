@@ -10,9 +10,9 @@
  * the visual-QA-gated wave. It shares `controlStyles.subLabel`, so no metric is forked.
  */
 import React from 'react';
-import { Pressable, Switch, Text, View } from 'react-native';
+import { Pressable, Switch, View } from 'react-native';
 
-import { useUi } from '@dloizides/ui-feedback';
+import { UiText as Text, useUi } from '@dloizides/ui-feedback';
 
 import { fieldTestID } from '../constants';
 import { controlStyles, filterStyles as s } from '../styles';

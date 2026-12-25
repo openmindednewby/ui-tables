@@ -31,9 +31,9 @@
  * layout branches. A row's own behaviour lives in `DataTableRow`.
  */
 import React, { useCallback, useContext, useMemo } from 'react';
-import { Text, View } from 'react-native';
+import { View } from 'react-native';
 
-import { useUi } from '@dloizides/ui-feedback';
+import { cornerStyle, UiText as Text, useUi } from '@dloizides/ui-feedback';
 import { FadeIn, useReducedMotion } from '@dloizides/ui-motion';
 
 import {
@@ -82,7 +82,7 @@ export function DataTable<T>(props: DataTableProps<T>): React.ReactElement {
   const animateRowEntrance = animateRows && !reducedMotion;
   const { colors } = theme;
   const { stacked, onLayout } = useStackedLayout(stackBreakpoint, containerStackEnabled, useGridMinWidth(columns, density, callerOverrides?.headRow, onSelectionChange !== undefined));
-  const frame = { backgroundColor: colors.surface, borderColor: colors.border };
+  const frame = { backgroundColor: colors.surface, borderColor: colors.border, ...cornerStyle(theme, 'card') };
   const joined = useContext(JoinedFrameContext);
   const dense = densitySlotStyles(density);
   const o = withDensityCell(callerOverrides, dense);

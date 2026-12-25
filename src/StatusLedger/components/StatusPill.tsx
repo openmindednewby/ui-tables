@@ -1,5 +1,7 @@
 import React from 'react';
-import { StyleSheet, Text, View, type ViewStyle } from 'react-native';
+import { StyleSheet, View, type ViewStyle } from 'react-native';
+
+import { UiText as Text } from '@dloizides/ui-feedback';
 
 import { TONE_GLYPH } from '../constants';
 import { softBrandTint } from '../../DataTable/styles';

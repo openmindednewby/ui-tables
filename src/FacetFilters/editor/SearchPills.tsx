@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { TextInput, View } from 'react-native';
 
-import { useUi } from '@dloizides/ui-feedback';
+import { textFontStyle, useUi } from '@dloizides/ui-feedback';
 
 import { ToggleRole } from '../ToggleRole';
 import type { FacetOption } from '../types';
@@ -35,7 +35,7 @@ export function SearchPills({ label, placeholder, searchHint, options, isSelecte
         onChangeText={setQuery}
         placeholder={placeholder}
         placeholderTextColor={theme.colors.textSecondary}
-        style={[e.search, { borderColor: theme.colors.textSecondary, color: theme.colors.text, backgroundColor: theme.colors.surface }]}
+        style={[e.search, textFontStyle(theme), { borderColor: theme.colors.textSecondary, color: theme.colors.text, backgroundColor: theme.colors.surface }]}
         testID={testID}
         value={query}
       />

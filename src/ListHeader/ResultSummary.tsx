@@ -1,8 +1,8 @@
 import React from 'react';
 
-import { StyleSheet, Text, type StyleProp, type TextStyle } from 'react-native';
+import { StyleSheet, type StyleProp, type TextStyle } from 'react-native';
 
-import { useUi } from '@dloizides/ui-feedback';
+import { UiText as Text, useUi } from '@dloizides/ui-feedback';
 
 export const RESULT_SUMMARY_TEST_ID = 'ui-result-summary';
 
