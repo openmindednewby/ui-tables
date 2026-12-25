@@ -1,7 +1,7 @@
 import React from 'react';
-import { Pressable, Text } from 'react-native';
+import { Pressable } from 'react-native';
 
-import { useUi } from '@dloizides/ui-feedback';
+import { UiText as Text, useUi } from '@dloizides/ui-feedback';
 
 import { ToggleRole } from '../ToggleRole';
 import { spaceKeyProps } from '../utils/spaceKeyProps';

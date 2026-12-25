@@ -1,7 +1,7 @@
 import React, { useRef, useState } from 'react';
-import { Text, TextInput, View, type TextStyle } from 'react-native';
+import { TextInput, View, type TextStyle } from 'react-native';
 
-import { useUi } from '@dloizides/ui-feedback';
+import { textFontStyle, UiText as Text, useUi } from '@dloizides/ui-feedback';
 
 import { useShortcutFocus } from '../hooks/useShortcutFocus';
 import { useLookSet } from '../../LookPreset/LookPresetProvider';
@@ -33,6 +33,7 @@ function SearchGlyph({ color }: { color: string }): React.ReactElement {
 export function ListSearchField({ value, onChangeText, onSubmit, label, hint, placeholder, testID, look, shortcutKey }: ListSearchFieldProps): React.ReactElement {
   const { theme } = useUi();
   const { colors } = theme;
+  const font = textFontStyle(theme);
   const inputRef = useRef<TextInput>(null);
   const [focused, setFocused] = useState(false);
   useShortcutFocus(inputRef, shortcutKey);
@@ -45,7 +46,7 @@ export function ListSearchField({ value, onChangeText, onSubmit, label, hint, pl
       accessibilityLabel={label}
       placeholder={placeholder}
       placeholderTextColor={colors.textSecondary}
-      style={framed ? [s.input, INNER_OUTLINE_OFF as unknown as TextStyle, { color: colors.text }] : [s.plain, { borderColor: colors.border, color: colors.text }]}
+      style={framed ? [s.input, INNER_OUTLINE_OFF as unknown as TextStyle, font, { color: colors.text }] : [s.plain, font, { borderColor: colors.border, color: colors.text }]}
       testID={testID}
       value={value}
       onBlur={() => setFocused(false)}

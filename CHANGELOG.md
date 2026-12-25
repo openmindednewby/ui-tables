@@ -1,5 +1,10 @@
 # Changelog
 
+## 3.53.0
+
+- Theme settings, both opt-in: `theme.typography.textFont` is the font of all text a part draws, typed text included. `theme.radii.card` rounds `DataTable`, `PagedTableLayout` (the joined table and filters follow it), `FilterBar`, `StatCard` and the ledger filter card; `theme.radii.control` rounds the pager buttons, the page-size control and the filter buttons; `theme.radii.panel` rounds the page-size menu. A style override wins. A theme with neither gives the same output as before.
+- Peer `@dloizides/ui-feedback` is now `>=1.41.0`, which holds the shared text part and corner helper. Story `TableThemeLook.showcase.tsx`.
+
 ## 3.52.0
 
 - ColumnPicker: ColumnRowLook.RoomyPlain, the roomy rows with no tick.

@@ -10,21 +10,24 @@ export interface JoinedFrameStyles {
 }
 
 const SQUARE = 0;
-const INNER_RADIUS = BORDER_RADIUS - BORDER_WIDTH;
 const NO_OUTER_BORDER: ViewStyle = { borderTopWidth: 0, borderRightWidth: 0, borderBottomWidth: 0, borderLeftWidth: 0 };
 
 function cornerRadii(top: number, bottom: number): ViewStyle {
   return { borderTopLeftRadius: top, borderTopRightRadius: top, borderBottomLeftRadius: bottom, borderBottomRightRadius: bottom };
 }
 
-const AT_FRAME_TOP: ViewStyle = { ...NO_OUTER_BORDER, ...cornerRadii(INNER_RADIUS, SQUARE) };
-const AT_FRAME_BOTTOM: ViewStyle = { ...NO_OUTER_BORDER, ...cornerRadii(SQUARE, INNER_RADIUS) };
+const frameTop = (inner: number): ViewStyle => ({ ...NO_OUTER_BORDER, ...cornerRadii(inner, SQUARE) });
+const frameBottom = (inner: number): ViewStyle => ({ ...NO_OUTER_BORDER, ...cornerRadii(SQUARE, inner) });
 
-export const JOINED_FRAME_STYLES: Record<PagedTableLayoutKind, JoinedFrameStyles | null> = {
-  [PagedTableLayoutKind.Toolbar]: { wrap: AT_FRAME_BOTTOM },
-  [PagedTableLayoutKind.Spaced]: null,
-  [PagedTableLayoutKind.Footer]: { wrap: AT_FRAME_TOP },
-  [PagedTableLayoutKind.Panel]: { wrap: AT_FRAME_BOTTOM, filters: AT_FRAME_TOP },
-};
+/** The styles that join a table and its filters to the frame around them; their corners sit inside `outerRadius`. */
+export function joinedFrameStyles(layout: PagedTableLayoutKind | `${PagedTableLayoutKind}`, outerRadius: number = BORDER_RADIUS): JoinedFrameStyles | null {
+  const inner = Math.max(outerRadius - BORDER_WIDTH, SQUARE);
+  switch (layout) {
+    case PagedTableLayoutKind.Spaced: return null;
+    case PagedTableLayoutKind.Footer: return { wrap: frameTop(inner) };
+    case PagedTableLayoutKind.Panel: return { wrap: frameBottom(inner), filters: frameTop(inner) };
+    default: return { wrap: frameBottom(inner) };
+  }
+}
 
 export const JoinedFrameContext = createContext<JoinedFrameStyles | null>(null);

@@ -7,9 +7,9 @@
  * must never be duplicated with a local copy.
  */
 import React, { useContext } from 'react';
-import { Text, View } from 'react-native';
+import { View } from 'react-native';
 
-import { useUi } from '@dloizides/ui-feedback';
+import { UiText as Text, useUi } from '@dloizides/ui-feedback';
 
 import { TABLE_I18N, TABLE_TEST_IDS } from './constants';
 import { HeaderCheckboxState } from './headerCheckboxState';

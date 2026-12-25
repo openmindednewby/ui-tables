@@ -1,10 +1,10 @@
-import React from 'react';
+import React, { useMemo } from 'react';
 import { View, type ViewStyle } from 'react-native';
 
-import { useUi } from '@dloizides/ui-feedback';
+import { cornerStyle, useUi } from '@dloizides/ui-feedback';
 
 import { TABLE_TEST_IDS } from './constants';
-import { JOINED_FRAME_STYLES, JoinedFrameContext } from './joinedFrameContext';
+import { JoinedFrameContext, joinedFrameStyles } from './joinedFrameContext';
 import { PagedLayoutContext } from './pagedLayoutContext';
 import { PagedTableLayoutKind } from './PagedTableLayoutKind';
 import { BORDER_RADIUS, BORDER_WIDTH, ROW_PAD_H } from './styles';
@@ -40,7 +40,11 @@ export function PagedTableLayout({
   layout = PagedTableLayoutKind.Toolbar,
   testID = TABLE_TEST_IDS.pagedLayout,
 }: PagedTableLayoutProps): React.ReactElement {
-  const { colors } = useUi().theme;
+  const { theme } = useUi();
+  const { colors } = theme;
+  const corner = cornerStyle(theme, 'card');
+  const outerRadius = corner?.borderRadius;
+  const joined = useMemo(() => joinedFrameStyles(layout, outerRadius), [layout, outerRadius]);
   const slots = SLOT_STYLES[layout];
   const line = { borderColor: colors.border };
   const hasFilters = filters !== undefined && filters !== null && filters !== false;
@@ -56,11 +60,11 @@ export function PagedTableLayout({
 
   return (
     <PagedLayoutContext.Provider value>
-    <JoinedFrameContext.Provider value={JOINED_FRAME_STYLES[layout]}>
+    <JoinedFrameContext.Provider value={joined}>
       <View testID={testID}>
         {filtersInFrame ? null : filtersSlot}
         {isJoined ? (
-          <View style={[FRAME, line, { backgroundColor: colors.surface }]} testID={`${testID}-frame`}>
+          <View style={[FRAME, corner, line, { backgroundColor: colors.surface }]} testID={`${testID}-frame`}>
             {filtersInFrame ? filtersSlot : null}
             {pagerAndTable}
           </View>

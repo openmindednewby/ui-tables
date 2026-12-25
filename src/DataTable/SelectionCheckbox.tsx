@@ -12,7 +12,9 @@
  * screen reader announces "partially checked" for a header box over a part-selected page.
  */
 import React from 'react';
-import { Pressable, Text, View } from 'react-native';
+import { Pressable, View } from 'react-native';
+
+import { UiText as Text } from '@dloizides/ui-feedback';
 
 import { HeaderCheckboxState } from './headerCheckboxState';
 import { selectionStyles as sel } from './styles';

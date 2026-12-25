@@ -2,9 +2,9 @@ import { FooterNavLook } from '../FooterNavLook';
 import { readableInk } from './readableInk';
 import { TextButton } from './TextButton';
 import React from 'react';
-import { Pressable, Text, useWindowDimensions } from 'react-native';
+import { Pressable, useWindowDimensions } from 'react-native';
 
-import { useUi } from '@dloizides/ui-feedback';
+import { UiText as Text, useUi } from '@dloizides/ui-feedback';
 
 import { facetStyles as s } from './styles';
 

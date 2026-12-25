@@ -4,10 +4,10 @@
  * reads cleanly; purely presentational, driven by the resolved page bounds passed in.
  */
 import React, { useState } from 'react';
-import { ActivityIndicator, Pressable, Text, View } from 'react-native';
+import { ActivityIndicator, Pressable, View } from 'react-native';
 
 import { resolveOnBrand } from '@dloizides/design-tokens';
-import { useUi, type UiTranslate } from '@dloizides/ui-feedback';
+import { cornerStyle, UiText as Text, useUi, type UiTranslate } from '@dloizides/ui-feedback';
 
 import { accessibleName } from '../accessibleName';
 import { TABLE_I18N, TABLE_TEST_IDS } from './constants';
@@ -52,6 +52,7 @@ interface NavButtonProps {
 }
 
 function NavButton({ label, hint, disabled, busy, onPress, color, border, testID, styleOverrides: o }: NavButtonProps): React.ReactElement {
+  const { theme } = useUi();
   return (
     <Pressable
       testID={testID}
@@ -61,7 +62,7 @@ function NavButton({ label, hint, disabled, busy, onPress, color, border, testID
       accessibilityState={{ disabled, busy }}
       disabled={disabled}
       onPress={onPress}
-      style={[c.control, { borderColor: border, opacity: disabled ? DISABLED_OPACITY : FULL_OPACITY }, o?.control]}
+      style={[c.control, { borderColor: border, opacity: disabled ? DISABLED_OPACITY : FULL_OPACITY }, cornerStyle(theme, 'control'), o?.control]}
     >
       {busy ? <ActivityIndicator color={color} size={SPINNER_SIZE} testID={`${testID}-spinner`} /> : null}
       <Text style={[c.controlText, { color }, o?.controlText]}>{label}</Text>
@@ -146,7 +147,7 @@ function RowsControl({ pageSize, pageSizeOptions, onPageSizeChange, isDropdown, 
                 accessibilityHint={t(TABLE_I18N.pagerRowsOptionHint)}
                 accessibilityState={{ selected: active }}
                 onPress={() => onPageSizeChange(size)}
-                style={[c.sizePill, { borderColor: active ? brand : colors.border, backgroundColor: active ? brand : TRANSPARENT }, o?.sizePill]}
+                style={[c.sizePill, { borderColor: active ? brand : colors.border, backgroundColor: active ? brand : TRANSPARENT }, cornerStyle(theme, 'control'), o?.sizePill]}
               >
                 <Text style={[c.sizePillText, { color: active ? resolveOnBrand(brand) : colors.textSecondary }, o?.sizePillText]}>{size}</Text>
               </Pressable>

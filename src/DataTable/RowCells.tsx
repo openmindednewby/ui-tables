@@ -6,7 +6,9 @@
  * markup and the style slots are unchanged from when both branches were inlined.
  */
 import React, { useContext } from 'react';
-import { Text, View } from 'react-native';
+import { View } from 'react-native';
+
+import { UiText as Text } from '@dloizides/ui-feedback';
 
 import { CardLineLayout, CardLineLayoutContext } from './CardLineLayout';
 import { CompactCardLines } from './CompactCardLines';

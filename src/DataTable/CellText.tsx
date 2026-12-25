@@ -1,5 +1,7 @@
 import React, { useContext } from 'react';
-import { Text, type StyleProp, type TextStyle } from 'react-native';
+import { type StyleProp, type TextStyle } from 'react-native';
+
+import { UiText as Text } from '@dloizides/ui-feedback';
 
 import { titleRef } from '../shared/titleRef';
 import { NO_WRAP_TEXT } from './cellFit';
